@@ -473,6 +473,95 @@ body.sheets27>*:not(#paper27){display:none!important}
  #frost .bankDates{grid-template-columns:repeat(3,minmax(0,1fr))}
  #frost .ideaCard button.ideaWhen svg{width:16px}
 }
+#frost .calhead .openFinder{display:flex;align-items:center;gap:7px;min-height:44px;color:#11584e}
+#frost .ideaBank .bankGo.bankFind{margin:15px 0}
+#frost .timeFinder{container-type:inline-size;--leaf:#e3f1e9;--line:#d9dfd1;--night:#103942;font-variant-numeric:tabular-nums;padding-bottom:env(safe-area-inset-bottom,0px)}
+#frost .findHead{min-height:110px;overflow:hidden;isolation:isolate;position:relative;background:#0e3640;color:#fff6df;border-radius:18px;padding:14px 16px 6px;margin:0 0 14px}
+#frost .findHead>svg{position:absolute;right:0;top:0;z-index:-1;height:100%;width:min(100%,430px)}
+#frost .findHead small{color:#ffdc91;font-size:11px;letter-spacing:1.35px;font-weight:650}
+#frost .findHead h2{font-size:clamp(26px,8cqw,34px);margin:3px 0 0}
+#frost .findHead button.ftBack{font-size:14px;padding:0 10px 0 0;background:none;border:none;min-height:44px;vertical-align:middle}
+#frost .findHead button.cloudMeter{vertical-align:middle;margin-left:3px;background:#10383ef0;border:1px solid #ffffff55;color:#fff8e4;padding:0 10px;min-height:37px}
+#frost .findHead .cloudMeter i{top:19px}
+#frost .ftLayout{display:grid;grid-template-columns:minmax(305px, .86fr) minmax(345px,1fr);gap:16px 24px;align-items:start}
+#frost .ftControls,#frost .ftDates,#frost .ftChoices{min-width:0}
+#frost .ftParams,#frost button.ftOffer{background:#fffef8;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 3px 0 #715e3514}
+#frost .ftIdea,#frost .ftFields,#frost .ftTotal,#frost .ftTitle,#frost .ftRoute,#frost .ftPeriods,#frost .ftMarks{display:flex;align-items:center}
+#frost .ftIdea{gap:10px;padding:8px 11px;border-bottom:1px solid var(--line)}
+#frost .ftIdea>svg{width:49px;height:49px;border-radius:12px;flex:none}
+#frost label.ftPick{flex:1;min-width:0;min-height:44px;display:block;position:relative;color:inherit;cursor:pointer}
+#frost .ftPick:focus-within{outline:2px solid #cf882c;outline-offset:2px;border-radius:9px}
+#frost .ftPick small{font-size:13px;display:block;font-weight:400;color:var(--muted)}
+#frost .ftPick b{display:block;font-size:16px;font-weight:600;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding-right:21px}
+#frost .ftIdea b{font-size:18px}
+#frost .ftPick b:after{content:'';width:7px;height:7px;position:absolute;top:52%;right:5px;transform:rotate(45deg);border-bottom:1.6px solid;border-right:1.6px solid}
+#frost .ftPick select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;cursor:pointer}
+#frost .ftFields{padding:6px 0}
+#frost .ftFields .ftPick{padding:2px 12px}
+#frost .ftFields b:after{right:15px}
+#frost .ftFields label+label{border-left:1px solid var(--line)}
+#frost .ftTotal{display:block;background:var(--leaf);color:#145647;font-size:13px;text-align:center;padding:6px}
+#frost .ftClock{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;background:#123c45;color:#fff6dc;margin-top:13px;padding-bottom:10px}
+#frost .ftClock>svg{position:absolute;top:0;right:0;z-index:-1;width:min(100%,400px);height:76px}
+#frost .ftClock .ftPick{margin:10px 14px 0;width:109px}
+#frost .ftClock small{color:#fff6dc;font-size:14px}
+#frost .ftClock b{font:normal 32px/1.2 Georgia,serif}
+#frost .ftClock input{width:calc(100% - 28px);accent-color:#ffce76;padding:0;margin:0 14px;cursor:pointer;background:transparent;border:none;min-height:44px}
+#frost .ftRoute{font-size:13px;padding:0 14px;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#frost .ftRoute b{font:600 15px "Segoe UI",sans-serif}
+#frost .ftTitle{justify-content:space-between;gap:6px;margin:0 0 11px}
+#frost .timeFinder h3{font:normal clamp(22px,6cqw,26px)/1.14 Georgia,serif;letter-spacing:-.6px}
+#frost .ftTitle span{font-size:14px;color:#10574c;font-weight:600}
+#frost .ftGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#frost button.ftDay{display:grid;justify-items:center;align-content:center;min-height:77px;gap:1px;padding:6px 0;line-height:1.12;background:#fffef9;border:1px solid var(--line);font-size:13px;color:#384f51;font-weight:500}
+#frost .ftDay small{font-size:11px}
+#frost .ftDay b{font:normal 23px/1.08 Georgia,serif}
+#frost .ftDay span{font-weight:650}
+#frost button.ftDay.fits{background:var(--leaf);color:#0b564b;border-color:#b6d6c7}
+#frost button.ftDay:disabled{background:#ebe8dd;color:#69695e;cursor:default;box-shadow:none;transform:none}
+#frost .ftMarks{gap:3px;margin-top:4px}
+#frost .ftMarks i{width:13px;height:5px;background:#d2d8cf;border-radius:5px}
+#frost .ftMarks .m0,#frost .ftPeriods [data-period="0"]:before{background:#cf7c15}
+#frost .ftMarks .m1,#frost .ftPeriods [data-period="1"]:before{background:#147556}
+#frost .ftMarks .m2,#frost .ftPeriods [data-period="2"]:before{background:#585595}
+#frost .ftHint{margin:9px 0;text-align:center;font-size:13px;color:#526563}
+#frost .ftPeriods{gap:5px}
+#frost .ftPeriods button{flex:1;border:1px solid var(--line);font-size:14px;font-weight:500;min-height:44px;padding:3px;display:flex;align-items:center;justify-content:center;gap:5px}
+#frost .ftPeriods button:not(:first-child):before{content:'';width:8px;height:8px;display:block;border-radius:50%}
+#frost .ftPeriods button[aria-pressed=true]{color:#fff9ee;background:#10574c;font-weight:600;border-color:#10574c}
+#frost .ftPeriods button[aria-pressed=true]:before{outline:1px solid #ffffffb3}
+#frost .ftPeriods button:disabled{opacity:.55;cursor:default}
+#frost .ftChoices{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+#frost .ftChoices:empty{display:none}
+#frost .ftChoices h3{grid-column:1/-1}
+#frost .ftChoices .ftOffer:only-of-type{width:100%;max-width:420px}
+#frost button.ftOffer{padding:0;min-height:90px;display:grid;grid-template-columns:26% 1fr 18px;gap:10px;text-align:left;align-items:stretch}
+#frost .ftScene{position:relative;isolation:isolate;overflow:hidden}
+#frost .ftScene svg{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#frost .ftScene b{display:block;font-size:13px;line-height:1.5;text-align:center;font-weight:600;max-width:65px;background:#103740ee;color:#fff9ee;margin:6px auto 0;padding:2px;border-radius:20px}
+#frost .ftText{display:grid;gap:3px;align-self:center;font-size:16px;padding:8px 0;line-height:1.25}
+#frost .ftText b{color:#a2342c;font-size:14px;font-weight:600}
+#frost .ftText small{color:#506867;font-size:13px;font-weight:400}
+#frost .ftArrow{align-self:center;font-size:23px;color:#10574c}
+@container(max-width:710px){
+ #frost .ftLayout{grid-template-columns:1fr;gap:15px}
+ #frost .findHead{margin:calc(-1 * var(--day-inset,16px)) calc(-1 * var(--day-inset,16px)) 12px;border-radius:0}
+ #frost .findHead button.cloudMeter{min-height:44px;width:44px;padding:0}
+ #frost .findHead .cloudMeter span{display:none}
+}
+@container(max-width:350px){
+ #frost .ftFields .ftPick{padding:2px 8px}
+ #frost .ftGrid{gap:5px}
+ #frost .ftRoute{font-size:12px;padding:0 9px}
+ #frost .ftRoute b,#frost .ftPeriods button,#frost .ftText b{font-size:13px}
+ #frost .ftHint,#frost .ftText small{font-size:12px}
+ #frost .ftOffer .ftText{font-size:15px}
+ #frost button.ftOffer{gap:7px;grid-template-columns:25% 1fr 14px}
+}
+@media screen and (max-width:360px){
+ #frost .land .dock:has(.openFinder){gap:1px;padding-inline:3px}
+ #frost .land .dock:has(.openFinder) button{font-size:11px}
+}
 </style></head><body><div id="frost"><main></main></div><style>#frost{--ink:#163d40;--pine:#10584f;--line:#dfdfd0;--paper:#fffef8;--red:#a83532;--muted:#526e6d;color:var(--ink);background:#f8f5ea;font:15px/1.4 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:auto;border-radius:24px;container-type:inline-size;box-shadow:0 8px 34px #21384012;overflow:hidden}
 #frost *{box-sizing:border-box}
 #frost :is(button,input,select,textarea){font:inherit;color:inherit;min-width:0}
@@ -13878,9 +13967,9 @@ checkCopy();
  function mount(){
   meter.remove();welcome.remove();quickPair.remove();
   if(demo||edit)return;
-  const anchor=main.querySelector('.crest,.sample,.cover,.bankHead');
+  const anchor=main.querySelector('.crest,.sample,.cover,.bankHead,.findHead');
   anchor?.append(meter);
-  if(!room&&!blocked&&!busy&&anchor&&view!==3){
+  if(!room&&!blocked&&!busy&&anchor&&view!==3&&view!==4){
    if(main.querySelector('.days'))anchor.after(quickPair,welcome);
    else anchor.after(welcome)
   }
@@ -14137,10 +14226,10 @@ function bindPlan(form){
  }
 }
 // Окна считаются с учётом обеих дорог. При переносе старое время той же записи свободно.
-function startChoices(t){
+function startChoices(t,skip=edit.i){
  const base=t[0]*1440,len=t[2]-t[1],out=t[3],back=t[7]||0;
  if(!Number.isInteger(len)||len<=0||!Number.isInteger(out)||!Number.isInteger(back)||Math.min(out,back)<0)return [];
- const bounds=items.filter((x,i)=>i!==edit.i&&end(x)>base+540&&start(x)<base+1260).sort((x,y)=>start(x)-start(y));
+ const bounds=items.filter((x,i)=>i!==skip&&end(x)>base+540&&start(x)<base+1260).sort((x,y)=>start(x)-start(y));
  const choices=new Set();
  let left=540;
  function interval(right){
@@ -14396,7 +14485,7 @@ const bank=(()=>{
    '<button class="bankGo" type="submit">Сохранить</button>'+keyBtn('inspect','Отмена','bankText')+'</form>'
  }
  function pick(a){
-  return '<div class="bankSingle"><h3>'+esc(a.title)+'</h3><p>Выбери день для поездки</p><div class="bankDates">'+
+  return '<div class="bankSingle"><h3>'+esc(a.title)+'</h3>'+keyBtn('find','Найти время на все 12 дней','bankGo bankFind')+'<p>Или выбери день</p><div class="bankDates">'+
    days.map((_,d)=>keyBtn('date'+d,'<small>'+dow(d)+'</small>'+shortDate(d)+'<small>'+(list(d).length?'Есть планы':'Свободно')+'</small>','',label(d))).join('')+'</div>'+keyBtn('inspect','Назад к идее','bankText')+'</div>'
  }
  function paint(){
@@ -14459,6 +14548,7 @@ const bank=(()=>{
    if(op==='event'&&t){
     day=t[0];view=1;draw();host.scrollIntoView({block:'start'});return
    }
+   if(op==='find'&&!t){finder.open(a.id);return}
    if(op==='unplan'&&t){
     if(!confirm('Убрать «'+t[5]+'» из расписания на '+label(t[0])+'? Идея и сердечки останутся.'))return;
     try{cloud.unplan(t)}catch(e){warn(e.userMessage||'Не удалось вернуть идею. Попробуй ещё раз.');return}
@@ -14479,6 +14569,171 @@ const bank=(()=>{
 })();
 
 // END IDEAS
+// BEGIN FIND TIME
+// Рисунки из согласованных открыток, без демонстрационного расписания.
+const finder=(()=>{
+const path=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+const g=(x,y,s,a)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+a+'</g>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const star=(x,y,r)=>g(x,y,r,path('M0 -7L2 -2L7 0L2 2L0 7L-2 2L-7 0L-2 -2Z','#ffdb85'))
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const fir=(x,y,s,lit=false)=>g(x,y,s,path('M-3 0H3V-20H-3Z','#74392b')+repeat(3,j=>g(0,-5-j*17,1-j*.19,path('M0 -39L-25 0Q0 8 25 0Z',j===1?'#237565':'#125548')+path('M0 -39L-18 -11Q-9 -10 -4 -15Q2 -10 15 -16Z','#f2fbfb')+(lit?dot(-9,-6,2.7,'#ff995b')+dot(8,-8,3,'#ffcb54')+dot(0,-1,2.5,'#fff5c7'):'')))+(lit?star(0,-66,1.15):''))
+const hut=(x,y,s,c)=>g(x,y,s,path('M-24 0V-30L0 -50 24 -30V0Z',c)+path('M12 -38V-54H19V-31','#903c2a')+path('M-29 -29L0 -55L29 -29L25 -25L0 -45L-25 -25Z','#fffaed')+dot(0,-33,4,'#ffe695')+path('M-16 -22h11v13h-11ZM5 -22h11v13H5Z','#ffda79','#93452b',1.5)+path('M-10 -22v13M10 -22v13M-16 -16h11M5 -16h11','none','#93452b',1))
+const moon=(x,y,s)=>g(x,y,s,path('M0 -16A17 17 0 1 0 19 5A16 16 0 0 1 0 -16','#ffe6a3'))
+const snow=(w,h,k=0)=>repeat(62,j=>dot((j*137+k*35)%w,(j*29+14*j*j)%h,.45+j%4*.28,'#fff9e4bb'))
+const gift=(x,y,s,c)=>g(x,y,s,path('M-15 0h30v-26h-30Z',c)+path('M-17 -25h34v6h-34Z','#ffbb52')+path('M0 -25C-30 -29 -9 -46 0 -25C27 -29 10 -45 0 -25V0','none','#ffd472',3))
+const banner='<svg aria-hidden="true" viewBox="0 0 398 114" preserveAspectRatio="none">'+snow(398,105)+moon(273,29,1)+star(228,14,.6)+star(378,28,.7)+path('M168 110L247 61 277 79 332 34 398 72V114H0Z','#366874')+path('M282 76L332 34 374 64 331 44Z','#abcdd4')+fir(252,95,.59)+fir(385,96,1.06)+path('M154 114Q252 86 398 88V114Z','#b1d6de')+hut(294,98,.93,'#bd503d')+fir(349,97,1.19,true)+fir(231,103,.43)+path('M0 114Q168 112 248 101T398 93V114Z','#fbf6eb')+gift(326,103,.7,'#ca3c2b')+gift(352,105,.52,'#1a6558')+'</svg>'
+function periodArt(i){
+ const sky=['#994c37','#246677','#354567'][i]
+ return '<svg viewBox="0 0 100 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="96" fill="'+sky+'"/>'+snow(100,80,i)+path('M0 69L48 43L100 68V96H0Z','#ffffff36')+(i===2?moon(24,43,.55):dot(74,39,9,'#ffdf93'))+fir(92,80,.65)+fir(13,80,.47)+path('M0 75Q34 66 100 79V96H0Z','#abcfdc')+(i===0?hut(50,83,.68,'#b4422c')+fir(26,86,.54):i===1?fir(40,81,.78,true)+gift(64,82,.61,'#c4402a')+gift(47,85,.43,'#c34031'):hut(47,84,.65,'#b44334')+fir(72,85,.88,true))+path('M0 88Q32 79 57 85T100 83V98H0Z','#fefcf1')+'</svg>'
+}
+const roadArt=()=>'<svg viewBox="0 0 374 81" preserveAspectRatio="none" aria-hidden="true">'+snow(374,80)+moon(326,19,.8)+fir(354,72,.9)+fir(211,67,.62)+fir(186,70,.37)+path('M127 80Q226 58 375 68V81Z','#abcdd3')+path('M150 81Q230 63 374 73V81Z','#fff9ef')+g(268,73,1,path('M-38 -7V-25L-18 -30L-6 -47H16L27 -29L39 -24V-7Z','#c44533')+path('M-13 -30L-4 -43H3V-30M7 -43H14L22 -30H7Z','#deeff3')+[-21,21].map(n=>dot(n,-8,8,'#173d42')+dot(n,-8,4,'#bdc9c9')).join('')+path('M-18 -51H24','none','#a4673e',3)+path('M-25 -52L18 -66 14 -59 25 -52Z','#439675')+dot(34,-21,3,'#ffde78'))+'</svg>'
+
+ const symbol='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.8"/><path d="M10.5 6v5l3 1.5M16.4 16.4l5 5"/></svg>';
+ const entry=mobile=>btn('findTime',symbol+(mobile?'Время':'Найти время'),'openFinder','aria-label="Найти время"');
+ const periods=['Утро','День','Вечер'],part=t=>t<720?0:t<1020?1:2;
+ const durations=[30,45,60,90,120,150,180,240,300,360,480],roads=[0,15,30,45,60,90,120];
+ const optionsForTrip=[['Покатушки',1,90],['Каток',2,90],['Прогулка',9,60],['Кафе',4,45],['Ярмарка',0,120],['Лыжи',7,120],['За город',3,180],['Своё мероприятие',11,60]]
+  .map(([title,kind,dur],i)=>({title,kind,dur,key:'p'+i,place:''}));
+ function activities(){
+  const pending=demo?[]:cloud.ideas.filter(a=>!plans.some(t=>t[10]===a.id));
+  return [...pending.map(a=>({...a,key:a.id,dur:optionsForTrip.find(p=>p.kind===a.kind)?.dur||60})),...optionsForTrip]
+ }
+ let choice,duration,road,leave,fromIdea,returnY,period;
+ const total=()=>duration+2*road;
+ const last=()=>1260-total();
+ function open(id){
+  const a=activities().find(a=>a.id===id&&id)||activities()[0];
+  choice=a.key;duration=a.dur;road=30;leave=840;period=-1;fromIdea=!!id;
+  view=4;msg='';draw();host.scrollIntoView({block:'start'})
+ }
+ function resume(){
+  view=4;draw();window.scrollTo({top:returnY,behavior:'instant'})
+ }
+ function prepared(d,t,a){
+  const at=t+road;
+  return [d,at,at+duration,road,a.kind,a.key==='p7'?'':a.title,a.place,road,0,'']
+ }
+ // Начало события в редакторе — прибытие. Здесь показываем выезд из дома.
+ function windows(){
+  return days.map((_,d)=>startChoices([d,leave+road,leave+road+duration,road,0,'','',road],-1).map(t=>t-road))
+ }
+ function dropdown(field,title,value,entries){
+  return '<label class="ftPick"><small>'+title+'</small><b>'+esc(entries.find(a=>a[0]===value)[1])+'</b><select aria-label="'+title+'" data-field="'+field+'">'+
+   entries.map(([k,v])=>'<option value="'+esc(k)+'"'+(k===value?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'
+ }
+ function conditions(a,choices){
+  const opts=choices.map(b=>[b.key,(b.id?'♡  ':'')+b.title]);
+  return '<div class="ftParams"><div class="ftIdea">'+art(iconFor(a.kind)).replace('0 0 260 118','110 0 120 118')+
+   dropdown('activity',a.id?'Из копилки идей':'Занятие',choice,opts)+'</div><div class="ftFields">'+
+   dropdown('duration','На месте',duration,durations.map(n=>[n,span(n)]))+
+   dropdown('road','В одну сторону',road,roads.map(n=>[n,n?span(n):'Без дороги']))+'</div>'+
+   '<div class="ftTotal">С дорогой <b>'+span(total())+'</b>　·　09:00 – 21:00</div></div>'
+ }
+ function clock(){
+  const steps=Array.from({length:(last()-540)/15+1},(_,j)=>[540+j*15,tm(540+j*15)]);
+  return '<div class="ftClock">'+roadArt()+
+   dropdown('leave','Выезжаем в',leave,steps)+
+   '<input type="range" aria-label="Время выезда" aria-valuetext="'+tm(leave)+'" min="540" max="'+last()+'" value="'+leave+'" step="15"'+(last()===540?' disabled':'')+'>'+
+   '<div class="ftRoute"><span>На месте <b></b></span><span>Дома <b></b></span></div></div>'
+ }
+ function changeTime(){
+  const clock=main.querySelector('.ftClock');
+  clock.querySelector('.ftPick b').textContent=tm(leave);
+  clock.querySelector('select').value=leave;
+  clock.querySelector('input').setAttribute('aria-valuetext',tm(leave));
+  clock.querySelector('input').value=leave;
+  const [at,home]=clock.querySelectorAll('.ftRoute b');
+  at.textContent=tm(leave+road)+'–'+tm(leave+road+duration);home.textContent=tm(leave+total());
+  const rows=windows();
+  main.querySelector('.ftDates').innerHTML=calendar(rows);
+  main.querySelector('.ftChoices').innerHTML=recommend(rows)
+ }
+ const buttonTime=(d,t)=>' data-find-day="'+d+'" data-leave="'+t+'"';
+ function calendar(rows){
+  const available=periods.map((_,j)=>rows.some(r=>r.some(t=>part(t)===j)));
+  if(period>=0&&(part(leave)!==period||!available[period]))period=-1;
+  const exact=rows.filter(r=>r.includes(leave)).length;
+  const all=rows.filter(r=>r.length).length;
+  const header='<div class="ftTitle"><h3>Выезд в '+tm(leave)+'</h3><span role="status">'+exact+' из 12 дней</span></div>';
+  const filter=['Все',...periods].map((s,j)=>'<button type="button" data-period="'+(j-1)+'" aria-pressed="'+(period===j-1)+'"'+(j&&!available[j-1]?' disabled':'')+'>'+s+'</button>').join('');
+  const tiles=rows.map((r,d)=>{
+   const alternatives=period<0?r:r.filter(t=>part(t)===period);
+   const time=alternatives.reduce((x,t)=>Math.abs(t-leave)<Math.abs(x-leave)?t:x,Infinity);
+   const fits=time===leave,ok=Number.isFinite(time);
+   const marks=periods.map((_,j)=>'<i class="'+(r.some(t=>part(t)===j)?'m'+j:'')+'"></i>').join('');
+   return '<button type="button" class="ftDay'+(fits?' fits':'')+'" aria-label="'+label(d)+(ok?' · выезд в '+tm(time):' · нет времени')+'"'+(ok?buttonTime(d,time):' disabled')+'>'+
+    '<small>'+dow(d)+' · '+(d?'янв':'дек')+'</small><b>'+(d||31)+'</b><span>'+(fits?'✓ ':'')+(ok?tm(time):'Нет окна')+'</span><span aria-hidden="true" class="ftMarks">'+marks+'</span></button>'
+  }).join('');
+  return header+'<div class="ftGrid">'+tiles+'</div>'+
+    (all?'<div class="ftHint">✓ Точно в '+tm(leave)+'　·　Без галочки — другой выезд</div><div class="ftPeriods" role="group" aria-label="Время суток">'+filter+'</div>':
+     '<div class="ftHint">Поездка не помещается ни в один день. Попробуй сократить время на месте или в дороге.</div>')
+ }
+ function recommend(rows){
+  const cards=[],used=new Set();
+  const order=[0,1,2].sort((x,y)=>Number(y===part(leave))-Number(x===part(leave)));
+  for(const j of order){
+   if(period!==-1&&period!==j)continue;
+   const goal=j===part(leave)?leave:[600,840,1050][j];
+   const slots=[];
+   rows.forEach((r,d)=>r.forEach(t=>{if(part(t)===j)slots.push({d,t})}));
+   slots.sort((a,b)=>Math.abs(a.t-goal)-Math.abs(b.t-goal)||Number(used.has(a.d))-Number(used.has(b.d))||a.d-b.d);
+   if(!slots.length)continue;
+   const {d,t}=slots[0];used.add(d);
+   cards[j]='<button type="button" class="ftOffer"'+buttonTime(d,t)+'><span class="ftScene">'+periodArt(j)+'<b>'+periods[j]+'</b></span>'+
+    '<span class="ftText"><strong>'+label(d)+' · '+dow(d)+'</strong><b>Выезд '+tm(t)+' · Дома '+tm(t+total())+'</b>'+
+    '<small>На месте '+tm(t+road)+'–'+tm(t+road+duration)+'</small></span><span class="ftArrow">›</span></button>'
+  }
+  if(!cards.length)return period<0?'':'<p class="ftHint">Нет подходящего выезда в это время суток.</p>';
+  return '<h3>Когда поедем?</h3>'+cards.join('')
+ }
+ function paint(){
+  const choices=activities(),a=choices.find(o=>o.key===choice);
+  const head='<header class="findHead">'+banner+'<small>✦　СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Найти время</h2>'+
+    btn('finderBack',fromIdea?'← К идеям':'← 12 дней','ftBack')+(demo?'<span>Пример</span>':'')+'</header>';
+  if(!a){
+   main.innerHTML='<div class="timeFinder">'+head+'<p>Идея уже запланирована или удалена на другом устройстве.</p>'+btn('findTime','Новый поиск')+'</div>';return
+  }
+  main.innerHTML='<div class="timeFinder">'+head+'<div class="ftLayout"><div class="ftControls">'+conditions(a,choices)+clock()+'</div>'+
+   '<div class="ftDates"></div><div class="ftChoices"></div></div></div>';
+  changeTime();
+  const surface=main.querySelector('.timeFinder');
+  surface.oninput=e=>{
+   if(e.target.type==='range'){leave=+e.target.value;period=-1;changeTime()}
+  };
+  surface.onchange=e=>{
+   const field=e.target.dataset.field,value=e.target.value;
+   if(!field)return;
+   if(field==='activity'){choice=value;duration=choices.find(o=>o.key===value).dur}
+   if(field==='duration')duration=+value;
+   if(field==='road')road=+value;
+   if(field==='leave'){leave=+value;period=-1;changeTime();return}
+   leave=Math.min(leave,last());draw()
+  };
+  surface.onclick=e=>{
+   const button=e.target.closest('button');if(!button)return;
+   if(button.hasAttribute('data-period')){
+    const j=Number(button.dataset.period);
+    period=j;
+    if(j>=0&&part(leave)!==j)leave=Math.min(last(),[600,840,1050][j]);
+    changeTime();
+    main.querySelector('[data-period="'+j+'"]')?.focus({preventScroll:true});return
+   }
+   if(!button.hasAttribute('data-find-day'))return;
+   const d=+button.dataset.findDay,t=+button.dataset.leave;
+   if(!windows()[d].includes(t)){draw();return}
+   returnY=window.scrollY;
+   beginEdit(prepared(d,t,a));edit.fromSearch=true;edit.fromBank=a.id||null
+  }
+ }
+ function back(){
+  if(fromIdea){bank.back();return}
+  view=0;draw();host.scrollIntoView({block:'start'})
+ }
+ return {entry,open,paint,resume,back}
+})();
+
+// END FIND TIME
 function openTray(activity){
  const tray=main.querySelector('dialog.tray');
  const heading=activity?'Что запланировать?':'Перейти к дате';
@@ -14509,7 +14764,7 @@ function mobileHome(){
   return btn('day'+i,cap+'<div class="tilebody">'+(text||'<span class="rest">День свободен</span>')+'</div><div class="bottom">'+foot+'<em>→</em></div>','tile')
  }).join('');
  const pages=number===1?'':'<div class="pages">'+btn('before','‹','','aria-label="Предыдущие даты" '+(pageIndex===0?'disabled':''))+'<span aria-live="polite">'+shortDate(group[0])+(group.length>1?' — '+shortDate(group.at(-1)):'')+'</span>'+btn('after','›','','aria-label="Следующие даты" '+(pageIndex===number-1?'disabled':''))+'</div>';
- const dock=btn('jump',calendarSymbol+'Даты')+btn('fast','<span class="round" aria-hidden="true">＋</span>Добавить','roundBtn')+bank.entry(true);
+ const dock=btn('jump',calendarSymbol+'Даты')+finder.entry(true)+btn('fast','<span class="round" aria-hidden="true">＋</span>Добавить','roundBtn')+bank.entry(true);
  const notice=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(msg?'<div class="alert" role="alert">'+esc(msg)+'</div>':'')+(undo?btn('restore','Отменить удаление'):'');
  main.innerHTML='<div class="land">'+intro+bar+notice+'<div class="days">'+(cards||'<div class="empty">Таких дней пока нет</div>')+'</div>'+pages+'<div class="dock">'+dock+'</div><dialog class="tray" aria-labelledby="trayTitle"></dialog></div>';
  addPrinter()
@@ -14535,6 +14790,7 @@ function paintPlanner(){
  const onPhone=narrowScreen.matches&&view===0&&!edit;
  host.classList.toggle('atHome',onPhone);
  if(view===3&&!edit){bank.paint();return}
+ if(view===4&&!edit){finder.paint();return}
  if(onPhone){mobileHome();return}
 
 const count=days.filter((_,i)=>!list(i).length).length;
@@ -14559,6 +14815,7 @@ main.innerHTML=(blocked?'<div class="alert">Хранилище недоступ�
   check(edit.t)
  }else{
   if(!demo&&view===0)main.querySelector('.sample')?.insertAdjacentHTML('afterbegin',bank.entry(false));
+  if(view===0)main.querySelector('.calhead').insertAdjacentHTML('beforeend',finder.entry(false));
   addPrinter()
  }
 }
@@ -14586,6 +14843,7 @@ function handleDay(a,n){
   draw();reveal('.alert');return true
  }
  if(a==='cancel'){
+  if(edit.fromSearch){edit=null;finder.resume();return true}
   if(edit.fromBank){edit=null;bank.back();return true}
   const prev=edit.t,idx=edit.i;edit=null;draw();
   if(view===1)reveal('.quickLine',idx>=0?prev:null);
@@ -14603,6 +14861,8 @@ function fresh(d,a,b){return [d,a,b,0,11,'','',0,0,'']}
 function onClick(e){
  const a=e.target.closest('[data-a]')?.dataset.a;if(!a||(edit&&!['delete','cancel'].includes(a)))return;
  if(a==='ideas'&&!demo){bank.open();return}
+ if(a==='findTime'){finder.open();return}
+ if(a==='finderBack'){finder.back();return}
  const n=Number(a.match(/[0-9]+/)?.[0]);msg='';if(mobileAction(a))return;if(handleDay(a,n))return;
  if(a.startsWith('filter')||a==='demo')pageIndex=0;
  if(a==='all'){view=0;filter=0;pageIndex=Math.floor(day/daysPerPage)}else if(a.startsWith('view')){view=n;if(view===2)searchDay=-1;if(view===0)filter=0}
