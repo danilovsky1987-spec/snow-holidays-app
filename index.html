@@ -697,6 +697,73 @@ body.sheets27>*:not(#paper27){display:none!important}
  #frost .myDay{margin:-8px}
  #frost .myDay .md-phone{border-radius:16px}
 }
+#frost .kp{--ink:#153b40;--dim:#536967;--paper:#fffef8;--base:#f8f3e7;--line:#e4dece;--mint:#deefe6;--leaf:#125948;--rose:#a33227;--yellow:#ffe2a3;color:var(--ink);background:var(--base);font:15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:25px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px #897a5626,0 6px 16px #162d3712}
+#frost .kp{max-width:490px;margin:auto;--row:55px;--rad:17px}
+#frost .kp *{box-sizing:border-box}
+#frost .kp button{background:transparent;border:none;color:inherit;font:inherit;padding:0;min-height:44px;text-align:left}
+#frost .kp button:active{filter:brightness(.92)}
+#frost .kp svg{display:block}
+#frost .kp h2{font:normal clamp(25px,7.7cqw,31px)/1.15 Georgia,serif;letter-spacing:-.7px;color:inherit;margin:5px 0}
+#frost .kp .kh{position:relative;isolation:isolate;color:#fff8df;background:#103b44;padding:16px 16px 0;height:144px}
+#frost .kp .kh svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+#frost .kp .kh .kcount{margin-top:11px;font-size:14px}
+#frost .kp .kh .kbar{width:42%;height:6px;border-radius:9px;background:#ffffff38;margin-top:9px;overflow:hidden}
+#frost .kp .kbar div{background:#ffca67;height:100%;transition:width .2s}
+#frost .kp .kc{padding:0 13px 12px}
+#frost .kp .ks{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#frost .kp .ktop{font:22px Georgia,serif;margin:6px 2px 7px}
+#frost .kp .ktop button{font:600 13px "Segoe UI",sans-serif;color:var(--leaf)}
+#frost .kp .box{border-radius:var(--rad);overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 0 #77603512}
+#frost .kp .kr{min-height:var(--row);display:flex;align-items:center;gap:11px;padding:5px 12px;position:relative}
+#frost .kp .kr+.kr{border-top:1px solid var(--line)}
+#frost .kp .kr svg{width:38px;height:38px;flex:none}
+#frost .kp .txt{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;font-weight:600}
+#frost .kp .txt small{font-size:12.5px;color:var(--dim);font-weight:400;display:block;margin-top:2px}
+#frost .kp .done .txt{color:var(--dim);text-decoration:line-through}
+#frost .kp .kr input{width:22px;height:22px;flex:none;margin:0;accent-color:#14634f}
+#frost .kp .grp{margin-top:10px}
+#frost .kp .grp .kr{min-height:44px;padding:2px 12px}
+#frost .kp .grp .kr svg{width:30px;height:30px}
+#frost .kp .grp .kr .txt{font-size:15px}
+#frost .kp .gh{background:var(--mint);padding:0 12px 0 0;display:flex;align-items:center;gap:10px;width:100%;color:var(--leaf);font-size:15px}
+#frost .kp .gh svg{height:51px;width:62px;flex:none}
+#frost .kp .gh strong{flex:1}
+#frost .kp .gh small{font-size:13px}
+#frost .kp .kt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#frost .kp .kt button{display:grid;justify-items:center;align-content:center;text-align:center;min-height:108px;gap:5px;position:relative;font-weight:600;font-size:14px;overflow-wrap:anywhere;padding:4px;width:100%}
+#frost .kp .kt span{max-width:100%;min-width:0}
+#frost .kp .kt svg{width:58px}
+#frost .kp .kt i{position:absolute;top:5px;right:7px;font:18px Arial;color:var(--leaf)}
+#frost .kp .bin{padding:12px;border-radius:var(--rad);background:var(--mint);color:var(--leaf);margin-top:14px}
+#frost .kp .bin strong{display:block;margin-bottom:10px}
+#frost .kp .bin button{display:inline-flex;align-items:center;gap:5px;background:var(--paper);margin:0 6px 5px 0;padding:5px 9px;border-radius:14px;font-size:14px;overflow-wrap:anywhere;max-width:100%}
+#frost .kp form{display:flex;gap:6px;margin-top:13px}
+#frost .kp form input{min-width:0;flex:1;background:var(--paper);color:var(--ink);font:16px "Segoe UI",sans-serif;border:1px solid var(--line);border-radius:14px;padding:10px}
+#frost .kp form button{border-radius:13px;padding:0 14px;color:#fffaeb;background:#10584c;font-weight:600}
+#frost .kp .foot{color:var(--dim);margin:11px 0 1px;text-align:center;font-size:12px}
+#frost .kp .empty{padding:18px;text-align:center;color:var(--leaf)}
+
+#frost .myDay .md-phone .packEntry{padding:9px 12px;gap:9px;background:var(--mint);color:var(--pine);margin:10px 0;min-height:48px;font-weight:600}
+#frost .myDay .packEntry span{flex:1}
+#frost .kp .kh>svg{inset:0;position:absolute;height:100%;width:100%}
+#frost .kp .kh h2{font-size:clamp(24px,7.6cqw,32px)}
+#frost .kp .kc .kitRow{display:flex;align-items:center}
+#frost .kp .kc .kitRow+.kitRow{border-top:1px solid var(--line)}
+#frost .kp .kc label.kr{flex:1;min-width:0;flex-direction:row;cursor:pointer}
+#frost .kp .kc .kr input{min-height:0;min-width:22px;padding:0;appearance:auto;cursor:pointer}
+#frost .kp .kc .removeKit{min-width:44px;font-size:22px;text-align:center;color:var(--rose)}
+#frost .kp .kc .foot{overflow-wrap:anywhere}
+#frost .kp .kc .bin button{white-space:normal;display:inline-block;overflow-wrap:anywhere}
+#frost .kp .kc .ktop button{padding:0 6px}
+#frost .kp .kc .ktop span{font-size:18px}
+#frost .kp .kc form input{width:0}
+
+#frost .kp .kh small{font-size:11px;color:#ffda8a;letter-spacing:1.3px;text-transform:uppercase;font-weight:650}
+#frost .kp .kh .kcount{display:inline-block;background:#103b44;padding-right:6px}
+#frost .kp .kh h2{font-size:clamp(22px,7.6cqw,32px)}
+#frost .kp .kc .kr .txt small{line-height:1.28}
+#frost .kp .kc .kr .txt{font-weight:600}
+#frost .kp .kc .kr .txt small{font-weight:400}
 </style></head><body><div id="frost"><main></main></div><style>#frost{--ink:#163d40;--pine:#10584f;--line:#dfdfd0;--paper:#fffef8;--red:#a83532;--muted:#526e6d;color:var(--ink);background:#f8f5ea;font:15px/1.4 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:auto;border-radius:24px;container-type:inline-size;box-shadow:0 8px 34px #21384012;overflow:hidden}
 #frost *{box-sizing:border-box}
 #frost :is(button,input,select,textarea){font:inherit;color:inherit;min-width:0}
@@ -14230,7 +14297,7 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {mount,dirty,identify,saveIdeas,unplan,get connected(){return !!room},get ideas(){return ideas}}
+ return {mount,dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -14934,7 +15001,7 @@ function status(e){
 }
 
 let now,follow=true,expanded=null,packing=null,lastTick='',lastCurrent
-const sampleThings={1:'Тюбинг, Варежки, Термос',2:'Коньки, Перчатки, Билеты',6:'Плед, Мандарины'}
+const sampleThings={1:'Тюбинг, Варежки, Термос, Салфетки',4:'Салфетки, Карта лояльности',2:'Коньки, Варежки, Термос, Билеты, Тёплые носки'}
 const session=new Set()
 function clock(){
  const date=new Date()
@@ -14979,6 +15046,116 @@ function mark(e,k,on){
   localStorage.setItem(key+'-pack-'+e.t[10],JSON.stringify(ids))
  }catch{}
 }
+const packDay=(()=>{
+const bag=path('M-6 -13v-4q6-9 12 0v4','none','#864130',4)+path('M-18 17V-6Q-18-18 0-18T18-6V17Q18 22 12 22H-12Q-18 22-18 17','#c84b31','#833924',1.5)+path('M-12 4h24v13h-24Z','#efaa43','#81362b',1.5)+path('M-11 8h22M-6-9h12v6H-6Z','#ffe8bc','#793e2c',1.5)
+const pictures=[
+ dot(0,2,21,'#b3372e')+dot(0,-2,20,'#e65939')+dot(0,-1,11,'#792c2a')+dot(0,2,8,'#ffe2a2')+path('M-17 -6l6 2M17-6l-6 2M-4 12v5','none','#ffe0a0',4),
+ path('M-14 15L-19-5Q-20-21-7-19Q2-19 4-4Q18-11 14 0L5 14Z','#cb4634')+path('M-14 13L6 10L7 18L-13 21Z','#236d60')+star(-7,-4,1),
+ path('M-9-14H9Q13-13 13-6V18Q13 22 9 22H-9Q-12 22-12 18V-6Q-12-12-9-14','#297264')+path('M-10-21H10V-13H-10Z','#cc5235')+path('M-12 11H13M-11-9H12','none','#ffc879',3)+star(0,1,.9),
+ path('M-21-5H21V17H-21Z','#5688a6')+path('M-8-5Q-18-25-1-17Q8-23 10-5','#fffdf2','#75a0ac',1.5)+star(0,6,.9),
+ path('M-22-14H22V15H-22Z','#216559')+path('M-22-7H22','none','#edb745',5)+star(10,6,.9),
+ path('M-12 11V18M12 11V18M-20 18H15Q22 18 22 12','none','#366174',3)+path('M-18-17H1Q1 1 15 1Q22 1 20 11H-18Z','#fffefa','#36566b',2)+path('M-19-17H1','none','#c64b35',6)+path('M-6-9H2M-6-4H4M-6 1H7','none','#456575',2),
+ path('M-22-13H22V-3Q15 1 22 5V14H-22V5Q-15 1-22-3Z','#fbb951','#98492a',1.5)+path('M9-12V14','none','#a64d20',2)+star(-5,0,.98).replace('#ffdb85','#ad422d'),
+ path('M-12-18H7V1Q28 6 16 17Q11 21-12 12Z','#bf4836')+path('M-13-17H9M-11-9H6','none','#f8bf63',5)+star(-3,4,.85),bag]
+function icon(i){return '<svg aria-hidden="true" viewBox="-29 -29 58 58">'+dot(0,0,29,['#ffe8cf','#f9eac3','#d9efe4','#e0edf4'][Math.abs(i)%4])+g(0,0,.94,pictures[i]||bag)+'</svg>'}
+
+const topArt=banner.replace('translate(273 29)','translate(291 22)').replace('#fbf6eb','var(--base)').replace('</svg>',g(285,85,1.12,bag)+'</svg>')
+const kind=name=>[/тюбинг|ватрушк/,/вареж|перчат/,/термос|бутыл/,/салфет/,/карт[ау]/,/коньк/,/билет/,/носк/].findIndex(re=>re.test(name))
+const norm=x=>x.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+const drafts=new Map(),memory=new Map()
+const storage=()=>demo?'example'+day:cloud.kitKey+'-'+day
+let warning=''
+function extras(){
+ const id=storage()
+ if(!demo&&!memory.has(id)){
+  try{
+   const data=JSON.parse(localStorage.getItem(id)||'[]')
+   if(Array.isArray(data))return data.filter(t=>typeof t?.name==='string')
+  }catch{warning='Не удалось прочитать список на устройстве.'}
+ }
+ return memory.get(id)||[]
+}
+function save(a){
+ const id=storage()
+ if(!demo)try{localStorage.setItem(id,JSON.stringify(a));memory.delete(id);return}catch{warning='Не удалось сохранить. Изменения доступны до перезагрузки.'}
+ memory.set(id,a)
+}
+function collect(rows){
+ const groups=new Map()
+ function entry(name){
+  const id=norm(name)
+  if(!groups.has(id))groups.set(id,{name,refs:[],sources:new Set(),done:false})
+  return groups.get(id)
+ }
+ rows.forEach(e=>e.kit.forEach((name,k)=>{
+  const x=entry(name)
+  x.refs.push([e,k]);x.sources.add(e.t[5]);x.done||=checked(e,k)
+ }))
+ extras().forEach((a,index)=>{
+  const x=entry(a.name)
+  x.extra=index;x.done||=!!a.done
+ })
+ return [...groups.values()]
+}
+function toggle(x,on){
+ for(const [e,k] of x.refs)mark(e,k,on)
+ if(x.extra!==undefined){
+  const a=extras();a[x.extra].done=on;save(a)
+ }
+}
+function entry(rows){
+ const a=collect(rows)
+ return '<button type="button" data-a="packDay" class="packEntry">'+ico('bag',22)+'<span>Сборы в дорогу</span><small>'+(a.length?a.filter(x=>x.done).length+' из '+a.length:'На весь день')+'</small>'+ico('right')+'</button>'
+}
+function paint(){
+ const id=storage(),a=collect(list(day).map(event)),n=a.filter(x=>x.done).length
+ const row=(x,i)=>{
+  const place=[...x.sources].join(' · ')||'На весь день'
+  const del=x.extra===undefined?'':'<button type="button" class="removeKit" data-del="'+i+'" aria-label="Убрать из дополнительных вещей · '+esc(x.name)+'">×</button>'
+  return '<div class="kitRow"><label class="kr">'+icon(kind(norm(x.name)))+'<span class="txt">'+esc(x.name)+'<small>'+esc(place)+'</small></span><input type="checkbox" data-put="'+i+'"></label>'+del+'</div>'
+ }
+ const left=a.map((x,i)=>x.done?'':row(x,i)).join('')
+ const packed=a.map((x,i)=>x.done?'<button type="button" data-return="'+i+'" aria-label="Вернуть в список · '+esc(x.name)+'">✓ '+esc(x.name)+' ×</button>':'').join('')
+ const count=a.length?'Собрано '+n+' из '+a.length:'Список на весь день'
+ const date=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+' · '+label(day)
+ main.innerHTML='<div class="kp"><div class="kh">'+topArt+'<small>'+date+'</small><h2>Сборы в дорогу</h2><div class="kcount" role="status">'+count+'</div><div class="kbar"><div style="width:'+(a.length?n/a.length*100:0)+'%"></div></div></div>'+
+ '<div class="kc"><div class="ks ktop"><button type="button" data-a="packBack">← Мой день</button><span>Осталось · '+(a.length-n)+'</span></div>'+
+ '<div class="box">'+(left||'<div class="empty">'+(a.length?'Всё собрано. Можно ехать!':'Добавь вещи здесь или в карточке мероприятия.')+'</div>')+'</div>'+
+ (packed?'<div class="bin"><strong>В рюкзаке · '+n+'</strong>'+packed+'</div>':'')+
+ '<form><input type="text" aria-label="Новая вещь" placeholder="Что ещё взять?" maxlength="80" required><button type="submit">Добавить</button></form>'+
+ '<div class="foot" role="status">'+(warning||(demo?'Пример · Изменения не попадут в твои планы':'Дополнительные вещи и отметки остаются на этом устройстве'))+'</div></div></div>'
+ const el=main.querySelector('.kp'),input=el.querySelector('input[type=text]')
+ input.value=drafts.get(id)||''
+ input.oninput=()=>drafts.set(id,input.value)
+ el.querySelector('form').onsubmit=ev=>{
+  ev.preventDefault();ev.stopPropagation()
+  const name=input.value.trim().replace(/\s+/g,' ')
+  if(!name)return
+  if(a.some(x=>norm(x.name)===norm(name))){el.querySelector('.foot').textContent='Уже в списке · '+name;input.value='';drafts.delete(id);return}
+  save([...extras(),{name,done:false}]);drafts.delete(id);draw()
+  main.querySelector('.kp input[type=text]').focus({preventScroll:true})
+ }
+ el.onchange=ev=>{
+  const i=ev.target.dataset.put
+  if(i===undefined)return
+  toggle(a[i],true);draw()
+  const rest=main.querySelectorAll('[data-put]')
+  const next=Array.from(rest).find(x=>+x.dataset.put>+i)||rest[0]||main.querySelector('[data-return]')
+  next?.focus({preventScroll:true})
+ }
+ el.onclick=ev=>{
+  const b=ev.target.closest('button')
+  if(!b)return
+  if(b.dataset.return!==undefined){toggle(a[b.dataset.return],false);draw()}
+  if(b.dataset.del!==undefined){
+   const x=a[b.dataset.del]
+   if(x.extra!==undefined){save(extras().filter((_,j)=>j!==x.extra));draw()}
+  }
+ }
+}
+return {entry,paint,collect,toggle}
+})()
+
 function pack(e,j){
  if(!e.kit.length)return ''
  const n=e.kit.filter((_,i)=>checked(e,i)).length,show=packing===e.id
@@ -15014,6 +15191,7 @@ function paint(){
  }).join('')
  const notice=!rows.length?'День свободен':!active?'На сегодня всё':!today?(day>d?'Планы на '+label(day):'Ранее · '+label(day)):''
  main.innerHTML='<div class="myDay"><div class="md-phone">'+heading+'<div class="md-inside">'+nav+(notice?'<div class="md-status">'+notice+'</div>':'')+(line?'<div class="md-box md-line">'+line+'</div>':'')+(demo?'<div class="md-end">Пример · 2 января 2027</div>':'')+'</div></div></div>'
+ main.querySelector('.md-nav').insertAdjacentHTML('afterend',packDay.entry(rows))
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
@@ -15026,7 +15204,10 @@ function paint(){
  el.onchange=ev=>{
   const input=ev.target,e=rows.find(r=>r.id===expanded)
   if(!e||input.dataset.item===undefined)return
-  mark(e,+input.dataset.item,input.checked)
+  const x=packDay.collect(rows).find(item=>item.refs.some(([source,k])=>source===e&&k===+input.dataset.item))
+  if(x)packDay.toggle(x,input.checked)
+  el.querySelectorAll('[data-item]').forEach(box=>box.checked=checked(e,+box.dataset.item))
+  main.querySelector('.packEntry').outerHTML=packDay.entry(rows)
   const count=e.kit.filter((_,k)=>checked(e,k)).length
   el.querySelector('.md-pack button span:last-of-type').textContent=count===e.kit.length?'Всё готово ✓':count+' из '+e.kit.length
  }
@@ -15038,7 +15219,7 @@ function tick(){
 }
 setInterval(tick,5000)
 document.addEventListener('visibilitychange',tick)
-return {initial,open,paint,entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'}
+return {initial,open,paint,paintKit:packDay.paint,entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'}
 })()
 
 // END MY DAY
@@ -15088,6 +15269,7 @@ function paintPlanner(){
  if(view===3&&!edit){bank.paint();return}
  if(view===4&&!edit){finder.paint();return}
  if(view===5&&!edit){myDay.paint();return}
+ if(view===6&&!edit){myDay.paintKit();return}
  if(onPhone){mobileHome();return}
 
 const count=days.filter((_,i)=>!list(i).length).length;
@@ -15161,6 +15343,7 @@ function onClick(e){
  if(a==='ideas'&&!demo){bank.open();return}
  if(a==='findTime'){finder.open();return}
  if(a==='myDay'||a==='myDate'){myDay.open(a==='myDate'?day:undefined);return}
+ if(a==='packDay'||a==='packBack'){view=a==='packDay'?6:5;draw();host.scrollIntoView({block:'start'});return}
  if(a==='finderBack'){finder.back();return}
  const n=Number(a.match(/[0-9]+/)?.[0]);msg='';if(mobileAction(a))return;if(handleDay(a,n))return;
  if(a.startsWith('filter')||a==='demo')pageIndex=0;
