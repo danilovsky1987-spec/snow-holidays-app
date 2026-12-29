@@ -1578,6 +1578,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .kp .kc .kr .txt small{line-height:1.28}
 #frost .kp .kc .kr .txt{font-weight:600}
 #frost .kp .kc .kr .txt small{font-weight:400}
+#frost .kp .kc .kitTools,#frost .kp .kc .kitFilters{display:flex;align-items:center;flex-wrap:wrap;gap:4px;justify-content:space-between;margin:0 0 10px}
+#frost .kp .kc .kitTools button,#frost .kp .kc .kitFilters button,#frost .kp .kc .kitRow select{background:#e4f0e9;color:#16594e;border:0;border-radius:12px;font-size:13px;padding:8px;min-height:40px;font-weight:600}
+#frost .kp .kc button[data-kit-status]{background:transparent;font-size:12px;padding:4px 0;font-weight:500}
+#frost .kp .kc .kitFilters button{flex:auto;padding:6px;background:#f5ead9}
+#frost .kp .kc .kitFilters button[aria-pressed=true]{background:#15564c;color:white}
+#frost .kp .kc .kitRow select{width:92px;flex:none;margin:0 4px;padding:4px}
+#frost .kp .kc .kitRow:has(select) .kr{gap:6px;padding-inline:4px}
+@media(max-width:380px){#frost .kp .kc .kitRow:has(select) svg{display:none}}
 #frost .bu{--paper:#fffef8;--base:#f8f3e7;--ink:#13393c;--mut:#506769;--pine:#125849;--mint:#dfefe6;--line:#e1dfd0;--red:#a43324;container-type:inline-size;margin:auto;width:min(100%,510px);--radius:18px;background:var(--base);color:var(--ink);font:15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:26px;box-shadow:0 8px 25px #15373e15,0 0 0 1px #88764729;overflow:hidden;font-variant-numeric:tabular-nums}
 #frost .bu *{box-sizing:border-box}
 #frost .bu :is(h2,h3){font:normal 23px/1.16 Georgia,serif;letter-spacing:-.65px;margin:0;color:inherit}
@@ -14736,11 +14744,11 @@ return self.jsQR})();
   if(blocked||localStorage.getItem(key)!==stored||localStorage.getItem(ideaKey)!==ideaRaw||localStorage.getItem(ns)!==configRaw||
     (room&&localStorage.getItem(room.baseKey)!==baseRaw))throw failure('В другой вкладке изменились планы или подключение. Обнови страницу.')
  }
- async function keys(code){
+ async function keys(code,scope=''){
   if(!good(code))throw failure('Проверь код календаря. В нём 26 букв и цифр.');
   if(!window.crypto?.subtle)throw failure('Открой календарь по защищённой ссылке в современном браузере.');
   const material=await crypto.subtle.importKey('raw',utf.encode(code),'HKDF',false,['deriveKey','deriveBits']);
-  const args=label=>({name:'HKDF',hash:'SHA-256',salt:utf.encode('snow-holidays-2027/v2'),info:utf.encode(label)});
+  const args=label=>({name:'HKDF',hash:'SHA-256',salt:utf.encode('snow-holidays-2027/v2'),info:utf.encode(scope+label)});
   const id=Array.from(new Uint8Array(await crypto.subtle.deriveBits(args('location'),material,256)),n=>n.toString(16).padStart(2,'0')).join('');
   const aes=await crypto.subtle.deriveKey(args('content'),material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   return {code,url:server+'/snow-holidays/snow27_'+id+'.json',aes,aad:utf.encode('snow2/'+id),baseKey:ns+'-base-'+id}
@@ -14777,6 +14785,7 @@ return self.jsQR})();
   const data=Array.isArray(saved)?{events:verify(saved),ideas:[]}:unpack(saved);
   if((stored===null&&data.events.length)||(ideaRaw===null&&(data.ideas.length||data.limit!=null)))throw failure('Личная копия отсутствует. Восстанови её из файла перед обменом.');
   baseCap=data.limit??null;base=data.events;baseIdeas=data.ideas;baseRaw=raw;room=r
+  setTimeout(()=>{if(room===r&&!demo){if(main.querySelector('.kp,.myDay'))draw();else if(localStorage.getItem(r.baseKey+'-kit-v1-pending'))kitSync.schedule()}},0)
  }
  async function connect(create,code){
   if(blocked||room||busy||edit||demo)return;
@@ -14853,6 +14862,122 @@ return self.jsQR})();
   }catch(e){mark('Нет связи',e.userMessage||'Не получилось сверить планы. Повторю при восстановлении связи.')}
   finally{busy=false;if(dialog.open)render()}
  }
+
+// Independent, encrypted packing register. A check, an assignment and an extra
+// are separate fields, so different edits survive disconnected devices.
+const kitSync=(()=>{
+ let state,waiting,busy=false,repeat=false
+ const actor=crypto.randomUUID()
+ const localKey=()=>room?.baseKey+'-kit-v1'
+ const norm=s=>s.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+ const id=(d,name,field)=>d+'|'+field+'|'+norm(name)
+ function merge(a,b){
+  const out={...a}
+  for(const [k,v] of Object.entries(b)){
+   if(!/^(?:[0-9]|1[01])\|[xeo]\|.+$/u.test(k)||!Array.isArray(v)||!Number.isSafeInteger(v[0])||typeof v[1]!=='string'||!(typeof v[2]==='string'||typeof v[2]==='boolean'))throw Error('kit')
+   const old=out[k]
+   if(!old||v[0]>old[0]||v[0]===old[0]&&v[1]>old[1])out[k]=v
+  }
+  return out
+ }
+ function write(s){
+  try{
+   if(localStorage.getItem(ns)!==s.r.code)throw Error()
+   s.data=merge(s.data,JSON.parse(localStorage.getItem(s.id)||'{}'))
+   localStorage.setItem(s.id,json(s.data));s.unsaved=false
+  }catch{s.unsaved=true}
+ }
+ function currentKit(){
+  if(demo||!room)return null
+  if(state?.r===room)return state
+  const s=state={r:room,id:localKey(),data:{},status:'Проверяю сборы…'}
+  try{
+   s.data=merge({},JSON.parse(localStorage.getItem(s.id)||'{}'))
+   for(let d=0;d<12;d++){
+    const old=JSON.parse(localStorage.getItem(room.baseKey+'-day-extras-'+d)||'[]')
+    for(const x of old)if(x?.name?.trim()){
+     s.data[id(d,x.name,'e')]??=[1,'',x.name]
+     if(x.done)s.data[id(d,x.name,'x')]??=[1,'',true]
+    }
+   }
+  }catch{s.unsaved=true}
+  schedule()
+  return s
+ }
+ function field(name,k){return currentKit()?.data[id(day,name,k)]?.[2]}
+ function change(name,patch,legacy=false){
+  const s=currentKit();if(!s)return
+  let changed=false
+  for(const [k,value] of Object.entries(patch)){
+   const tag=id(day,name,k),old=s.data[tag]
+   if(legacy&&old||old?.[2]===value)continue
+   s.data[tag]=legacy?[1,'',value]:[Math.max(Date.now(),(old?.[0]||0)+1),actor,value];changed=true
+  }
+  if(changed){write(s);try{localStorage.setItem(s.id+'-pending','1')}catch{};s.status='Сохранено · ждёт обмена';notice();schedule()}
+ }
+ function extras(){
+  const s=currentKit()
+  return Object.entries(s.data).filter(([k,x])=>k.startsWith(day+'|e|')&&x[2]).sort((a,b)=>a[1][0]-b[1][0]||a[0].localeCompare(b[0])).map(([,x])=>({name:x[2],done:!!field(x[2],'x')}))
+ }
+ function status(){
+  const s=currentKit()
+  return !s?'На этом устройстве':s.unsaved?'Не удалось сохранить на устройстве':!navigator.onLine?'Без сети · изменения сохраняются на устройстве':s.status
+ }
+ function notice(){document.querySelectorAll('#frost [data-kit-status]').forEach(el=>el.textContent=status())}
+ function refresh(){
+  if(demo||edit||!main.querySelector('.kp,.myDay'))return
+  const el=document.activeElement
+  if(el?.matches('.kp select')||el?.matches('.kp input[type=text]')&&el.value){
+   el.addEventListener('blur',()=>setTimeout(()=>{if(main.contains(el))refresh()},120),{once:true});return
+  }
+  draw()
+ }
+ function schedule(){clearTimeout(waiting);waiting=setTimeout(sync,500)}
+ async function sync(){
+  if(!room||blocked||demo||document.hidden||!navigator.onLine)return
+  if(state?.r!==room&&!main.querySelector('.kp,.myDay')&&!localStorage.getItem(localKey()+'-pending'))return
+  if(busy){repeat=true;return}
+  busy=true
+  const s=currentKit()
+  const guard=()=>{if(s.r!==room||demo||blocked||localStorage.getItem(ns)!==room.code)throw Error()}
+  try{
+   guard()
+   const r=await keys(room.code,'kit-v1/')
+   const {box,tag}=await request(r)
+   guard()
+   let remote={}
+   if(box!==null){
+    if(box.v!==2||box.data.length>1200100)throw Error()
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv),additionalData:r.aad},r.aes,decode(box.data))
+    remote=merge({},JSON.parse(text.decode(bytes)))
+   }
+   guard()
+   const before=json(s.data)
+   s.data=merge(s.data,remote);write(s)
+   const data={...s.data}
+   if(before!==json(data))refresh()
+   if(Object.keys(data).some(k=>json(data[k])!==json(remote[k]))){
+    const raw=utf.encode(json(data)),iv=random(12)
+    if(raw.length>890000)throw Error()
+    const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:r.aad},r.aes,raw)
+    guard();await request(r,tag,{v:2,iv:encode(iv),data:encode(new Uint8Array(sealed))})
+   }
+   guard()
+   if(json(data)!==json(s.data))repeat=true
+   if(!repeat&&localStorage.getItem(s.id)===json(data))localStorage.removeItem(s.id+'-pending')
+   s.status=repeat?'Сверяю изменения…':'✓ Сборы синхронизированы'
+  }catch(e){s.status='Ждёт обмена · повторить';if(e.retry)repeat=true}
+  finally{busy=false;notice();if(repeat){repeat=false;schedule()}}
+ }
+ window.addEventListener('online',schedule)
+ window.addEventListener('offline',notice)
+ window.addEventListener('storage',e=>{if(state&&e.key===state.id&&e.newValue&&state.r===room){
+  try{state.data=merge(state.data,JSON.parse(e.newValue));refresh();schedule()}catch{}
+ }})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()})
+ setInterval(()=>{if(main.querySelector('.kp,.myDay')||room&&state?.r===room&&localStorage.getItem(state.id+'-pending'))sync()},9000)
+ return {field,change,extras,status,sync,schedule}
+})()
 
 // Immutable attachments, one encrypted index and independent ciphertext chunks.
 // No attachment bytes or identifiers are added to the calendar snapshot.
@@ -15449,7 +15574,7 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
+ return {kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -16307,7 +16432,15 @@ function keyFor(e,k){
  return n
 }
 function checked(e,k){
- if(!demo&&e.t[10])try{return JSON.parse(localStorage.getItem(key+'-pack-'+e.t[10])||'[]').includes(keyFor(e,k))}catch{}
+ if(!demo&&cloud.connected){
+  const value=cloud.kitSync.field(e.kit[k],'x')
+  if(value!==undefined)return value
+ }
+ if(!demo&&e.t[10])try{
+  const old=JSON.parse(localStorage.getItem(key+'-pack-'+e.t[10])||'[]').includes(keyFor(e,k))
+  if(old&&cloud.connected)cloud.kitSync.change(e.kit[k],{x:true},true)
+  return old
+ }catch{}
  return session.has(keyFor(e,k))
 }
 function mark(e,k,on){
@@ -16337,7 +16470,21 @@ const norm=x=>x.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
 const drafts=new Map(),memory=new Map()
 const storage=()=>demo?'example'+day:cloud.kitKey+'-'+day
 let warning=''
+const shared=()=>!demo&&cloud.connected,people=['Я','Супруга','Сын'],owners=new Map()
+let team=false,filter='',view=''
+function assign(x,o){
+ if(shared())return cloud.kitSync.change(x.name,{o})
+ const key=storage()+'-owner-'+norm(x.name)
+ owners.set(key,o)
+ if(!demo)try{localStorage.setItem(key,o)}catch{warning='Назначение сохранено до перезагрузки'}
+}
+function owner(x){
+ if(shared())return cloud.kitSync.field(x.name,'o')||''
+ const key=storage()+'-owner-'+norm(x.name)
+ try{return owners.get(key)??(!demo&&localStorage.getItem(key)||'')}catch{return ''}
+}
 function extras(){
+ if(shared())return cloud.kitSync.extras()
  const id=storage()
  if(!demo&&!memory.has(id)){
   try{
@@ -16348,6 +16495,12 @@ function extras(){
  return memory.get(id)||[]
 }
 function save(a){
+ if(shared()){
+  const ks=cloud.kitSync,before=ks.extras()
+  for(const x of before)if(!a.some(y=>norm(y.name)===norm(x.name)))ks.change(x.name,{e:false,x:false,o:''})
+  for(const x of a)if(!before.some(y=>norm(y.name)===norm(x.name)))ks.change(x.name,{e:x.name,x:false,o:filter})
+  return
+ }
  const id=storage()
  if(!demo)try{localStorage.setItem(id,JSON.stringify(a));memory.delete(id);return}catch{warning='Не удалось сохранить. Изменения доступны до перезагрузки.'}
  memory.set(id,a)
@@ -16370,6 +16523,7 @@ function collect(rows){
  return [...groups.values()]
 }
 function toggle(x,on){
+ if(shared())return cloud.kitSync.change(x.name,{x:on})
  for(const [e,k] of x.refs)mark(e,k,on)
  if(x.extra!==undefined){
   const a=extras();a[x.extra].done=on;save(a)
@@ -16381,21 +16535,29 @@ function entry(rows){
 }
 function paint(){
  const id=storage(),a=collect(list(day).map(event)),n=a.filter(x=>x.done).length
+ if(view!==id){view=id;team=false;filter=''}
+ a.forEach(x=>x.owner=owner(x))
+ const visible=x=>!filter||x.owner===filter
+ const shown=a.filter(visible),ready=shown.filter(x=>x.done).length
+ const controls='<div class="kitTools"><button type="button" data-team aria-expanded="'+team+'">Кто что берёт '+(team?'−':'+')+'</button>'+
+ (shared()?'<button type="button" data-kit-status aria-live="polite">'+cloud.kitSync.status()+'</button>':'')+'</div>'+
+ (team?'<div class="kitFilters">'+['',...people].map(o=>'<button type="button" data-filter="'+o+'" aria-pressed="'+(o===filter)+'">'+(o||'Все')+' <b>'+a.filter(x=>!x.done&&(!o||x.owner===o)).length+'</b></button>').join('')+'</div>':'')
  const row=(x,i)=>{
   const place=[...x.sources].join(' · ')||'На весь день'
   const del=x.extra===undefined?'':'<button type="button" class="removeKit" data-del="'+i+'" aria-label="Убрать из дополнительных вещей · '+esc(x.name)+'">×</button>'
-  return '<div class="kitRow"><label class="kr">'+icon(kind(norm(x.name)))+'<span class="txt">'+esc(x.name)+'<small>'+esc(place)+'</small></span><input type="checkbox" data-put="'+i+'"></label>'+del+'</div>'
+  const select=team?'<select aria-label="Кто берёт · '+esc(x.name)+'" data-owner="'+i+'">'+['',...people].map(o=>'<option value="'+o+'"'+(x.owner===o?' selected':'')+'>'+(o||'Общее')+'</option>').join('')+'</select>':''
+  return '<div class="kitRow"><label class="kr">'+icon(kind(norm(x.name)))+'<span class="txt">'+esc(x.name)+'<small>'+esc(place)+'</small></span><input type="checkbox" data-put="'+i+'"></label>'+select+del+'</div>'
  }
- const left=a.map((x,i)=>x.done?'':row(x,i)).join('')
- const packed=a.map((x,i)=>x.done?'<button type="button" data-return="'+i+'" aria-label="Вернуть в список · '+esc(x.name)+'">✓ '+esc(x.name)+' ×</button>':'').join('')
+ const left=a.map((x,i)=>!visible(x)||x.done?'':row(x,i)).join('')
+ const packed=a.map((x,i)=>visible(x)&&x.done?'<button type="button" data-return="'+i+'" aria-label="Вернуть в список · '+esc(x.name)+'">✓ '+esc(x.name)+(team&&x.owner?' · '+esc(x.owner):'')+' ×</button>':'').join('')
  const count=a.length?'Собрано '+n+' из '+a.length:'Список на весь день'
  const date=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+' · '+label(day)
  main.innerHTML='<div class="kp"><div class="kh">'+topArt+'<small>'+date+'</small><h2>Сборы в дорогу</h2><div class="kcount" role="status">'+count+'</div><div class="kbar"><div style="width:'+(a.length?n/a.length*100:0)+'%"></div></div></div>'+
- '<div class="kc"><div class="ks ktop"><button type="button" data-a="packBack">← Мой день</button><span>Осталось · '+(a.length-n)+'</span></div>'+
- '<div class="box">'+(left||'<div class="empty">'+(a.length?'Всё собрано. Можно ехать!':'Добавь вещи здесь или в карточке мероприятия.')+'</div>')+'</div>'+
- (packed?'<div class="bin"><strong>В рюкзаке · '+n+'</strong>'+packed+'</div>':'')+
+ '<div class="kc"><div class="ks ktop"><button type="button" data-a="packBack">← Мой день</button><span>Осталось · '+(shown.length-ready)+'</span></div>'+controls+
+ '<div class="box">'+(left||'<div class="empty">'+(filter?'У этого участника больше нет вещей к сбору':a.length?'Всё собрано. Можно ехать!':'Добавь вещи здесь или в карточке мероприятия.')+'</div>')+'</div>'+
+ (packed?'<div class="bin"><strong>В рюкзаке · '+ready+'</strong>'+packed+'</div>':'')+
  '<form><input type="text" aria-label="Новая вещь" placeholder="Что ещё взять?" maxlength="80" required><button type="submit">Добавить</button></form>'+
- '<div class="foot" role="status">'+(warning||(demo?'Пример · Изменения не попадут в твои планы':'Дополнительные вещи и отметки остаются на этом устройстве'))+'</div></div></div>'
+ '<div class="foot" role="status">'+(warning||(demo?'Пример · Изменения не попадут в твои планы':shared()?'':'Дополнительные вещи и отметки остаются на этом устройстве'))+'</div></div></div>'
  const el=main.querySelector('.kp'),input=el.querySelector('input[type=text]')
  input.value=drafts.get(id)||''
  input.oninput=()=>drafts.set(id,input.value)
@@ -16403,11 +16565,12 @@ function paint(){
   ev.preventDefault();ev.stopPropagation()
   const name=input.value.trim().replace(/\s+/g,' ')
   if(!name)return
-  if(a.some(x=>norm(x.name)===norm(name))){el.querySelector('.foot').textContent='Уже в списке · '+name;input.value='';drafts.delete(id);return}
+  if(a.some(x=>norm(x.name)===norm(name))||extras().some(x=>norm(x.name)===norm(name))){el.querySelector('.foot').textContent='Уже в списке · '+name;input.value='';drafts.delete(id);return}
   save([...extras(),{name,done:false}]);drafts.delete(id);draw()
   main.querySelector('.kp input[type=text]').focus({preventScroll:true})
  }
  el.onchange=ev=>{
+  if(ev.target.dataset.owner!==undefined){assign(a[ev.target.dataset.owner],ev.target.value);draw();return}
   const i=ev.target.dataset.put
   if(i===undefined)return
   toggle(a[i],true);draw()
@@ -16418,10 +16581,13 @@ function paint(){
  el.onclick=ev=>{
   const b=ev.target.closest('button')
   if(!b)return
+  if(b.hasAttribute('data-team')){team=!team;filter='';draw();return}
+  if(b.dataset.filter!==undefined){filter=b.dataset.filter;draw();return}
+  if(b.hasAttribute('data-kit-status')){cloud.kitSync.sync();return}
   if(b.dataset.return!==undefined){toggle(a[b.dataset.return],false);draw()}
   if(b.dataset.del!==undefined){
    const x=a[b.dataset.del]
-   if(x.extra!==undefined){save(extras().filter((_,j)=>j!==x.extra));draw()}
+   if(x.extra!==undefined){save(extras().filter(t=>norm(t.name)!==norm(x.name)));draw()}
   }
  }
 }
@@ -17279,7 +17445,7 @@ function pack(e,j){
  if(!e.kit.length)return ''
  const n=e.kit.filter((_,i)=>checked(e,i)).length,show=packing===e.id
  const top=btn('pack','',ico('bag',20)+'<span>Взять с собой</span><span>'+(n===e.kit.length?'Всё готово ✓':n+' из '+e.kit.length)+'</span>'+ico(show?'up':'down',16),'aria-expanded="'+show+'"')
- return '<div class="md-pack">'+top+(show?e.kit.map((s,k)=>'<label><input type="checkbox" data-item="'+k+'"'+(checked(e,k)?' checked':'')+'><span>'+esc(s)+'</span></label>').join('')+'<small class="md-caption">Отметки на этом устройстве</small>':'')+'</div>'
+ return '<div class="md-pack">'+top+(show?e.kit.map((s,k)=>'<label><input type="checkbox" data-item="'+k+'"'+(checked(e,k)?' checked':'')+'><span>'+esc(s)+'</span></label>').join('')+'<small class="md-caption"'+(!demo&&cloud.connected?' data-kit-status>'+cloud.kitSync.status():'>Отметки на этом устройстве')+'</small>':'')+'</div>'
 }
 function route(e){
  const part=(s,v)=>'<div><small class="md-caption">'+s+'</small><b>'+v+'</b></div>'
