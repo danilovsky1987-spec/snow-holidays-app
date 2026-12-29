@@ -562,6 +562,141 @@ body.sheets27>*:not(#paper27){display:none!important}
  #frost .land .dock:has(.openFinder){gap:1px;padding-inline:3px}
  #frost .land .dock:has(.openFinder) button{font-size:11px}
 }
+#frost .myDay .md-phone{
+ --ink:#173e43;--dim:#506369;--paper:#fffdf6;--ivory:#f8f3e7;--ed:#e3dccb;--mint:#e3efe7;--pine:#106354;--chin:#a23127;--radius:19px;
+ position:relative;isolation:isolate;container-type:inline-size;margin:auto;width:min(100%,490px);background:var(--ivory);color:var(--ink);font:14px/1.32 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;box-shadow:0 9px 24px #17393819,0 0 0 1px #5d534725;border-radius:31px;overflow:hidden;font-variant-numeric:tabular-nums
+}
+#frost .myDay .md-phone *{box-sizing:border-box}
+#frost .myDay .md-phone :is(h2,h3,h4,small,strong,b,span,time){margin:0;padding:0;color:inherit;letter-spacing:normal;line-height:inherit}
+#frost .myDay .md-phone svg{display:block}
+#frost .myDay .md-phone button{display:flex;align-items:center;justify-content:space-between;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;width:100%;border-radius:12px}
+#frost .myDay .md-phone button:active{filter:brightness(.93)}
+#frost .myDay .md-phone h2,#frost .myDay .md-phone h3{font:normal 24px/1.13 Georgia,serif;letter-spacing:-.65px}
+#frost .myDay .md-phone h2{font-size:34px}
+#frost .myDay .md-phone .md-head{position:relative;isolation:isolate;height:126px;color:#fff8e4;background:linear-gradient(115deg,#0c333c,#16515b);padding:15px 18px 0}
+#frost .myDay .md-head>.md-sky{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+#frost .myDay .md-phone .md-date{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:-7px -4px 2px 0}
+#frost .myDay .md-phone .md-date>span{font-size:11px;font-weight:650;letter-spacing:1.45px;color:#ffdf9b;text-transform:uppercase}
+#frost .myDay .md-phone .md-date label{position:relative;display:flex;align-items:center;min-height:44px}
+#frost .myDay .md-date label>span{display:flex;align-items:center;gap:6px;border-radius:18px;padding:5px 9px;background:#123944ed;color:#fff6e2;border:1px solid #fff4d957;font-size:14px;font-weight:600}
+#frost .myDay .md-date label select{width:100%;height:100%;position:absolute;inset:0;opacity:0;font-size:16px}
+#frost .myDay .md-date label:focus-within{outline:2px solid #ffdd95;border-radius:15px}
+#frost .myDay .md-phone .md-inside{padding:0 14px 16px;position:relative}
+#frost .myDay .md-phone .md-box{background:var(--paper);border:1px solid var(--ed);box-shadow:0 3px 0 #77563914;border-radius:var(--radius);overflow:hidden}
+#frost .myDay .md-phone .md-spread{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#frost .myDay .md-phone .md-caption{font-size:13px;color:var(--dim);display:block}
+#frost .myDay .md-phone .md-strong{font-size:17px;line-height:1.18;display:block;font-weight:650}
+#frost .myDay .md-phone .md-hero{height:224px;padding-top:14px;background:linear-gradient(142deg,#092f39,#145962)}
+#frost .myDay .md-phone .md-hero h2{font-size:30px}
+#frost .myDay .md-phone .md-lead{margin-top:16px;color:#e0f4ec;font-size:15px}
+#frost .myDay .md-phone .md-counter{font:normal 46px/1.12 Georgia,serif;color:#ffda8a;letter-spacing:-1.2px}
+
+
+
+#frost .myDay .md-phone .md-at{display:flex;align-items:center;gap:5px;color:var(--dim);font-size:14px}
+#frost .myDay .md-phone .md-route{display:grid;grid-template-columns:1fr 1.45fr 1fr;border-top:1px dashed var(--ed);padding:10px 7px 12px;text-align:center}
+#frost .myDay .md-phone .md-route>div+div{border-left:1px solid var(--ed)}
+#frost .myDay .md-phone .md-route b{display:block;font-size:15px;margin-top:3px;font-weight:650;white-space:nowrap}
+#frost .myDay .md-phone .md-route>div:first-child b{color:var(--chin)}
+#frost .myDay .md-phone .md-route.home{grid-template-columns:1fr 1fr}
+#frost .myDay .md-phone .md-pack{padding:3px 13px;background:var(--mint);color:var(--pine)}
+#frost .myDay .md-phone .md-pack button{font-weight:600;gap:8px}
+#frost .myDay .md-phone .md-pack button span:first-of-type{flex:1}
+#frost .myDay .md-phone .md-pack button span:last-of-type{font-size:13px}
+#frost .myDay .md-phone .md-pack label{display:flex;gap:11px;align-items:center;min-height:44px;border-top:1px solid color-mix(in srgb,var(--pine) 14%,transparent);color:var(--ink);font-size:15px}
+#frost .myDay .md-phone .md-pack input{height:20px;width:20px;accent-color:#166558;margin:0}
+#frost .myDay .md-phone .md-pack input:checked+span{text-decoration:line-through;color:var(--dim)}
+
+
+
+
+
+#frost .myDay .md-phone .md-text{display:grid;gap:4px;flex:1;min-width:0}
+
+
+
+
+
+
+
+#frost .myDay .md-phone .md-line{position:relative;isolation:isolate;padding:0 11px}
+#frost .myDay .md-phone .md-line:before{content:"";position:absolute;top:48px;bottom:46px;left:99px;border-left:2px dashed var(--ed);z-index:-1}
+#frost .myDay .md-phone .md-stop{display:grid;grid-template-columns:56px 50px 1fr 13px;align-items:center;gap:8px;min-height:83px;border-radius:0}
+#frost .myDay .md-phone .md-stop .yi-art{width:50px;height:50px;box-shadow:0 0 0 4px var(--paper);border-radius:50%}
+#frost .myDay .md-phone .md-stop b{font-size:15px;line-height:1.2}
+#frost .myDay .md-phone .md-stop time{font-size:16px;color:var(--chin);font-weight:650}
+#frost .myDay .md-phone .md-stop time small{font-size:12px;font-weight:400}
+#frost .myDay .md-phone .md-stop[aria-expanded=true]>.yi-art{outline:2px solid var(--pine);outline-offset:2px}
+#frost .myDay .md-phone .md-gap{margin-left:115px;font-size:12px;color:var(--pine);display:flex;align-items:center;gap:7px;min-height:23px}
+#frost .myDay .md-phone .md-gap:after{content:"";height:1px;flex:1;background:var(--ed)}
+#frost .myDay .md-phone .md-fold{isolation:isolate;border:1px solid var(--ed);border-radius:14px;overflow:hidden;background:var(--ivory);margin-bottom:4px}
+#frost .myDay .md-phone .md-fold .md-where{padding:9px 12px 0;font-size:14px;display:flex;align-items:center;gap:6px}
+#frost .myDay .md-phone .md-fold .md-route{border:0}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#frost .myDay .md-phone .md-end{display:flex;justify-content:center;align-items:center;gap:8px;margin:16px auto 0;font-size:12px;color:var(--dim)}
+#frost .myDay .md-phone .md-past{opacity:.67}
+@container(max-width:355px){
+ #frost .myDay .md-phone .md-inside{padding-inline:9px}
+ #frost .myDay .md-phone .md-stop{grid-template-columns:48px 43px 1fr 12px;gap:6px}
+ #frost .myDay .md-phone .md-stop .yi-art{width:43px;height:43px}
+ #frost .myDay .md-phone .md-line:before{left:86px}
+ #frost .myDay .md-phone .md-gap{margin-left:103px}
+
+ #frost .myDay .md-phone .md-route b{font-size:13px}
+
+ #frost .myDay .md-phone .md-hero .md-counter{font-size:38px}
+ #frost .myDay .md-phone .md-date>span{font-size:10px;letter-spacing:1px}
+
+
+}
+
+#frost .myDay .md-phone .md-nav{display:flex;align-items:center;gap:10px;margin:10px 0}
+#frost .myDay .md-phone .md-nav button{justify-content:center;width:auto;flex:1;font-weight:600;color:var(--pine);background:var(--paper);border:1px solid var(--ed)}
+#frost .myDay .md-phone .md-nav button:nth-child(2){color:#fffef3;background:#10574c}
+#frost .myDay .md-phone .md-nav .cloudMeter{flex:none;min-width:44px;width:44px;position:relative}
+#frost .myDay .md-phone .md-nav .cloudMeter span{display:none}
+#frost .myDay .md-phone .md-rem{font-size:14px;color:#fff8e3}
+#frost .myDay .md-phone .md-stop{grid-template-columns:56px 50px minmax(0,1fr) 13px}
+#frost .myDay .md-phone .md-line{background:var(--paper)}
+#frost .myDay .md-phone .md-pack input{min-height:0;min-width:20px;flex:none;padding:0;appearance:auto}
+#frost .myDay .md-phone .md-pack label{display:flex;flex-direction:row;font-weight:400}
+#frost .myDay .md-phone .md-text,#frost .myDay .md-phone .md-pack label{overflow-wrap:anywhere}
+#frost .myDay .md-phone .md-text b{font-size:16px}
+#frost .myDay .md-phone .md-stop.current time{color:var(--pine)}
+#frost .myDay .md-phone .md-line .md-route b{white-space:normal}
+#frost .myDay .md-phone .md-status{padding:14px;font-size:16px}
+#frost .myDay .md-phone .md-counter{font-size:clamp(32px,10cqw,44px)}
+#frost .myDay .md-phone .md-hero{height:212px}
+#frost .myDay .md-phone .md-head>svg{height:100%;width:100%}
+#frost .myDay .md-phone .md-stamp{color:#ffdf9b;font-size:15px}
+#frost .myDay .md-phone .md-where{overflow-wrap:anywhere}
+#frost button.md-entry{display:flex;align-items:center;justify-content:center;gap:7px;background:#10574c;color:#fff9eb;min-height:44px;font-weight:600;padding:8px 14px}
+#frost .land button.md-entry{width:100%;margin:0 0 9px;border-radius:16px}
+#frost .calhead:has(.md-entry){flex-wrap:wrap}
+@container(max-width:355px){
+ #frost .myDay .md-phone .md-stop{grid-template-columns:48px 43px minmax(0,1fr) 12px;gap:6px}
+ #frost .myDay .md-phone .md-text b{font-size:14px}
+ #frost .myDay .md-phone .md-route b{font-size:13px}
+ #frost .myDay .md-phone .md-nav{gap:5px}
+ #frost .myDay .md-phone .md-nav button{font-size:13px}
+}
+@media(max-width:600px){
+ #frost .myDay{margin:-8px}
+ #frost .myDay .md-phone{border-radius:16px}
+}
 </style></head><body><div id="frost"><main></main></div><style>#frost{--ink:#163d40;--pine:#10584f;--line:#dfdfd0;--paper:#fffef8;--red:#a83532;--muted:#526e6d;color:var(--ink);background:#f8f5ea;font:15px/1.4 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:auto;border-radius:24px;container-type:inline-size;box-shadow:0 8px 34px #21384012;overflow:hidden}
 #frost *{box-sizing:border-box}
 #frost :is(button,input,select,textarea){font:inherit;color:inherit;min-width:0}
@@ -13967,9 +14102,9 @@ checkCopy();
  function mount(){
   meter.remove();welcome.remove();quickPair.remove();
   if(demo||edit)return;
-  const anchor=main.querySelector('.crest,.sample,.cover,.bankHead,.findHead');
+  const anchor=main.querySelector('.crest,.sample,.cover,.bankHead,.findHead,.md-nav');
   anchor?.append(meter);
-  if(!room&&!blocked&&!busy&&anchor&&view!==3&&view!==4){
+  if(!room&&!blocked&&!busy&&anchor&&view!==3&&view!==4&&view!==5){
    if(main.querySelector('.days'))anchor.after(quickPair,welcome);
    else anchor.after(welcome)
   }
@@ -14095,7 +14230,7 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {mount,dirty,identify,saveIdeas,unplan,get ideas(){return ideas}}
+ return {mount,dirty,identify,saveIdeas,unplan,get connected(){return !!room},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -14746,6 +14881,167 @@ function openTray(activity){
  tray.onclick=e=>{if(e.target===tray){const r=tray.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)tray.close()}};
  tray.showModal()
 }
+// BEGIN MY DAY
+const myDay=(()=>{
+const path=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'
+const g=(x,y,s,a)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+a+'</g>'
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const star=(x,y,r)=>g(x,y,r,path('M0 -7L2 -2L7 0L2 2L0 7L-2 2L-7 0L-2 -2Z','#ffdb85'))
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const fir=(x,y,s,lit=false)=>g(x,y,s,path('M-3 0H3V-20H-3Z','#74392b')+repeat(3,j=>g(0,-5-j*17,1-j*.19,path('M0 -39L-25 0Q0 8 25 0Z',j===1?'#237565':'#125548')+path('M0 -39L-18 -11Q-9 -10 -4 -15Q2 -10 15 -16Z','#f2fbfb')+(lit?dot(-9,-6,2.7,'#ff995b')+dot(8,-8,3,'#ffcb54')+dot(0,-1,2.5,'#fff5c7'):'')))+(lit?star(0,-66,1.15):''))
+const hut=(x,y,s,c)=>g(x,y,s,path('M-24 0V-30L0 -50 24 -30V0Z',c)+path('M12 -38V-54H19V-31','#903c2a')+path('M-29 -29L0 -55L29 -29L25 -25L0 -45L-25 -25Z','#fffaed')+dot(0,-33,4,'#ffe695')+path('M-16 -22h11v13h-11ZM5 -22h11v13H5Z','#ffda79','#93452b',1.5)+path('M-10 -22v13M10 -22v13M-16 -16h11M5 -16h11','none','#93452b',1))
+const moon=(x,y,s)=>g(x,y,s,path('M0 -16A17 17 0 1 0 19 5A16 16 0 0 1 0 -16','#ffe6a3'))
+const snow=(w,h,k=0)=>repeat(62,j=>dot((j*137+k*35)%w,(j*29+14*j*j)%h,.45+j%4*.28,'#fff9e4bb'))
+const gift=(x,y,s,c)=>g(x,y,s,path('M-15 0h30v-26h-30Z',c)+path('M-17 -25h34v6h-34Z','#ffbb52')+path('M0 -25C-30 -29 -9 -46 0 -25C27 -29 10 -45 0 -25V0','none','#ffd472',3))
+const banner='<svg aria-hidden="true" viewBox="0 0 398 114" preserveAspectRatio="none">'+snow(398,105)+moon(273,29,1)+star(228,14,.6)+star(378,28,.7)+path('M168 110L247 61 277 79 332 34 398 72V114H0Z','#366874')+path('M282 76L332 34 374 64 331 44Z','#abcdd4')+fir(252,95,.59)+fir(385,96,1.06)+path('M154 114Q252 86 398 88V114Z','#b1d6de')+hut(294,98,.93,'#bd503d')+fir(349,97,1.19,true)+fir(231,103,.43)+path('M0 114Q168 112 248 101T398 93V114Z','#fbf6eb')+gift(326,103,.7,'#ca3c2b')+gift(352,105,.52,'#1a6558')+'</svg>'
+function scene(k,square=false,subject=false){
+ const sky=['#405778','#704875','#1c616b','#a14939'][k],ridge=['#85a9c4','#d38b89','#71a0a1','#d08560'][k]
+ const cable=path('M0 3 Q84 36 170 7 T300 8','none','#523732',2)+repeat(13,j=>dot(j*13,6+Math.sin(j*.25)*14,2.8,j%2?'#fff3c1':'#ffbc49'))
+ const booth=(x,y,s)=>g(x,y,s,path('M-30 -34H30V0H-30Z','#9e4636')+path('M-26 -30H26V-11H-26Z','#ffdb80')+path('M-28 -9H28M-25 -28V-10M25 -28V-10','none','#73392a',3)+path('M-25 -48H25L35 -32H-35Z','#cb4932')+repeat(4,j=>path('M'+(-22+j*12)+' -48l-5 16h8l4 -16Z','#fff1d8'))+path('M-26 -48H26','none','#fff9ec',5)+gift(-8,-10,.37,'#b63837')+gift(9,-10,.47,'#21745b'))
+ const subjects=[
+  hut(63,93,.8,'#be5239')+fir(202,95,1.16,true)+path('M16 104Q160 79 277 105Q258 129 20 121Z','#aed6e6')+g(145,123,1.14,path('M-22 -16v11M16 -16v11M-33 -6h56q10 0 10-8','none','#406378',3)+path('M-29 -60H1Q-2 -32 20 -30Q34 -29 30 -17H-29Z','#fffbea','#416176',2)+path('M-30 -59H2','none','#ca4832',7)+path('M-10 -49H2M-9 -43H5M-7 -37H10','none','#416176',2))+star(103,80,.7),
+  fir(205,105,1.2,true)+fir(89,106,.76)+hut(142,114,1.34,'#bc4736')+gift(176,118,.65,'#245e56')+cable,
+  fir(186,95,1.14)+fir(102,89,.73)+path('M0 76Q65 64 144 95T280 83V140H0Z','#deedf2')+g(132,121,1.2,path('M-31 -27L-23 -7M13 -29L20 -7M-44 -7H31Q51 -8 40 -20','none','#8d4633',4)+path('M-40 -26H27M-34 -34H24','none','#cb442e',8)+path('M26 -28Q52 -32 40 -56','none','#83402b',2.5)+gift(-7,-37,.75,'#b63a2c'))+star(87,43,.8),
+  hut(64,96,.8,'#ae392e')+fir(210,96,1.05,true)+g(147,119,1.13,path('M18 -44C55 -50 42 -16 19 -17','none','#b63529',7)+path('M-29 -49H26L20 -7Q-2 0 -23 -7Z','#c84230')+path('M-29 -49H26','none','#fffaea',6)+path('M-11 -56Q-18 -63 -10 -71M7 -56Q16 -64 8 -74','none','#fff6db',3)+star(-2,-25,1.4))+gift(98,112,.48,'#207459')
+ ]
+ if(subject)return subjects[k]
+ return '<svg class="yi-art" aria-hidden="true" viewBox="'+(square?'69 0 142 140':'0 0 280 140')+'" preserveAspectRatio="xMidYMid slice"><rect width="280" height="140" fill="'+sky+'"/>'+snow(280,105,k)+moon(224,26,.84)+star(82,32,.79)+star(256,14,.47)+path('M0 86L57 50L99 72L164 30L220 70L265 49L280 61V140H0Z',ridge)+path('M127 54L164 30L195 52L166 41L158 46L154 42Z','#e1ecea')+fir(10,99,1.19)+fir(39,100,.78)+fir(245,95,.66)+fir(267,100,1.04)+path('M0 90Q79 104 156 88T280 91V140H0Z','#c5dfe6')+path('M0 107Q60 86 140 100T280 93V140H0Z','#faf9ef')+subjects[k]+path('M0 127Q60 116 151 128T280 116V141H0Z','#fffdf5')+'</svg>'
+}
+const ico=(name,size=17)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+({
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ down:'<path d="M5 9l7 7 7-7"/>',right:'<path d="M9 5l7 7-7 7"/>',up:'<path d="M5 15l7-7 7 7"/>',
+ pin:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/>',
+ bag:'<rect x="4" y="5" width="16" height="17" rx="5"/><path d="M9 5V4a3 3 0 0 1 6 0v1M8 10h8M8 21v-6h8v6"/>',
+ back:'<path d="M11 5l-7 7 7 7M5 12h16"/>'
+})[name]+'</svg>'
+const btn=(act,cls,html,more='')=>'<button type="button" class="'+cls+' cursor-interaction" data-go="'+act+'" '+more+'>'+html+'</button>'
+const sky=banner.replace('translate(273 29)','translate(224 42)').replace('<svg ','<svg class="md-sky" ').replace('#fbf6eb','var(--ivory)')
+function hero(e){
+ const foreground=e.pic==null?fir(135,115,1.36,true)+gift(106,119,.8,'#c63a2a'):scene(e.pic,false,true).replace(/<path d="M0 76[^>]+>/,'')
+ return '<svg class="md-sky" aria-hidden="true" viewBox="0 0 390 210" preserveAspectRatio="none">'+snow(390,176)+moon(247,62,1.12)+star(203,79,.78)+star(343,62,.67)+star(374,91,.46)+
+ path('M152 186L270 97L316 129L375 83L410 131V204Z','#407680')+path('M235 124L270 97L305 121L269 110Z','#c3deda')+
+ fir(377,157,1.04)+fir(207,167,.67)+hut(238,157,.8,'#b54731')+
+ path('M0 197Q100 190 193 161T390 156V210H0Z','#b9dae2')+
+ path('M0 195Q146 194 219 173T390 173V210H0Z','#fff9e9')+g(170,64,1.01,foreground)+
+ path('M0 198Q197 202 292 188T390 187V210H0Z','var(--ivory)')+'</svg>'
+}
+function status(e){
+ if(now>=e.home)return ['Завершено','Готово']
+ if(now<e.leave)return [e.at===e.leave?'До начала':'До выезда',span(e.leave-now)]
+ if(now<e.at)return ['До прибытия',span(e.at-now)]
+ if(now<e.end)return ['До конца',span(e.end-now)]
+ return ['До дома',span(e.home-now)]
+}
+
+let now,follow=true,expanded=null,packing=null,lastTick='',lastCurrent
+const sampleThings={1:'Тюбинг, Варежки, Термос',2:'Коньки, Перчатки, Билеты',6:'Плед, Мандарины'}
+const session=new Set()
+function clock(){
+ const date=new Date()
+ const d=(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-days[0].getTime())/86400000
+ return demo?{d:2,time:555}:{d,time:date.getHours()*60+date.getMinutes()}
+}
+const inside=d=>d>=0&&d<12
+function reset(){expanded=packing=null;lastCurrent=undefined}
+function open(selected){
+ reset()
+ const {d}=clock()
+ follow=selected===undefined
+ day=follow?(inside(d)?d:days.findIndex((_,i)=>list(i).length)):selected
+ if(day<0)day=0
+ view=5;draw();host.scrollIntoView({block:'start'})
+}
+function initial(){
+ const {d}=clock()
+ if(inside(d)&&!demo&&!blocked&&(plans.length||cloud.connected)&&!location.hash){day=d;view=5}
+}
+function event(t){
+ const kit=(t[9]||(demo?sampleThings[t[4]]:'')||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)
+ const pic=({1:2,2:0,4:3,6:1,10:1})[t[4]]
+ return {t,id:t[10]||t,leave:start(t),at:t[0]*1440+t[1],end:t[0]*1440+t[2],home:end(t),kit,pic}
+}
+function keyFor(e,k){
+ // Локальная отметка привязана к пункту без копирования названий вещей в хранилище.
+ const token=JSON.stringify([e.t[10]||e.t.slice(0,6),e.kit[k],k])
+ let n=0
+ for(let i=0;i<token.length;i++)n=(Math.imul(n,31)+token.charCodeAt(i))|0
+ return n
+}
+function checked(e,k){
+ if(!demo&&e.t[10])try{return JSON.parse(localStorage.getItem(key+'-pack-'+e.t[10])||'[]').includes(keyFor(e,k))}catch{}
+ return session.has(keyFor(e,k))
+}
+function mark(e,k,on){
+ const id=keyFor(e,k)
+ if(on)session.add(id);else session.delete(id)
+ if(!demo&&e.t[10])try{
+  const ids=e.kit.map((_,j)=>j).filter(j=>j===k?on:checked(e,j)).map(j=>keyFor(e,j))
+  localStorage.setItem(key+'-pack-'+e.t[10],JSON.stringify(ids))
+ }catch{}
+}
+function pack(e,j){
+ if(!e.kit.length)return ''
+ const n=e.kit.filter((_,i)=>checked(e,i)).length,show=packing===e.id
+ const top=btn('pack','',ico('bag',20)+'<span>Взять с собой</span><span>'+(n===e.kit.length?'Всё готово ✓':n+' из '+e.kit.length)+'</span>'+ico(show?'up':'down',16),'aria-expanded="'+show+'"')
+ return '<div class="md-pack">'+top+(show?e.kit.map((s,k)=>'<label><input type="checkbox" data-item="'+k+'"'+(checked(e,k)?' checked':'')+'><span>'+esc(s)+'</span></label>').join('')+'<small class="md-caption">Отметки на этом устройстве</small>':'')+'</div>'
+}
+function route(e){
+ const part=(s,v)=>'<div><small class="md-caption">'+s+'</small><b>'+v+'</b></div>'
+ const trip=e.at!==e.leave||e.end!==e.home
+ return '<div class="md-route'+(trip?'':' home')+'">'+(trip?part('Выезд',when(e.leave,day))+part('На месте',tm(e.at)+'–'+when(e.end,day))+part('Дома',when(e.home,day)):part('Начало',when(e.at,day))+part('Конец',when(e.end,day)))+'</div>'
+}
+function paint(){
+ const {d,time}=clock()
+ if(follow&&inside(d)&&day!==d){day=d;reset()}
+ const today=day===d, base=day*1440
+ now=today?base+time:base-1
+ const rows=list(day).map(event),active=rows.find(e=>e.home>now)
+ if(lastCurrent!==active?.id){expanded=active?.id;packing=null;lastCurrent=active?.id}
+ if(expanded!=null&&!rows.some(e=>e.id===expanded))expanded=active?.id
+ lastTick=[d,time,demo].join('/')
+ const big=today&&active
+ const date=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+' · '+label(day)
+ const heading='<div class="md-head'+(big?' md-hero':'')+'">'+(big?hero(active):sky)+'<div class="md-date"><span>'+date+'</span><b class="md-stamp">'+(demo?'Пример · ':'')+(today?tm(time):'')+'</b></div><h2>Мой день</h2>'+
+  (big?'<div class="md-lead">'+status(active)[0]+'</div><div class="md-counter">'+status(active)[1]+'</div>':'')+'</div>'
+ const nav='<div class="md-nav"><button type="button" data-a="all">← 12 дней</button><button type="button" data-a="day'+day+'">План дня →</button></div>'
+ const line=rows.map((e,j)=>{
+  const t=e.t,show=expanded===e.id
+  const info=show&&t[6]?esc(t[6]):e.home<=now?'Завершено':e.leave<e.at?'Выезд '+when(e.leave,day):esc(t[6]||types[t[4]])
+  const img=e.pic==null?printArt(iconFor(t[4])).replace('<svg ','<svg class="yi-art" ').replace('0 0 260 118','110 0 120 118'):scene(e.pic,true)
+  const details=show?'<div class="md-fold">'+route(e)+pack(e,j)+'</div>':''
+  const gap=rows[j+1]?.leave-e.home
+  return btn(j,'md-stop'+(e.home<=now?' md-past':active===e?' current':''),'<time>'+tm(e.at)+'<small class="md-caption">до '+tm(e.end)+'</small></time>'+img+'<span class="md-text"><b>'+esc(t[5])+'</b><small class="md-caption">'+info+'</small></span>'+ico(show?'up':'down',14),'aria-expanded="'+show+'"')+details+(gap>0?'<div class="md-gap">Свободно · '+span(gap)+'</div>':'')
+ }).join('')
+ const notice=!rows.length?'День свободен':!active?'На сегодня всё':!today?(day>d?'Планы на '+label(day):'Ранее · '+label(day)):''
+ main.innerHTML='<div class="myDay"><div class="md-phone">'+heading+'<div class="md-inside">'+nav+(notice?'<div class="md-status">'+notice+'</div>':'')+(line?'<div class="md-box md-line">'+line+'</div>':'')+(demo?'<div class="md-end">Пример · 2 января 2027</div>':'')+'</div></div></div>'
+ const el=main.querySelector('.md-line')
+ if(!el)return
+ el.onclick=ev=>{
+  const b=ev.target.closest('[data-go]');if(!b)return
+  const action=b.dataset.go
+  if(action==='pack')packing=packing===expanded?null:expanded
+  else{const id=rows[+action].id;expanded=expanded===id?null:id;packing=null}
+  draw();main.querySelector('[data-go="'+action+'"]')?.focus({preventScroll:true})
+ }
+ el.onchange=ev=>{
+  const input=ev.target,e=rows.find(r=>r.id===expanded)
+  if(!e||input.dataset.item===undefined)return
+  mark(e,+input.dataset.item,input.checked)
+  const count=e.kit.filter((_,k)=>checked(e,k)).length
+  el.querySelector('.md-pack button span:last-of-type').textContent=count===e.kit.length?'Всё готово ✓':count+' из '+e.kit.length
+ }
+}
+function tick(){
+ if(view!==5||edit||document.hidden)return
+ const {d,time}=clock()
+ if(lastTick!==[d,time,demo].join('/'))draw()
+}
+setInterval(tick,5000)
+document.addEventListener('visibilitychange',tick)
+return {initial,open,paint,entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'}
+})()
+
+// END MY DAY
 function mobileHome(){
  const free=days.filter((_,i)=>!list(i).length).length;
  const dates=days.map((_,i)=>i).filter(i=>filter===0||(filter===1?!list(i).length:!!list(i).length));
@@ -14766,7 +15062,7 @@ function mobileHome(){
  const pages=number===1?'':'<div class="pages">'+btn('before','‹','','aria-label="Предыдущие даты" '+(pageIndex===0?'disabled':''))+'<span aria-live="polite">'+shortDate(group[0])+(group.length>1?' — '+shortDate(group.at(-1)):'')+'</span>'+btn('after','›','','aria-label="Следующие даты" '+(pageIndex===number-1?'disabled':''))+'</div>';
  const dock=btn('jump',calendarSymbol+'Даты')+finder.entry(true)+btn('fast','<span class="round" aria-hidden="true">＋</span>Добавить','roundBtn')+bank.entry(true);
  const notice=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(msg?'<div class="alert" role="alert">'+esc(msg)+'</div>':'')+(undo?btn('restore','Отменить удаление'):'');
- main.innerHTML='<div class="land">'+intro+bar+notice+'<div class="days">'+(cards||'<div class="empty">Таких дней пока нет</div>')+'</div>'+pages+'<div class="dock">'+dock+'</div><dialog class="tray" aria-labelledby="trayTitle"></dialog></div>';
+ main.innerHTML='<div class="land">'+intro+bar+myDay.entry()+notice+'<div class="days">'+(cards||'<div class="empty">Таких дней пока нет</div>')+'</div>'+pages+'<div class="dock">'+dock+'</div><dialog class="tray" aria-labelledby="trayTitle"></dialog></div>';
  addPrinter()
 }
 function mobileAction(a){
@@ -14791,6 +15087,7 @@ function paintPlanner(){
  host.classList.toggle('atHome',onPhone);
  if(view===3&&!edit){bank.paint();return}
  if(view===4&&!edit){finder.paint();return}
+ if(view===5&&!edit){myDay.paint();return}
  if(onPhone){mobileHome();return}
 
 const count=days.filter((_,i)=>!list(i).length).length;
@@ -14815,7 +15112,8 @@ main.innerHTML=(blocked?'<div class="alert">Хранилище недоступ�
   check(edit.t)
  }else{
   if(!demo&&view===0)main.querySelector('.sample')?.insertAdjacentHTML('afterbegin',bank.entry(false));
-  if(view===0)main.querySelector('.calhead').insertAdjacentHTML('beforeend',finder.entry(false));
+  if(view===0)main.querySelector('.calhead').insertAdjacentHTML('beforeend',myDay.entry()+finder.entry(false));
+  if(view===1)main.querySelector('.cover').insertAdjacentHTML('afterend',btn('myDate','Мой день','md-entry'));
   addPrinter()
  }
 }
@@ -14862,6 +15160,7 @@ function onClick(e){
  const a=e.target.closest('[data-a]')?.dataset.a;if(!a||(edit&&!['delete','cancel'].includes(a)))return;
  if(a==='ideas'&&!demo){bank.open();return}
  if(a==='findTime'){finder.open();return}
+ if(a==='myDay'||a==='myDate'){myDay.open(a==='myDate'?day:undefined);return}
  if(a==='finderBack'){finder.back();return}
  const n=Number(a.match(/[0-9]+/)?.[0]);msg='';if(mobileAction(a))return;if(handleDay(a,n))return;
  if(a.startsWith('filter')||a==='demo')pageIndex=0;
@@ -14887,4 +15186,4 @@ function onInput(e){
  day=t[0];view=1;edit=null;filter=0;draw();reveal(null,t)
 };
 
-main.onclick=onClick;main.oninput=onInput;main.onsubmit=onSubmit;draw();})();</script></body></html>
+main.onclick=onClick;main.oninput=onInput;main.onsubmit=onSubmit;myDay.initial();draw();})();</script></body></html>
