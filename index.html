@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'"><title>Зимние пейзажи · 2026–2027 · Праздничная печать</title><style>body{margin:0;padding:clamp(4px,1.6vw,24px);background:#ebeee9}@media print{body{padding:0}}</style><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://cashdo-56ff1-default-rtdb.europe-west1.firebasedatabase.app; base-uri 'none'; form-action 'none'"><title>Зимние пейзажи · 2026–2027 · Праздничная печать</title><style>body{margin:0;padding:clamp(4px,1.6vw,24px);background:#ebeee9}@media print{body{padding:0}}</style><style>
 .nyPrint{font:14px/1.4 "Segoe UI",sans-serif;background:#e5ebe7;color:#153e3c;border-radius:18px;overflow:hidden;container-type:inline-size;color-scheme:light}
 .nyPrint *{box-sizing:border-box}
 .nyPrint .toolbar,.nyPrint .npTabs,.nyPrint .npTitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
@@ -364,6 +364,19 @@ body.sheets27>*:not(#paper27){display:none!important}
 @media(max-width:540px){#frost .cover .cloudMeter span{display:none}#frost .cover .cloudMeter{margin-left:0}}
 @media print{.snowSync,#frost .cloudMeter{display:none!important}}
 
+
+#frost button.snowWelcome{display:block;margin:10px auto;min-height:44px;border:1px solid #bfdbcf;background:#e5f1e9;color:#164b42;font:600 15px/1.3 system-ui;padding:10px 18px;border-radius:30px}
+.snowSync .firstSnow,.snowSync .snowPair{text-align:center}
+.snowSync .firstSnow b,.snowSync .snowPair strong{font:normal 23px Georgia,serif;color:#17443f}
+.snowSync .firstSnow p{font-size:16px;padding-bottom:8px}
+.snowSync details form{padding-top:12px}
+.snowSync .snowMatrix{margin:10px auto;background:white;width:min(225px,100%);border:1px solid #dce4dc;border-radius:14px;overflow:hidden}
+.snowSync .snowMatrix svg{display:block;width:100%;height:auto}
+.snowSync code{display:block;color:#123b43;font:600 17px/1.5 monospace;letter-spacing:1px;user-select:all;-webkit-user-select:all;margin:6px auto 12px;max-width:255px}
+.snowSync .snowPair small{display:block;margin-top:8px}
+.snowSync section{grid-template-columns:minmax(0,1fr)}
+.snowSync details summary{min-height:36px;line-height:1.5;padding-top:6px}
+@media print{#frost button.snowWelcome{display:none!important}}
 </style></head><body><div id="frost"><main></main></div><style>#frost{--ink:#163d40;--pine:#10584f;--line:#dfdfd0;--paper:#fffef8;--red:#a83532;--muted:#526e6d;color:var(--ink);background:#f8f5ea;font:15px/1.4 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:auto;border-radius:24px;container-type:inline-size;box-shadow:0 8px 34px #21384012;overflow:hidden}
 #frost *{box-sizing:border-box}
 #frost :is(button,input,select,textarea){font:inherit;color:inherit;min-width:0}
@@ -663,16 +676,2310 @@ let items=demo?examples:plans,view=0,day=demo?2:0,edit=null,filter=0,len=60,road
 const list=d=>items.filter(t=>start(t)<(d+1)*1440&&end(t)>d*1440).sort((a,b)=>start(a)-start(b));
 const dateInfo=(t,d)=>t[0]<d?'до '+tm(end(t)):t[0]>d?'выезд '+tm(start(t)):tm(t[1]);
 // BEGIN PRIVATE SYNC
-// Встраивается в замыкание планировщика. Доступ только к выделенному приватному репозиторию.
 const cloud=(()=>{
- const repo='danilovsky1987-spec/snow-holidays-data', root='https://api.github.com/repos/'+repo;
- const schema='snow-2027/v1', file='/contents/plans.json', ns=key+'-github-v1';
- const loginLink='https://github.com/settings/personal-access-tokens/new?name=Snow-Holidays-'+Math.floor(1000+Math.random()*9000)+'&target_name=danilovsky1987-spec&contents=write&expires_in=30';
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
  const json=JSON.stringify, equal=(a,b)=>json(a)===json(b);
  const meter=document.createElement('button'),dialog=document.createElement('dialog');
  meter.type='button';meter.className='cloudMeter';
- dialog.className='snowSync';dialog.setAttribute('aria-label','Синхронизация с GitHub');document.body.append(dialog);
- let token='',status='',note='',busy=false,conflict=null,timer,connection=0,base=[],baseRaw=null;
+ dialog.className='snowSync';dialog.setAttribute('aria-label','Синхронизация календаря');document.body.append(dialog);
+
  const encode=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
  const decode=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
  const utf=new TextEncoder(),text=new TextDecoder('utf-8',{fatal:true});
@@ -694,10 +3001,7 @@ const cloud=(()=>{
   if(x?.schema!==schema)throw failure('Файл другой версии. Записи не изменены.');
   return verify(x.events)
  }
- function state(){return localStorage.getItem(ns+'-vault')}
- function current(){
-  if(blocked||localStorage.getItem(key)!==stored||localStorage.getItem(ns+'-base')!==baseRaw)throw failure('Расписание изменилось в другой вкладке. Обнови страницу.')
- }
+
  function protect(rows){if(rows.length)localStorage.setItem(ns+'-before',json({schema,events:rows}))}
  function identify(next){
   for(const a of next)if(!a[10]){a[7]??=0;a[8]??=0;a[9]??='';a[10]=crypto.randomUUID()}
@@ -742,157 +3046,213 @@ const cloud=(()=>{
   }
   return {rows:verify([...merged.values()])}
  }
- async function request(suffix,auth,body){
-  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),16000);
+
+ const icon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-1.1-8.86A7.2 7.2 0 0 1 19 10a4 4 0 0 1 0 8H6Z"/></svg>';
+ function mark(title,desc){
+  status=title;note=desc;mount();
+  meter.title='Календарь · '+status;meter.setAttribute('aria-label',meter.title);
+  meter.innerHTML=icon+'<span>'+esc(status)+'</span><i></i>';
+  meter.dataset.signal=status==='Синхронно'?'green':status==='Нет связи'||conflict?'red':status==='На устройстве'?'gray':'gold'
+ }
+
+ const action=(id,label,cls='')=>'<button type="button" data-sync="'+id+'" class="'+cls+'">'+label+'</button>';
+ const info=rows=>rows.length?rows.map(a=>'<p><b>'+esc(a[5])+'</b> · '+label(a[0])+' · '+tm(a[1])+'–'+when(a[0]*1440+a[2],a[0])+'<br>'+[types[a[4]],a[6],a[3]||a[7]?'Дорога '+a[3]+' / '+a[7]+' мин':'',a[8]?money(a[8]):'',a[9]].filter(Boolean).map(esc).join(' · ')+'</p>').join(''):'<p>Запись удалена или отсутствует.</p>';
+
+// Интерфейс с CashDo общий только на уровне адреса базы. Код календаря остаётся на устройстве.
+ const ns=key+'-snow-v2',schema='snow-2027/v1';
+ const site='https://danilovsky1987-spec.github.io/snow-holidays-app/';
+ const server='https://cashdo-56ff1-default-rtdb.europe-west1.firebasedatabase.app';
+ const alphabet='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+ const random=n=>crypto.getRandomValues(new Uint8Array(n));
+ const generate=()=>Array.from(random(26),n=>alphabet[n&31]).join('');
+ const normalize=s=>s.replace(/[\s-]/g,'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1');
+ const good=s=>typeof s==='string'&&s.length===26&&[...s].every(c=>alphabet.includes(c));
+ const pretty=s=>s.match(/.{1,4}/g).join(' ');
+ let status='',note='',busy=false,conflict=null,timer,base=[],baseRaw=null,configRaw=null;
+ let room=null,pairing=false,invitation='',errorText='';
+ function current(){
+  if(blocked||localStorage.getItem(key)!==stored||localStorage.getItem(ns)!==configRaw||
+    (room&&localStorage.getItem(room.baseKey)!==baseRaw))throw failure('В другой вкладке изменились планы или подключение. Обнови страницу.')
+ }
+ async function keys(code){
+  if(!good(code))throw failure('Проверь код календаря. В нём 26 букв и цифр.');
+  if(!window.crypto?.subtle)throw failure('Открой календарь по защищённой ссылке в современном браузере.');
+  const material=await crypto.subtle.importKey('raw',utf.encode(code),'HKDF',false,['deriveKey','deriveBits']);
+  const args=label=>({name:'HKDF',hash:'SHA-256',salt:utf.encode('snow-holidays-2027/v2'),info:utf.encode(label)});
+  const id=Array.from(new Uint8Array(await crypto.subtle.deriveBits(args('location'),material,256)),n=>n.toString(16).padStart(2,'0')).join('');
+  const aes=await crypto.subtle.deriveKey(args('content'),material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return {code,url:server+'/snow-holidays/snow27_'+id+'.json',aes,aad:utf.encode('snow2/'+id),baseKey:ns+'-base-'+id}
+ }
+ async function pack(r,rows){
+  const iv=random(12),payload=utf.encode(json({schema,events:verify(rows)}));
+  if(payload.length>900000)throw failure('Слишком много записей для обмена.');
+  const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:r.aad},r.aes,payload);
+  return {v:2,iv:encode(iv),data:encode(new Uint8Array(bytes))}
+ }
+ async function decrypt(r,box){
+  if(box===null)throw failure('Календарь не найден. Проверь код на первом устройстве.');
   try{
-   const r=await fetch(root+suffix,{method:body?'PUT':'GET',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',credentials:'omit',signal:ctrl.signal,
-    headers:{Authorization:'Bearer '+auth,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?json(body):undefined});
-   if(r.status===409||r.status===422)throw Object.assign(failure('Версия на GitHub изменилась. Повтори сверку.'),{retry:true});
-   if(!r.ok)throw failure(({401:'Ключ недействителен или истёк. Подключись заново.',403:'GitHub отказал в записи или исчерпан лимит. Проверь права ключа.',404:'Нет доступа к хранилищу. Проверь выбор репозитория.'})[r.status]||'GitHub временно недоступен. Планы остались здесь.');
-   return await r.json()
-  }finally{clearTimeout(timeout)}
+   if(box.v!==2||typeof box.data!=='string'||box.data.length>1200100||typeof box.iv!=='string'||box.iv.length!==16)throw Error();
+   const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv),additionalData:r.aad},r.aes,decode(box.data));
+   return unpack(JSON.parse(text.decode(bytes)))
+  }catch{throw failure('Не удалось проверить зашифрованную копию. Обмен остановлен, данные не перезаписаны.')}
  }
- async function privateRepo(auth){
-  const meta=await request('',auth);
-  if(meta.id!==1516204478||meta.private!==true||meta.visibility!=='private'||meta.full_name!==repo||meta.default_branch!=='main')throw failure('Не подтверждено закрытое хранилище. Обмен остановлен.')
+ async function request(r,tag,box){
+  const controller=new AbortController(),stop=setTimeout(()=>controller.abort(),16000);
+  try{
+   const response=await fetch(r.url,{method:tag?'PUT':'GET',cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
+    headers:tag?{'Content-Type':'application/json','if-match':tag}:{'X-Firebase-ETag':'true'},body:tag?json(box):undefined});
+   if(response.status===412)throw Object.assign(failure('Планы изменились. Повтори сверку.'),{retry:true});
+   if(!response.ok)throw failure([401,403].includes(response.status)?'Firebase не разрешила доступ. Личная копия сохранена.':'Не удалось связаться с Firebase. Планы остались на устройстве.');
+   if(tag)return;
+   const etag=response.headers.get('ETag');
+   if(!etag)throw failure('Не удалось проверить версию. Планы не перезаписаны.');
+   return {tag:etag,box:await response.json()}
+  }finally{clearTimeout(stop)}
  }
- function later(delay=1500){clearTimeout(timer);if(token&&!conflict)timer=setTimeout(()=>sync(),delay)}
- function dirty(){conflict=null;mark(token?'В очереди':'На устройстве','Изменения сохранены здесь.');later()}
+ function attach(r){
+  const raw=localStorage.getItem(r.baseKey),rows=verify(JSON.parse(raw||'[]'));
+  if(stored===null&&rows.length)throw failure('Личная копия отсутствует. Восстанови её из файла перед обменом.');
+  base=rows;baseRaw=raw;room=r
+ }
+ async function connect(create,code){
+  if(blocked||room||busy||edit||demo)return;
+  busy=true;errorText='';mark('Подключаю…','Проверяю календарь.');render();
+  try{
+   current();
+   const r=await keys(create?generate():normalize(code));
+   const data=await request(r);
+   current();
+   if(create){
+    if(data.box!==null)throw failure('Этот адрес занят. Повтори создание.');
+    const rows=plans;
+    const box=await pack(r,rows);
+    current();
+    if(!dialog.open||demo||edit||rows!==plans)throw failure('Создание отменено.');
+    await request(r,data.tag,box);
+   }else await decrypt(r,data.box);
+   current();
+   if(!create&&(!dialog.open||demo||edit))throw failure('Подключение отменено.');
+   attach(r);
+   try{localStorage.setItem(ns,r.code);configRaw=r.code}catch(e){room=null;throw failure('Браузер не сохранил код. Освободи место и повтори подключение.')}
+   invitation='';pairing=create;busy=false;await sync()
+  }catch(e){
+   busy=false;errorText=e.userMessage||'Не удалось подключиться. Проверь интернет и повтори.';
+   mark('На устройстве','Планы остались здесь.');if(dialog.open)render()
+  }
+ }
+ function later(delay=1200){clearTimeout(timer);if(room&&!blocked&&!conflict)timer=setTimeout(()=>sync(),delay)}
+ function dirty(){conflict=null;mark(room?'В очереди':'На устройстве','Изменения сохранены на устройстве.');later()}
  function pause(){return edit||demo||document.querySelector('dialog[open]:not(.snowSync)')||document.activeElement?.name==='quick'}
  async function sync(choice){
-  if(!token||busy||demo||edit||(!choice&&conflict))return;
+  if(!room||busy||demo||edit||blocked||(!choice&&conflict))return;
   if(pause()){later(3000);return}
-  const auth=token,version=connection;
   busy=true;
-  mark('Сверяю…','Проверяю планы на устройстве и в закрытом репозитории.');
+  mark('Сверяю…','Проверяю расписание.');
   try{
    for(let pass=0;pass<3;pass++){
     current();
     const local=stored,plansAtRead=plans;
-    await privateRepo(auth);
-    const data=await request(file+'?ref=main',auth);
-    if(data.encoding!=='base64'||typeof data.sha!=='string'||!data.sha||data.size>900000)throw failure('Не удалось проверить версию файла.');
-    const remote=unpack(JSON.parse(text.decode(decode(data.content))));
-    if(version!==connection)return;
+    const data=await request(room);
+    const remote=await decrypt(room,data.box);
     current();
     if(pause()||stored!==local){later();return}
-    if(choice&&(data.sha!==conflict?.sha||conflict?.localRaw!==stored))choice=null;
+    if(choice&&(data.tag!==conflict?.tag||conflict?.localRaw!==stored))choice=null;
     const result=combine(base,plans,remote,choice);
     if(!result.rows){
-     conflict={...result,sha:data.sha,localRaw:stored};
-     mark('Нужен выбор','Изменения пересекаются. Выбери вариант для показанных записей. Остальные объединятся автоматически.');return
+     pairing=false;conflict={...result,tag:data.tag,localRaw:stored};
+     mark('Нужен выбор','Изменения пересекаются. Выбери версию показанных событий. Остальные объединятся автоматически.');return
     }
     const rows=result.rows,raw=json(rows);
     const apply=!equal(plans,rows),send=!equal(remote,rows);
     if(apply)protect(plans);
     if(send){
-     const payload=utf.encode(json({schema,events:rows}));
-     if(payload.length>900000)throw failure('Файл слишком большой для обмена.');
-     try{await request(file,auth,{message:'Update holiday calendar',branch:'main',sha:data.sha,content:encode(payload)})}
+     const box=await pack(room,rows);
+     current();if(stored!==local||pause()){later();return}
+     try{await request(room,data.tag,box)}
      catch(e){if(e.retry&&pass<2){choice=null;continue}throw e}
     }
-    if(version!==connection)return;
     current();
-    // Если пользователь продолжал ввод во время PUT, принятая версия становится основой следующей сверки.
     if(stored!==local||pause()){
      if(send){
-      localStorage.setItem(ns+'-base',json(plansAtRead));base=plansAtRead;baseRaw=json(base)
+      localStorage.setItem(room.baseKey,json(plansAtRead));base=plansAtRead;baseRaw=json(base)
      }
      later();return
     }
     if(apply){localStorage.setItem(key,raw);stored=raw;items=plans=rows;undo=null;draw()}
-    if(baseRaw!==raw){localStorage.setItem(ns+'-base',raw);baseRaw=raw;base=rows}
+    if(baseRaw!==raw){localStorage.setItem(room.baseKey,raw);baseRaw=raw;base=rows}
     conflict=null;
     mark('Синхронно','Сверено в '+new Date().toLocaleTimeString('ru-RU')+' · событий '+rows.length+'.');return
    }
-  }catch(e){mark('Нет связи',e.userMessage||'Сверка не удалась. Личные планы остались на устройстве. Повторю при восстановлении связи.')}
+  }catch(e){mark('Нет связи',e.userMessage||'Не получилось сверить планы. Повторю при восстановлении связи.')}
   finally{busy=false;if(dialog.open)render()}
  }
 
-
- // Ключ GitHub нужен только на устройстве. При желании его можно зашифровать паролем.
- async function vault(pass,secret){
-  const record=secret?null:JSON.parse(state());
-  const salt=record?decode(record.salt):crypto.getRandomValues(new Uint8Array(16));
-  const iv=record?decode(record.iv):crypto.getRandomValues(new Uint8Array(12));
-  const material=await crypto.subtle.importKey('raw',utf.encode(pass),'PBKDF2',false,['deriveKey']);
-  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
-  if(!secret)return text.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},aes,decode(record.data)));
-  return json({salt:encode(salt),iv:encode(iv),data:encode(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,utf.encode(secret))))})
- }
- const icon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-1.1-8.86A7.2 7.2 0 0 1 19 10a4 4 0 0 1 0 8H6Z"/></svg>';
- function mark(title,desc){
-  status=title;note=desc;
-  meter.title='GitHub · '+status;meter.setAttribute('aria-label',meter.title);
-  meter.innerHTML=icon+'<span>'+esc(status)+'</span><i></i>';
-  meter.dataset.signal=status==='Синхронно'?'green':status==='Нет связи'||conflict?'red':status==='На устройстве'?'gray':'gold'
- }
+ const welcome=document.createElement('button');
+ welcome.type='button';welcome.className='snowWelcome';welcome.textContent='Подключить устройства  →';
  function mount(){
-  meter.remove();
+  meter.remove();welcome.remove();
   if(demo||edit)return;
   const anchor=main.querySelector('.crest,.sample,.cover');
-  anchor?.append(meter)
+  anchor?.append(meter);
+  if(!room&&!blocked&&!busy&&anchor)anchor.after(welcome)
  }
- const action=(id,label,cls='')=>'<button type="button" data-sync="'+id+'" class="'+cls+'">'+label+'</button>';
- const info=rows=>rows.length?rows.map(a=>'<p><b>'+esc(a[5])+'</b> · '+label(a[0])+' · '+tm(a[1])+'–'+when(a[0]*1440+a[2],a[0])+'<br>'+[types[a[4]],a[6],a[3]||a[7]?'Дорога '+a[3]+' / '+a[7]+' мин':'',a[8]?money(a[8]):'',a[9]].filter(Boolean).map(esc).join(' · ')+'</p>').join(''):'<p>Запись удалена или отсутствует.</p>';
- const connectionForm=()=>state()?
- '<form><label>Пароль на этом устройстве<input type="password" name="pass" required autocomplete="current-password"></label><button class="connect">Разблокировать обмен</button></form>'+action('forget','Заменить ключ'):
- '<div class="syncHelp"><a href="'+loginLink+'" target="_blank" rel="noopener noreferrer">Создать ключ на GitHub ↗</a><p>Выбери <b>Only select repositories</b> → <b>snow-holidays-data</b>. Нужны только <b>Contents · Read and write</b> и стандартный доступ Metadata. Нажми Generate token.</p></div><form><label>Ключ с доступом только к расписанию<input type="password" name="secret" required autocomplete="off" placeholder="Вставь ключ GitHub"></label><label class="remember"><input name="remember" type="checkbox">Запомнить под паролем</label><label class="pwd" hidden>Новый пароль на этом устройстве<input type="password" name="pass" autocomplete="new-password" minlength="10" placeholder="Не менее 10 символов"></label><small>Без пароля ключ действует до закрытия или обновления страницы. Планы останутся на устройстве.</small><button class="connect">Подключить и объединить планы</button></form>';
+ function share(){
+  const qr=qrcode(0,'M');qr.addData(site+'#snow='+room.code);qr.make();
+  return '<div class="snowPair"><strong>На другом устройстве</strong><p>Наведи обычную камеру на QR и открой ссылку. На втором устройстве нажми «Подключиться».</p>'+
+    '<div class="snowMatrix" aria-label="QR для подключения">'+qr.createSvgTag({cellSize:5,margin:20,scalable:true})+'</div>'+
+    '<p>Или введи код календаря</p><code>'+pretty(room.code)+'</code>'+action('copy','Скопировать код')+
+    '<small>Кто получит QR или код, сможет читать и менять планы. Сохрани код у себя.</small></div>'+action('hide','Готово','connect')
+ }
  function render(){
-  const connected=token?'<div class="cloudActions">'+action('now','Сверить сейчас','connect')+action('stop','Отключить')+'</div>':'';
-  dialog.innerHTML='<div class="syncTitle"><h2>Мои планы</h2>'+action('close','Закрыть')+'</div><section><div class="signal" role="status"><strong>'+esc(status)+'</strong><br>'+esc(note)+'</div>'+
-   '<div class="cloudName">Личный GitHub · snow-holidays-data</div>'+
-   (blocked?'<p>Локальное хранилище недоступно. Проверь настройки браузера.</p>':busy?'<p>Идёт обмен…</p>':
-    conflict?'<div class="cloudChoice"><b>На устройстве</b>'+info(conflict.local)+action('local','Оставить с устройства')+'<hr><b>В GitHub</b>'+info(conflict.remote)+action('remote','Взять с GitHub')+'</div>'+action('stop','Отключить'):
-    token?connected:connectionForm())+
-    (!busy&&!blocked?'<details><summary>Перенос и резервная копия</summary><p>Скачать личные события без ключа. Импорт доступен в пустой календарь до подключения.</p>'+action('save','Скачать планы')+(localStorage.getItem(ns+'-before')?action('before','Скачать предыдущую копию'):'')+(!token&&!plans.length&&!base.length?'<label>Восстановить из файла<input type="file" accept=".json" name="restore"></label>':'')+'</details>':'')+
-    '<div class="cloudError" role="alert"></div></section>';
+  const join='<form><label>Код с другого устройства<input type="text" name="pair" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="60" placeholder="Введи или вставь код" value="'+esc(invitation)+'" required></label><button class="connect">Подключиться</button></form>';
+  const intro=invitation?'<strong>Подключить этот календарь?</strong><p>Планы с устройства и из календаря объединятся. Используй только свой QR.</p>'+join:
+   '<div class="firstSnow"><b>Первое устройство</b><p>Создай один календарь для всех устройств. Текущие планы сохранятся в нём.</p>'+action('create','Создать календарь','connect')+'</div>'+
+   '<details><summary>У меня уже есть код</summary>'+join+'</details>';
+  const tools='<details><summary>Перенос и резервная копия</summary><p>Файл содержит личные планы без кода и шифрования.</p>'+action('save','Скачать планы')+(localStorage.getItem(ns+'-before')?action('before','Скачать предыдущую копию'):'')+(!room&&!plans.length?'<label>Восстановить из файла<input type="file" accept=".json" name="restore"></label>':'')+'</details>';
+  dialog.innerHTML='<div class="syncTitle"><h2>Мой календарь</h2>'+action('close','Закрыть')+'</div><section>'+
+   '<div class="signal" role="status"><strong>'+esc(status)+'</strong><br>'+esc(note)+'</div>'+
+   (blocked?'':busy?'<p>Идёт обмен…</p>':
+    conflict?'<div class="cloudChoice"><b>На этом устройстве</b>'+info(conflict.local)+action('local','Оставить с устройства')+'<hr><b>В общем календаре</b>'+info(conflict.remote)+action('remote','Взять из календаря')+'</div>':
+    room?(pairing?share():action('show','QR и код для другого устройства','connect')+action('now','Сверить сейчас')+tools+
+    '<details><summary>Отключить это устройство</summary><p>Записи останутся в браузере. Для повторного входа потребуется код календаря. Сохрани его перед отключением.</p>'+action('stop','Отключить и забыть код')+'</details>'):
+    intro+'<small>Записи шифруются перед отправкой в Firebase. Этот браузер запомнит код и сохранит местную копию.</small>'+tools)+
+   '<div class="cloudError" role="alert">'+esc(errorText)+'</div></section>';
+  if(!room&&errorText)dialog.querySelector('details')?.setAttribute('open','')
  }
- function warn(t){const error=dialog.querySelector('.cloudError');if(error)error.textContent=t}
- meter.onclick=()=>{render();dialog.showModal()};
- dialog.onclose=()=>{dialog.replaceChildren()};
- dialog.onsubmit=async e=>{
-  e.preventDefault();if(busy)return;
-  const f=e.target,unlock=!f.elements.secret,pass=f.elements.pass.value;
-  const save=f.elements.remember?.checked;
-  const submit=f.querySelector('.connect');submit.disabled=true;
-  try{
-   const auth=unlock?await vault(pass):f.elements.secret.value.trim();
-   if(!auth.startsWith('github'+'_pat_')||/\s/.test(auth))throw failure('Нужен fine-grained token, ограниченный репозиторием планов.');
-   const encrypted=save?await vault(pass,auth):null;
-   if(!dialog.open||!f.isConnected)return;
-   await privateRepo(auth);
-   if(!dialog.open||!f.isConnected)return;
-   if(encrypted)localStorage.setItem(ns+'-vault',encrypted);
-   token=auth;connection++;f.reset();render();await sync()
-  }catch(error){
-   if(f.isConnected)warn(error.userMessage||(unlock?'Проверь пароль и подключение к интернету.':'Нет соединения с GitHub или не удалось сохранить ключ.'));
-  }finally{submit.disabled=false}
- };
+ function showPanel(){
+  if(demo||edit||dialog.open)return;
+  render();dialog.showModal()
+ }
+ function warn(t){const el=dialog.querySelector('.cloudError');if(el)el.textContent=t}
+ meter.onclick=welcome.onclick=showPanel;
+ dialog.onclose=()=>{pairing=false;invitation='';errorText='';dialog.replaceChildren()};
+ dialog.onsubmit=e=>{e.preventDefault();const v=e.target.elements.pair.value;invitation=normalize(v);connect(false,v)};
  dialog.onchange=async e=>{
   const field=e.target;
-  if(field.name==='remember'){
-   dialog.querySelector('.pwd').hidden=!field.checked;
-   field.form.elements.pass.required=field.checked;
-   field.form.elements.pass.disabled=!field.checked
-  }
   if(field.name==='restore'&&field.files?.length)try{
    if(field.files[0].size>900000)throw failure('Слишком большой файл.');
    const rows=unpack(JSON.parse(await field.files[0].text()));
    current();
-   if(token||plans.length||base.length||busy||demo||edit||!dialog.open)throw failure('Импорт доступен только в пустой календарь до подключения.');
+   if(room||plans.length||busy||demo||edit||!dialog.open)throw failure('Восстановление доступно в пустом календаре до подключения.');
    if(!commit(rows))throw failure(msg);
-   draw();mark('На устройстве','Загружено событий — '+plans.length+'. Можно подключить GitHub.');render()
+   draw();mark('На устройстве','Загружено событий — '+plans.length+'.');render()
   }catch(err){warn(err.userMessage||'Не удалось прочитать файл планов.')}
  };
- dialog.onclick=e=>{
-  const id=e.target.closest('[data-sync]')?.dataset.sync;
+ dialog.onclick=async e=>{
+  const button=e.target.closest('[data-sync]'),id=button?.dataset.sync;
   if(!id)return;
   if(id==='close'){dialog.close();return}
   if(busy)return;
-  if(id==='stop'||id==='forget'){
-   connection++;token='';conflict=null;clearTimeout(timer);localStorage.removeItem(ns+'-vault');
-   mark('На устройстве','Обмен отключён. Личные записи сохранены.');render()
+  if(id==='create')return connect(true);
+  if(id==='copy'){
+   try{await navigator.clipboard.writeText(pretty(room.code));button.textContent='Код скопирован'}catch{warn('Выдели код и скопируй вручную.')}
+  }
+  if(id==='show'||id==='hide'){pairing=id==='show';render();dialog.scrollTop=0}
+  if(id==='stop'){
+   try{current();localStorage.removeItem(ns)}catch{warn('Обнови страницу и повтори.');return}
+   room=null;configRaw=null;base=[];baseRaw=null;conflict=null;clearTimeout(timer);
+   mark('На устройстве','Синхронизация отключена.');render()
   }
   if(id==='now'||id==='local'||id==='remote')sync(id==='now'?null:id);
   if(id==='save'||id==='before'){
@@ -901,27 +3261,45 @@ const cloud=(()=>{
    link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
   }
  };
- try{
-  if(blocked)throw failure('Браузер заблокировал локальное хранилище.');
-  baseRaw=localStorage.getItem(ns+'-base');base=verify(JSON.parse(baseRaw||'[]'));
-  if(stored===null&&base.length)throw failure('Отсутствует локальная копия. Синхронизация приостановлена, чтобы не удалить планы в GitHub.');
-  verify(plans,true);
-  if(stored&&stored!==json(plans)){
-   current();localStorage.setItem(ns+'-legacy',stored);
-   const upgraded=json(plans);localStorage.setItem(key,upgraded);stored=upgraded
-  }
-  mark(state()?'Разблокировать':'На устройстве',state()?'Введи пароль для возобновления обмена.':'Сейчас здесь '+plans.length+' событий. При подключении они объединятся с планами из GitHub. Пример не отправляется.')
- }catch(e){blocked=true;mark('Нет связи',e.userMessage||'Не удалось прочитать локальные данные. Изменения остановлены.')}
- function resume(){if(!document.hidden&&token&&!conflict&&!busy&&!pause())sync()}
+ function linkCode(){
+  if(!location.hash.startsWith('#snow='))return '';
+  const s=location.hash.slice(6);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{location.hash=''}
+  return good(s)?s:''
+ }
+ function invite(code){
+  if(!code||demo||edit)return;
+  if(room&&room.code!==code)errorText='Здесь уже подключён другой календарь. Его планы не изменены.';
+  if(!room)invitation=code;
+  if(dialog.open)render();else showPanel()
+ }
+ async function init(){
+  const code=linkCode();
+  try{
+   if(blocked)throw failure('Браузер заблокировал местное хранилище.');
+   configRaw=localStorage.getItem(ns);
+   verify(plans,true);
+   if(stored&&stored!==json(plans)){
+    current();localStorage.setItem(ns+'-legacy',stored);
+    const upgraded=json(plans);localStorage.setItem(key,upgraded);stored=upgraded
+   }
+   if(configRaw){
+    busy=true;mark('Сверяю…','Открываю календарь.');
+    const r=await keys(configRaw);current();attach(r);busy=false;later(10)
+   }else mark('На устройстве','Пока события сохранены только в этом браузере.')
+  }catch(e){busy=false;blocked=true;mark('Нет связи',e.userMessage||'Не удалось открыть сохранённую копию. Изменения остановлены.')}
+  setTimeout(()=>invite(code),0)
+ }
+ function resume(){if(!document.hidden&&room&&!conflict&&!busy&&!pause()&&!dialog.open)sync()}
  window.addEventListener('online',resume);window.addEventListener('focus',resume);
  document.addEventListener('visibilitychange',resume);
+ window.addEventListener('hashchange',()=>invite(linkCode()));
  window.addEventListener('storage',e=>{
-  if(e.key===key||e.key===ns+'-base')mark('Нет связи','Расписание изменено в другой вкладке. Обнови страницу.')
+  if(e.key===key||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
- setInterval(resume,20000);
+ setInterval(resume,20000);init();
  return {mount,dirty,identify}
 })();
-
 
 // END PRIVATE SYNC
 function commit(next){
