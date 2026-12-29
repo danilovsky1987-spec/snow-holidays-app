@@ -400,6 +400,79 @@ body.sheets27>*:not(#paper27){display:none!important}
  #frost .snowQuickPair button{flex-basis:100%;max-width:none}
  #frost .snowQuickPair button.photoBtn{font-size:15px;background:transparent;min-height:44px;border:0}
 }
+#frost .sample button.openBank{display:flex;align-items:center;gap:7px;padding:7px 14px;min-height:44px;background:#10574c;color:#fffdf4;text-decoration:none;margin-right:auto}
+#frost .openBank svg,#frost .ideaBank button svg{width:20px;height:20px;flex:none}
+#frost .ideaBank{padding-bottom:env(safe-area-inset-bottom,0px);container-type:inline-size}
+#frost .ideaBank button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:15px;line-height:1.2}
+#frost .bankHead{position:relative;isolation:isolate;overflow:hidden;background:#0e3741;color:#ffdf91;min-height:122px;margin:0 0 6px;padding:16px 18px 12px;letter-spacing:1.5px;font-size:11px;font-weight:600;border-radius:17px}
+#frost .bankHead>svg{position:absolute;z-index:-1;inset:0 0 0 auto;width:min(100%,455px);height:100%;pointer-events:none}
+#frost .bankHead h2{font:normal clamp(26px,8.2cqw,34px)/1.13 Georgia,serif;color:#fff6df;margin:6px 0;letter-spacing:-.9px}
+#frost .bankHead button.bankBack{display:inline-flex;background:none;color:#f7f1df;border:0;padding:0 6px 0 0;font-size:14px}
+#frost .bankHead button.cloudMeter{position:absolute;right:10px;top:9px;background:#0d3540f2;color:#fff6df;border:1px solid #fff8dc6b;padding:0 10px;font-size:13px}
+#frost .bankHead button.cloudMeter i{left:23px;top:23px}
+#frost .bankProblem:not(:empty){padding:9px 5px;color:#9a2c22}
+#frost .bankTabs,#frost .bankPeople,#frost .bankQuick,#frost .bankNotice,#frost .bankActions,#frost .bankMove,#frost .bankWho{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#frost .ideaBank .bankTabs{max-width:560px;margin:0 auto 13px}
+#frost .bankTabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#526762;font-weight:500;padding:7px}
+#frost .bankTabs button[aria-pressed=true]{color:#13584e;border-color:currentColor;font-weight:650}
+#frost .bankTabs b{background:#fffcf6;color:#526762;padding:3px 7px;border-radius:24px;font-size:12px}
+#frost .bankTabs button[aria-pressed=true] b{background:#12584d;color:#fff9e9}
+#frost .bankQuick,#frost .bankNotice{margin:0 auto 15px;max-width:560px}
+#frost .bankQuick input,#frost .ideaEditor :is(input,select){font-size:16px;background:#fffef9;width:100%;border:1px solid #d6dbce;border-radius:13px;min-height:46px;padding:9px 11px}
+#frost .bankQuick button,#frost .ideaBank button.bankGo{background:#10574c;color:#fff9ee;min-height:46px;border:0;flex:none}
+#frost .ideaBank button.bankGo{width:100%}
+#frost .bankMove button.bankGo{flex:1}
+#frost .bankNotice{border-radius:14px;background:#e3f0e9;color:#13584c;padding:0 3px 0 12px}
+#frost .bankNotice button{background:none;border:none;min-width:44px}
+#frost .bankCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+#frost .ideaCard{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;border:1px solid #dedccd;background:#fffdf5;box-shadow:0 3px 0 #77664421}
+#frost .ideaCard button.ideaContent{display:flex;align-items:stretch;justify-content:start;flex:1;gap:0;flex-direction:column;background:none;text-align:left;border:none;border-radius:0;padding:0;width:100%}
+#frost .ideaCard button.ideaContent:hover{box-shadow:none;transform:none;background:#fff9e9}
+#frost .ideaCard>svg,#frost .ideaCard button.ideaContent>svg{width:100%;height:auto;display:block}
+#frost .ideaContent span{padding:8px 11px 11px}
+#frost .ideaCard strong,#frost .bankSingle h3{display:block;font-size:clamp(15px,4.15cqw,18px);line-height:1.24;overflow-wrap:anywhere}
+#frost .ideaCard small{display:block;color:#526a68;font-size:13px;margin-top:4px;font-weight:400;overflow-wrap:anywhere}
+#frost .ideaCard button.ideaLike{position:absolute;left:2px;top:2px;background:none;border:0;padding:5px;min-width:44px}
+#frost .ideaCard button.ideaLike span{display:flex;align-items:center;background:#fffdf4;color:#ac3732;padding:6px 9px;gap:5px;font-size:13px;border-radius:20px;box-shadow:0 1px 4px #242c411c}
+#frost .ideaBank :is(.ideaLike,.vote) svg{width:16px;height:16px}
+#frost .ideaCard button.ideaWhen{background:#fffef8;border:none;border-top:1px solid #e4dfd1;color:#10574c;border-radius:0;font-size:14px;padding:6px 4px}
+#frost .bankSingle,#frost .ideaEditor,#frost .ideaEmpty{margin:16px auto 0;max-width:460px}
+#frost .bankDetails{padding:12px 15px 16px}
+#frost .bankDetails strong,#frost .bankSingle h3{font:normal 25px/1.15 Georgia,serif;letter-spacing:-.4px}
+#frost .bankWho{margin:14px 0 8px;font-size:14px}
+#frost .bankPeople button{background:#fffefa;color:#516762;font-size:14px;padding:6px 3px;flex:1}
+#frost .bankPeople button[aria-pressed=true]{color:#a8322d;border-color:#edc5b6;background:#ffede3}
+#frost .bankMove{margin-top:16px}
+#frost .bankMove button.ideaArrow{font:normal 27px Georgia,serif;min-width:46px;padding:0}
+#frost .ideaBank button.bankText,#frost .ideaBank button.bankDelete{background:none;border:0;color:#10574c;margin:6px auto 0}
+#frost .bankActions button.bankText{margin-left:0;padding-left:4px}
+#frost .ideaBank button.bankDelete{margin-right:0;color:#a7332f}
+#frost .ideaEditor label{display:grid;gap:5px;font-weight:600;font-size:14px;margin:12px 0}
+#frost .bankDates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+#frost .bankDates button{display:grid;padding:8px 1px;gap:3px}
+#frost .bankDates small{font-size:11px;color:#45675e;font-weight:400}
+#frost .ideaEmpty{text-align:center;color:#4c6764;text-wrap:balance}
+#frost .ideaEmpty svg{display:block;max-width:220px;width:80%;margin:24px auto 12px;border-radius:18px}
+@container(max-width:930px){#frost .bankCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:640px){
+ #frost .bankCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+ #frost .bankHead{margin:calc(-1 * var(--day-inset,16px)) calc(-1 * var(--day-inset,16px)) 6px;border-radius:0;padding:16px 13px 8px}
+ #frost .bankHead h2{font-size:clamp(25px,8cqw,32px)}
+ #frost .bankHead>svg{width:min(91%,455px)}
+ #frost .bankHead>svg path{pointer-events:none}
+ #frost .bankHead button.cloudMeter{width:44px;padding:0}
+ #frost .bankHead .cloudMeter span{display:none}
+ #frost .ideaContent span{padding:8px}
+ #frost .ideaCard button.ideaWhen{font-size:13px;gap:4px}
+ #frost .bankQuick button{font-size:14px;padding-inline:12px}
+}
+@container(max-width:350px){
+ #frost .bankPeople{gap:4px}
+ #frost .bankPeople button{font-size:13px;gap:4px}
+ #frost .bankDetails{padding:10px 8px}
+ #frost .bankDates{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #frost .ideaCard button.ideaWhen svg{width:16px}
+}
 </style></head><body><div id="frost"><main></main></div><style>#frost{--ink:#163d40;--pine:#10584f;--line:#dfdfd0;--paper:#fffef8;--red:#a83532;--muted:#526e6d;color:var(--ink);background:#f8f5ea;font:15px/1.4 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:auto;border-radius:24px;container-type:inline-size;box-shadow:0 8px 34px #21384012;overflow:hidden}
 #frost *{box-sizing:border-box}
 #frost :is(button,input,select,textarea){font:inherit;color:inherit;min-width:0}
@@ -689,7 +762,7 @@ if(postcard){
  const flakes=Array.from({length:76},(_,j)=>C(109+(j*73%251),j*37%101,.48+j%3*.27,'#fff8e6ae')).join('');
  return '<svg class="dayNight" aria-hidden="true" viewBox="0 0 360 104" preserveAspectRatio="none">'+flakes+
   P('M135 104L223 41L266 69L323 32L360 58V104Z','#285c67')+
-  P('M163 9a15 15 0 1 0 17 18a14 14 0 0 1-17 -18','#ffe59f')+star(151,43,.62)+
+  G(postcard==='bank'?65:0,0,1,P('M163 9a15 15 0 1 0 17 18a14 14 0 0 1-17 -18','#ffe59f')+star(151,43,.62))+
   P('M100 104Q245 65 360 75V104Z','#9bc9d4')+pine(184,95,.44)+pine(201,93,.5)+pine(352,96,.61)+
   cabin(233,96,.54,'#bb4938')+'<g transform="translate(278 100) scale(.73 .53)">'+pine(0,0,1,true)+'</g>'+G(319,100,.55,snowman)+
   P('M90 104Q190 95 260 98T360 91V105Z','#f8faf3')+'</svg>'
@@ -13361,12 +13434,7 @@ return self.jsQR})();
   if(order.some((a,i)=>i>0&&hit(a,order[i-1])))throw failure('В расписании уже есть пересечение. Проверь время и дорогу.');
   return events
  }
- function unpack(x){
-  if(x?.schema!==schema)throw failure('Файл другой версии. Записи не изменены.');
-  return verify(x.events)
- }
 
- function protect(rows){if(rows.length)localStorage.setItem(ns+'-before',json({schema,events:rows}))}
  function identify(next){
   for(const a of next)if(!a[10]){a[7]??=0;a[8]??=0;a[9]??='';a[10]=crypto.randomUUID()}
  }
@@ -13435,7 +13503,7 @@ return self.jsQR})();
  let status='',note='',busy=false,conflict=null,timer,base=[],baseRaw=null,configRaw=null;
  let room=null,pairing=false,invitation='',errorText='';
  function current(){
-  if(blocked||localStorage.getItem(key)!==stored||localStorage.getItem(ns)!==configRaw||
+  if(blocked||localStorage.getItem(key)!==stored||localStorage.getItem(ideaKey)!==ideaRaw||localStorage.getItem(ns)!==configRaw||
     (room&&localStorage.getItem(room.baseKey)!==baseRaw))throw failure('В другой вкладке изменились планы или подключение. Обнови страницу.')
  }
  async function keys(code){
@@ -13447,8 +13515,8 @@ return self.jsQR})();
   const aes=await crypto.subtle.deriveKey(args('content'),material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   return {code,url:server+'/snow-holidays/snow27_'+id+'.json',aes,aad:utf.encode('snow2/'+id),baseKey:ns+'-base-'+id}
  }
- async function pack(r,rows){
-  const iv=random(12),payload=utf.encode(json({schema,events:verify(rows)}));
+ async function pack(r,rows,bank=ideas){
+  const iv=random(12),payload=utf.encode(json(snapshot(verify(rows),bank)));
   if(payload.length>900000)throw failure('Слишком много записей для обмена.');
   const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:r.aad},r.aes,payload);
   return {v:2,iv:encode(iv),data:encode(new Uint8Array(bytes))}
@@ -13475,9 +13543,10 @@ return self.jsQR})();
   }finally{clearTimeout(stop)}
  }
  function attach(r){
-  const raw=localStorage.getItem(r.baseKey),rows=verify(JSON.parse(raw||'[]'));
-  if(stored===null&&rows.length)throw failure('Личная копия отсутствует. Восстанови её из файла перед обменом.');
-  base=rows;baseRaw=raw;room=r
+  const raw=localStorage.getItem(r.baseKey),saved=JSON.parse(raw||'[]');
+  const data=Array.isArray(saved)?{events:verify(saved),ideas:[]}:unpack(saved);
+  if((stored===null&&data.events.length)||(ideaRaw===null&&data.ideas.length))throw failure('Личная копия отсутствует. Восстанови её из файла перед обменом.');
+  base=data.events;baseIdeas=data.ideas;baseRaw=raw;room=r
  }
  async function connect(create,code){
   if(blocked||room||busy||edit||demo)return;
@@ -13507,7 +13576,7 @@ return self.jsQR})();
  }
  function later(delay=1200){clearTimeout(timer);if(room&&!blocked&&!conflict)timer=setTimeout(()=>sync(),delay)}
  function dirty(){conflict=null;mark(room?'В очереди':'На устройстве','Изменения сохранены на устройстве.');if(navigator.onLine===false)disconnected();else later()}
- function pause(){return edit||demo||document.querySelector('dialog[open]:not(.snowSync)')||document.activeElement?.name==='quick'}
+ function pause(){return edit||demo||document.querySelector('dialog[open]:not(.snowSync),.ideaEditor')||['quick','ideaName'].includes(document.activeElement?.name)}
  async function sync(choice){
   if(!room||busy||demo||edit||blocked||(!choice&&conflict))return;
   if(navigator.onLine===false){disconnected();return}
@@ -13517,41 +13586,129 @@ return self.jsQR})();
   try{
    for(let pass=0;pass<3;pass++){
     current();
-    const local=stored,plansAtRead=plans;
+    const local=stored,localIdeas=ideaRaw,plansAtRead=plans,bankAtRead=ideas;
+    const changed=()=>pause()||stored!==local||localIdeas!==ideaRaw;
     const data=await request(room);
-    const remote=await decrypt(room,data.box);
+    const {events:remote,ideas:remoteBank}=await decrypt(room,data.box);
     current();
-    if(pause()||stored!==local){later();return}
-    if(choice&&(data.tag!==conflict?.tag||conflict?.localRaw!==stored))choice=null;
+    if(changed()){later();return}
+    if(choice&&(data.tag!==conflict?.tag||conflict?.localRaw!==stored||conflict?.ideaRaw!==ideaRaw))choice=null;
     const result=combine(base,plans,remote,choice);
-    if(!result.rows){
-     pairing=false;conflict={...result,tag:data.tag,localRaw:stored};
-     mark('Нужен выбор','Изменения пересекаются. Выбери версию показанных событий. Остальные объединятся автоматически.');return
+    const bank=mergeIdeas(baseIdeas,ideas,remoteBank,choice);
+    if(!result.rows||!bank.rows){
+     pairing=false;conflict={...result,bank:bank.rows?null:bank,tag:data.tag,localRaw:stored,ideaRaw};
+     mark('Нужен выбор','Изменения пересекаются. Выбери версию показанных записей. Остальные объединятся автоматически.');return
     }
-    const rows=result.rows,raw=json(rows);
-    const apply=!equal(plans,rows),send=!equal(remote,rows);
+    const rows=result.rows;
+    const apply=!equal(plans,rows)||!equal(ideas,bank.rows),send=!equal(remote,rows)||!equal(remoteBank,bank.rows);
     if(apply)protect(plans);
     if(send){
-     const box=await pack(room,rows);
-     current();if(stored!==local||pause()){later();return}
+     const box=await pack(room,rows,bank.rows);
+     current();if(changed()){later();return}
      try{await request(room,data.tag,box)}
      catch(e){if(e.retry&&pass<2){choice=null;continue}throw e}
     }
     current();
-    if(stored!==local||pause()){
-     if(send){
-      localStorage.setItem(room.baseKey,json(plansAtRead));base=plansAtRead;baseRaw=json(base)
-     }
+    if(changed()){
+     if(send)setBase(plansAtRead,bankAtRead);
      later();return
     }
-    if(apply){localStorage.setItem(key,raw);stored=raw;items=plans=rows;undo=null;draw()}
-    if(baseRaw!==raw){localStorage.setItem(room.baseKey,raw);baseRaw=raw;base=rows}
+    if(apply){writeLocal(rows,bank.rows);undo=null;draw()}
+    setBase(rows,bank.rows);
     conflict=null;
-    mark('Синхронно','Сверено в '+new Date().toLocaleTimeString('ru-RU')+' · событий '+rows.length+'.');return
+    mark('Синхронно','Сверено в '+new Date().toLocaleTimeString('ru-RU')+' · событий '+rows.length+(ideas.length?' · идей '+ideas.length:'')+'.');return
    }
   }catch(e){mark('Нет связи',e.userMessage||'Не получилось сверить планы. Повторю при восстановлении связи.')}
   finally{busy=false;if(dialog.open)render()}
  }
+
+// Запланированная идея и событие используют один UUID. Дата берётся только из события.
+const ideaKey=ns+'-ideas';
+let ideas=[],ideaRaw=null,baseIdeas=[];
+function validateIdeas(rows){
+ const seen=new Set();
+ if(!Array.isArray(rows)||rows.length>1000)throw failure('Не удалось проверить копилку. Лимит — 1000 идей.');
+ return rows.map(a=>{
+  if(!a||typeof a.id!=='string'||!/^[-0-9a-f]{36}$/.test(a.id)||seen.has(a.id)||
+    typeof a.title!=='string'||!a.title.trim()||a.title.length>100||
+    typeof a.place!=='string'||a.place.length>150||!Number.isInteger(a.kind)||!types[a.kind]||
+    !Number.isInteger(a.votes)||a.votes<0||a.votes>7)throw failure('Не удалось проверить запись в копилке.');
+  seen.add(a.id);
+  return {id:a.id,title:a.title,place:a.place,kind:a.kind,votes:a.votes}
+ })
+}
+function snapshot(events,bank=ideas){
+ // Старые приложения должны остановиться перед записью, если они не понимают копилку.
+ return bank.length?{schema:'snow-2027/v2',events,ideas:bank}:{schema,events}
+}
+function unpack(x){
+ if(x?.schema===schema&&x.ideas===undefined)return {events:verify(x.events),ideas:[]};
+ if(x?.schema==='snow-2027/v2')return {events:verify(x.events),ideas:validateIdeas(x.ideas)};
+ throw failure('Файл другой версии. Записи не изменены.')
+}
+function protect(rows){if(rows.length||ideas.length)localStorage.setItem(ns+'-before',json(snapshot(rows)))}
+function writeLocal(events,bank){
+ current();
+ const rows=verify(events),next=validateIdeas(bank),raw=json(rows),nextRaw=json(next);
+ if(utf.encode(json(snapshot(rows,next))).length>900000)throw failure('Слишком много записей для обмена.');
+ const change=!equal(ideas,next);
+ if(change)localStorage.setItem(ideaKey,nextRaw);
+ try{if(stored!==raw)localStorage.setItem(key,raw)}
+ catch(e){
+  if(change){if(ideaRaw===null)localStorage.removeItem(ideaKey);else localStorage.setItem(ideaKey,ideaRaw)}
+  throw e
+ }
+ if(change){ideaRaw=nextRaw;ideas=next}
+ stored=raw;plans=items=rows
+}
+function saveIdeas(rows){
+ if(demo||edit)throw failure('Выйди из примера или редактора.');
+ writeLocal(plans,rows);dirty()
+}
+function unplan(t){
+ if(demo||edit||!plans.includes(t))throw failure('Открой мероприятие заново.');
+ protect(plans);
+ writeLocal(plans.filter(b=>b!==t),ideas.map(a=>a.id===t[10]?{...a,title:t[5],place:t[6],kind:t[4]}:a));
+ dirty()
+}
+function setBase(events,bank){
+ const raw=json(bank.length?snapshot(events,bank):events);
+ if(raw!==baseRaw)localStorage.setItem(room.baseKey,raw);
+ base=events;baseIdeas=bank;baseRaw=raw
+}
+function mergeIdeas(old,local,remote,prefer){
+ const index=rows=>new Map(rows.map(a=>[a.id,a]));
+ const prev=index(old),here=index(local),there=index(remote),merged=[],clashes=[];
+ for(const id of new Set([...here.keys(),...there.keys(),...prev.keys()])){
+  const a=here.get(id),b=there.get(id),o=prev.get(id);
+  let item;
+  if(equal(a,b)||equal(b,o))item=a;
+  else if(equal(a,o))item=b;
+  else if(a&&b&&o){
+   // Каждый голос меняется независимо от названия, места и других голосов.
+   item={...a,votes:o.votes^((a.votes^o.votes)|(b.votes^o.votes))};
+   for(const k of ['title','place','kind']){
+    if(a[k]===o[k])item[k]=b[k];
+    else if(b[k]!==o[k]&&b[k]!==a[k]){
+     if(!prefer)clashes.push(id);
+     item[k]=prefer==='remote'?b[k]:a[k]
+    }
+   }
+  }else{
+   if(!prefer)clashes.push(id);
+   item=prefer==='remote'?b:a
+  }
+  if(item)merged.push(item)
+ }
+ if(clashes.length)return {local:local.filter(a=>clashes.includes(a.id)),remote:remote.filter(a=>clashes.includes(a.id))};
+ // Стабильный порядок предотвращает обмен только из-за сортировки на двух экранах.
+ const order=new Map(remote.map((a,i)=>[a.id,i]));
+ return {rows:validateIdeas(merged.sort((a,b)=>(order.get(a.id)??-1)-(order.get(b.id)??-1)))}
+}
+function conflictText(side){
+ const rows=conflict[side],bank=conflict.bank?.[side];
+ return (rows?info(rows):'')+(bank?'<p><b>Копилка идей</b></p>'+(bank.length?bank.map(a=>'<p>'+esc(a.title)+' · '+esc(a.place)+' · '+esc(types[a.kind])+'</p>').join(''):'<p>Идея удалена.</p>'):'')
+}
 
 const isWeb=/^https?:$/.test(location.protocol);
 let available=isWeb?'Сохраняю календарь для работы без сети…':'Файл открывается без интернета.';
@@ -13721,9 +13878,9 @@ checkCopy();
  function mount(){
   meter.remove();welcome.remove();quickPair.remove();
   if(demo||edit)return;
-  const anchor=main.querySelector('.crest,.sample,.cover');
+  const anchor=main.querySelector('.crest,.sample,.cover,.bankHead');
   anchor?.append(meter);
-  if(!room&&!blocked&&!busy&&anchor){
+  if(!room&&!blocked&&!busy&&anchor&&view!==3){
    if(main.querySelector('.days'))anchor.after(quickPair,welcome);
    else anchor.after(welcome)
   }
@@ -13745,11 +13902,11 @@ checkCopy();
   const intro=invitation?'<strong>Подключить этот календарь?</strong><p>Планы с устройства и из календаря объединятся. Используй только свой QR.</p>'+join:
    scanButtons()+'<details class="manualPair"><summary>У меня уже есть код</summary>'+join+'</details>'+
    '<div class="firstSnow"><b>Первое устройство</b><p>Если календаря ещё нет, создай его здесь.</p>'+action('create','Создать календарь')+'</div>';
-  const tools='<details><summary>Перенос и резервная копия</summary><p>Файл содержит личные планы без кода и шифрования.</p>'+action('save','Скачать планы')+(localStorage.getItem(ns+'-before')?action('before','Скачать предыдущую копию'):'')+(!room&&!plans.length?'<label>Восстановить из файла<input type="file" accept=".json" name="restore"></label>':'')+'</details>';
+  const tools='<details><summary>Перенос и резервная копия</summary><p>Файл содержит личные планы и идеи без кода и шифрования.</p>'+action('save','Скачать планы')+(localStorage.getItem(ns+'-before')?action('before','Скачать предыдущую копию'):'')+(!room&&!plans.length&&!ideas.length?'<label>Восстановить из файла<input type="file" accept=".json" name="restore"></label>':'')+'</details>';
   dialog.innerHTML='<div class="syncTitle"><h2>Мой календарь</h2>'+action('close','Закрыть')+'</div><section>'+
    '<div class="signal" role="status"><strong>'+esc(status)+'</strong><br>'+esc(note)+'<div class="cacheNote">'+esc(available)+'</div></div>'+
    (blocked?'':busy?'<p>Идёт обмен…</p>':
-    conflict?'<div class="cloudChoice"><b>На этом устройстве</b>'+info(conflict.local)+action('local','Оставить с устройства')+'<hr><b>В общем календаре</b>'+info(conflict.remote)+action('remote','Взять из календаря')+'</div>':
+    conflict?'<div class="cloudChoice"><b>На этом устройстве</b>'+conflictText('local')+action('local','Оставить с устройства')+'<hr><b>В общем календаре</b>'+conflictText('remote')+action('remote','Взять из календаря')+'</div>':
     room?(pairing?share():action('show','QR и код для другого устройства','connect')+action('now','Сверить сейчас')+tools+
     '<details><summary>Отключить это устройство</summary><p>Записи останутся в браузере. Для повторного входа потребуется код календаря. Сохрани его перед отключением.</p>'+action('stop','Отключить и забыть код')+'</details>'):
     intro+'<small>Записи шифруются перед отправкой в Firebase. Этот браузер запомнит код и сохранит местную копию.</small>'+tools)+
@@ -13771,9 +13928,9 @@ checkCopy();
    if(field.files[0].size>900000)throw failure('Слишком большой файл.');
    const rows=unpack(JSON.parse(await field.files[0].text()));
    current();
-   if(room||plans.length||busy||demo||edit||!dialog.open)throw failure('Восстановление доступно в пустом календаре до подключения.');
-   if(!commit(rows))throw failure(msg);
-   draw();mark('На устройстве','Загружено событий — '+plans.length+'.');render()
+   if(room||plans.length||ideas.length||busy||demo||edit||!dialog.open)throw failure('Восстановление доступно в пустом календаре до подключения.');
+   writeLocal(rows.events,rows.ideas);
+   draw();mark('На устройстве','Загружено событий — '+plans.length+', идей — '+ideas.length+'.');render()
   }catch(err){warn(err.userMessage||'Не удалось прочитать файл планов.')}
  };
  dialog.onclick=async e=>{
@@ -13799,12 +13956,12 @@ checkCopy();
   if(id==='show'||id==='hide'){pairing=id==='show';render();dialog.scrollTop=0}
   if(id==='stop'){
    try{current();localStorage.removeItem(ns)}catch{warn('Обнови страницу и повтори.');return}
-   room=null;configRaw=null;base=[];baseRaw=null;conflict=null;clearTimeout(timer);
+   room=null;configRaw=null;base=[];baseIdeas=[];baseRaw=null;conflict=null;clearTimeout(timer);
    mark('На устройстве','Синхронизация отключена.');render()
   }
   if(id==='now'||id==='local'||id==='remote')sync(id==='now'?null:id);
   if(id==='save'||id==='before'){
-   const data=id==='before'?localStorage.getItem(ns+'-before'):json({schema,events:plans});
+   const data=id==='before'?localStorage.getItem(ns+'-before'):json(snapshot(plans));
    const link=document.createElement('a');link.download='Снежные каникулы 2027'+(id==='before'?' — до обмена':'')+'.json';
    link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
   }
@@ -13827,6 +13984,8 @@ checkCopy();
   try{
    if(blocked)throw failure('Браузер заблокировал местное хранилище.');
    configRaw=localStorage.getItem(ns);
+   ideaRaw=localStorage.getItem(ideaKey);
+   ideas=validateIdeas(JSON.parse(ideaRaw??'[]'));
    verify(plans,true);
    if(stored&&stored!==json(plans)){
     current();localStorage.setItem(ns+'-legacy',stored);
@@ -13844,10 +14003,10 @@ checkCopy();
  document.addEventListener('visibilitychange',resume);
  window.addEventListener('hashchange',()=>invite(linkCode()));
  window.addEventListener('storage',e=>{
-  if(e.key===key||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
+  if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {mount,dirty,identify}
+ return {mount,dirty,identify,saveIdeas,unplan,get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -14163,6 +14322,163 @@ const daysPerPage=4;
 const calendarSymbol='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7M8 14H10M14 14H16M8 17H10"/></svg>';
 const shortDate=n=>(n||31)+(n?' янв':' дек');
 const winterSky=winPanorama().replaceAll('#f8f5ea','#f7f3e8').replace('class="panorama"','class="panorama" preserveAspectRatio="none"');
+// BEGIN IDEAS
+const bank=(()=>{
+ const people=['Я','Супруга','Сын'];
+ const icon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M6 20V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v15l-6-4z"/><path d="M12 6l.8 2.3L15 9l-2.2.8L12 12l-.8-2.2L9 9l2.2-.7Z" fill="currentColor" stroke-width=".7"/></svg>';
+ const heart=on=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="'+(on?'currentColor':'none')+'"><path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z"/></svg>';
+ const keyBtn=(action,html,cls='',text='',pressed=null)=>'<button type="button" data-bank="'+action+'" class="'+cls+'"'+(text?' aria-label="'+esc(text)+'"':'')+(pressed!==null?' aria-pressed="'+pressed+'"':'')+'>'+html+'</button>';
+ const entry=mobile=>demo?'':btn('ideas',icon+(mobile?'Идеи':'Копилка идей'),'openBank','aria-label="Копилка идей"');
+ const guess=name=>/ярмарк|гирлянд|огни/i.test(name)?0:guessKind(name);
+ const artwork=a=>art(iconFor(a.kind)).replace('0 0 260 118','54 0 206 118');
+ const scheduled=a=>plans.find(t=>t[10]===a.id);
+ const dates=t=>label(t[0])+' · '+tm(t[1]);
+ function visible(a){
+  const t=scheduled(a);
+  return t?{...a,title:t[5],kind:t[4],place:t[6]}:a
+ }
+ let tab=false,id=null,detail='',draft='',removed=null,feedback='',problem='';
+ const selected=()=>cloud.ideas.find(a=>a.id===id);
+ const pending=()=>cloud.ideas.filter(a=>!scheduled(a));
+ const planned=()=>cloud.ideas.filter(scheduled).sort((a,b)=>start(scheduled(a))-start(scheduled(b)));
+ function show(top=true){
+  view=3;draw();
+  if(top)host.scrollIntoView({block:'start'})
+ }
+ function open(){tab=false;removed=null;feedback=problem=detail=msg='';show()}
+ function back(){detail='';problem='';show()}
+ function saved(t){tab=true;detail='';day=t[0];feedback='В плане · '+dates(t);show()}
+ function warn(text){problem=text;main.querySelector('.bankProblem').textContent=text}
+ function store(rows){
+  try{cloud.saveIdeas(rows);problem='';return true}
+  catch(e){warn(e.userMessage||'Не удалось сохранить идею. Проверь свободное место.');return false}
+ }
+ function replace(a){return store(cloud.ideas.map(b=>b.id===a.id?a:b))}
+ function title(a){
+  const t=scheduled(a);
+  return '<strong>'+esc(a.title)+'</strong><small>'+esc(t?dates(t):a.place||types[a.kind].split(' ').slice(1).join(' '))+'</small>'
+ }
+ function card(row){
+  const a=visible(row),count=people.filter((_,i)=>a.votes&(1<<i)).length;
+  return '<article class="ideaCard" data-id="'+a.id+'">'+
+   keyBtn('inspect',artwork(a)+'<span>'+title(a)+'</span>','ideaContent','Открыть · '+a.title)+
+   keyBtn('inspect','<span>'+heart(count)+count+'</span>','ideaLike','Кто хочет пойти · '+a.title+' · '+count)+
+   keyBtn(tab?'event':'pick',calendarSymbol+(tab?'Открыть день':'Выбрать день'),'ideaWhen')+'</article>'
+ }
+ function album(){
+  const todo=pending(),done=planned(),rows=tab?done:todo;
+  const tabs='<div class="bankTabs">'+keyBtn('waiting','Без даты <b>'+todo.length+'</b>','','',!tab)+keyBtn('planned','В плане <b>'+done.length+'</b>','','',tab)+'</div>';
+  const quick=tab?'':'<form class="bankQuick"><input name="ideaName" required maxlength="100" aria-label="Новая идея" placeholder="Идея без даты" autocomplete="off" value="'+esc(draft)+'"><button type="submit">Сохранить</button></form>';
+  const empty=tab?'Выбери день для идеи, и она появится здесь.':'Запиши первую идею. Дату можно выбрать позже.';
+  return tabs+quick+(removed?'<div class="bankNotice">Идея удалена'+keyBtn('undo','Вернуть')+'</div>':'')+
+   (feedback?'<div class="bankNotice" role="status">'+esc(feedback)+keyBtn('dismiss','×','','Скрыть сообщение')+'</div>':'')+
+   (rows.length?'<div class="bankCards">'+rows.map(card).join('')+'</div>':'<div class="ideaEmpty">'+art(1)+'<p>'+empty+'</p></div>')
+ }
+ function single(a){
+  const t=scheduled(a),rows=t?planned():pending(),at=rows.findIndex(b=>b.id===a.id);
+  const votes=people.map((name,j)=>{
+   const yes=!!(a.votes&(1<<j));
+   return keyBtn('vote'+j,heart(yes)+name,'vote','',yes)
+  }).join('');
+  const nav=rows.length>1;
+  return '<div class="bankSingle"><div class="ideaCard">'+artwork(a)+'<div class="bankDetails">'+title(a)+
+   (t&&a.place?'<small>'+esc(a.place)+'</small>':'')+
+   '<div class="bankWho">Кто хочет пойти? <small>'+(at+1)+' из '+rows.length+'</small></div><div class="bankPeople">'+votes+'</div></div></div>'+
+   '<div class="bankMove">'+(nav?keyBtn('prev','‹','ideaArrow','Предыдущая идея'):'')+
+   keyBtn(t?'event':'pick',calendarSymbol+(t?'Открыть день':'Выбрать день'),'bankGo')+
+   (nav?keyBtn('next','›','ideaArrow','Следующая идея'):'')+'</div>'+
+   (t?keyBtn('unplan','Вернуть в копилку','bankText'):'<div class="bankActions">'+keyBtn('edit','Изменить идею','bankText')+keyBtn('delete',trashIcon,'bankDelete','Удалить идею')+'</div>')+'</div>'
+ }
+ function editorFor(a){
+  return '<form class="ideaEditor"><h3>Изменить идею</h3><label>Название<input name="ideaName" required maxlength="100" value="'+esc(a.title)+'"></label>'+
+   '<label>Место или заметка<input name="ideaPlace" maxlength="150" value="'+esc(a.place)+'" placeholder="Можно оставить пустым"></label>'+
+   '<label>Открытка<select name="ideaKind">'+options(types,a.kind)+'</select></label>'+
+   '<button class="bankGo" type="submit">Сохранить</button>'+keyBtn('inspect','Отмена','bankText')+'</form>'
+ }
+ function pick(a){
+  return '<div class="bankSingle"><h3>'+esc(a.title)+'</h3><p>Выбери день для поездки</p><div class="bankDates">'+
+   days.map((_,d)=>keyBtn('date'+d,'<small>'+dow(d)+'</small>'+shortDate(d)+'<small>'+(list(d).length?'Есть планы':'Свободно')+'</small>','',label(d))).join('')+'</div>'+keyBtn('inspect','Назад к идее','bankText')+'</div>'
+ }
+ function paint(){
+  const a=selected();
+  if(!a||detail==='edit'&&scheduled(a)||detail==='pick'&&scheduled(a))detail='';
+  const body=!detail?album():detail==='edit'?editorFor(a):detail==='pick'?pick(a):single(visible(a));
+  const head='<header class="bankHead">'+art(0,'bank')+'<div>✦　СНЕЖНЫЕ КАНИКУЛЫ</div><h2>Копилка идей</h2>'+
+    keyBtn(detail?'list':'home',detail?'← К идеям':'← 12 дней','bankBack')+'</header>';
+  main.innerHTML='<section class="ideaBank">'+head+'<div class="bankProblem" role="alert">'+esc(problem)+'</div>'+body+'</section>';
+  const el=main.querySelector('.ideaBank');
+  el.onclick=action;
+  el.oninput=e=>{
+   if(e.target.name==='ideaName'){
+    e.target.setCustomValidity('');
+    if(!detail)draft=e.target.value
+   }
+  };
+  el.onsubmit=e=>{
+   e.preventDefault();e.stopPropagation();
+   const f=e.target.elements,name=f.ideaName.value.trim();
+   if(!name){f.ideaName.setCustomValidity('Введи название');f.ideaName.reportValidity();return}
+   if(detail==='edit'){
+    if(!replace({...a,title:name,place:f.ideaPlace.value.trim(),kind:+f.ideaKind.value}))return;
+    detail='inspect'
+   }else{
+    const next={id:crypto.randomUUID(),title:name,place:'',kind:guess(name),votes:0};
+    if(!store([next,...cloud.ideas]))return;
+    draft='';feedback=''
+   }
+   show(false)
+  }
+ }
+ function action(e){
+  const button=e.target.closest('[data-bank]');if(!button)return;
+  const op=button.dataset.bank,card=button.closest('[data-id]');
+  if(card)id=card.dataset.id;
+  const a=selected(),t=a&&scheduled(a);
+  problem=feedback='';
+  if(op==='home'){view=0;draw();host.scrollIntoView({block:'start'});return}
+  if(op==='waiting'||op==='planned'){tab=op==='planned';detail=''}
+  if(op==='list'){if(a)tab=!!t;detail=''}
+  if(op==='undo'&&removed){
+   if(!cloud.ideas.some(b=>b.id===removed.id)&&!store([removed,...cloud.ideas]))return;
+   removed=null;tab=false
+  }
+  if(a){
+   if(['inspect','edit','pick'].includes(op))detail=op;
+   if(op==='prev'||op==='next'){
+    const rows=t?planned():pending(),at=rows.findIndex(b=>b.id===id);
+    id=rows[(at+(op==='next'?1:-1)+rows.length)%rows.length].id
+   }
+   if(op.startsWith('vote')){
+    if(!replace({...a,votes:a.votes^(1<<Number(op.slice(4)))}))return;
+    show(false);main.querySelector('[data-bank="'+op+'"]').focus({preventScroll:true});return
+   }
+   if(op==='delete'&&!t){
+    if(!store(cloud.ideas.filter(b=>b.id!==id)))return;
+    removed=a;detail='';tab=false
+   }
+   if(op==='event'&&t){
+    day=t[0];view=1;draw();host.scrollIntoView({block:'start'});return
+   }
+   if(op==='unplan'&&t){
+    if(!confirm('Убрать «'+t[5]+'» из расписания на '+label(t[0])+'? Идея и сердечки останутся.'))return;
+    try{cloud.unplan(t)}catch(e){warn(e.userMessage||'Не удалось вернуть идею. Попробуй ещё раз.');return}
+    tab=false;detail='';feedback='Идея снова в копилке';undo=null
+   }
+   if(op.startsWith('date')&&!t){
+    day=Number(op.slice(4));
+    const duration=presets.find(p=>p[1]===a.kind)?.[2]||60;
+    const slot=gaps(day).find(([x,y])=>y-x>=duration);
+    const from=slot?slot[0]-day*1440:600;
+    beginEdit([day,from,from+duration,0,a.kind,a.title,a.place,0,0,'']);
+    edit.fromBank=a.id;return
+   }
+  }
+  show(!['waiting','planned','dismiss'].includes(op))
+ }
+ return {entry,open,paint,back,saved}
+})();
+
+// END IDEAS
 function openTray(activity){
  const tray=main.querySelector('dialog.tray');
  const heading=activity?'Что запланировать?':'Перейти к дате';
@@ -14193,7 +14509,7 @@ function mobileHome(){
   return btn('day'+i,cap+'<div class="tilebody">'+(text||'<span class="rest">День свободен</span>')+'</div><div class="bottom">'+foot+'<em>→</em></div>','tile')
  }).join('');
  const pages=number===1?'':'<div class="pages">'+btn('before','‹','','aria-label="Предыдущие даты" '+(pageIndex===0?'disabled':''))+'<span aria-live="polite">'+shortDate(group[0])+(group.length>1?' — '+shortDate(group.at(-1)):'')+'</span>'+btn('after','›','','aria-label="Следующие даты" '+(pageIndex===number-1?'disabled':''))+'</div>';
- const dock=btn('jump',calendarSymbol+'Даты')+btn('fast','<span class="round" aria-hidden="true">＋</span>Добавить','roundBtn');
+ const dock=btn('jump',calendarSymbol+'Даты')+btn('fast','<span class="round" aria-hidden="true">＋</span>Добавить','roundBtn')+bank.entry(true);
  const notice=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(msg?'<div class="alert" role="alert">'+esc(msg)+'</div>':'')+(undo?btn('restore','Отменить удаление'):'');
  main.innerHTML='<div class="land">'+intro+bar+notice+'<div class="days">'+(cards||'<div class="empty">Таких дней пока нет</div>')+'</div>'+pages+'<div class="dock">'+dock+'</div><dialog class="tray" aria-labelledby="trayTitle"></dialog></div>';
  addPrinter()
@@ -14218,6 +14534,7 @@ function draw(){paintPlanner();cloud.mount()}
 function paintPlanner(){
  const onPhone=narrowScreen.matches&&view===0&&!edit;
  host.classList.toggle('atHome',onPhone);
+ if(view===3&&!edit){bank.paint();return}
  if(onPhone){mobileHome();return}
 
 const count=days.filter((_,i)=>!list(i).length).length;
@@ -14240,7 +14557,10 @@ main.innerHTML=(blocked?'<div class="alert">Хранилище недоступ�
   if(view===1){main.querySelectorAll('[data-a="next"],[data-a="all"]').forEach(b=>b.disabled=true)}
   bindPlan(form);
   check(edit.t)
- }else addPrinter()
+ }else{
+  if(!demo&&view===0)main.querySelector('.sample')?.insertAdjacentHTML('afterbegin',bank.entry(false));
+  addPrinter()
+ }
 }
 function beginEdit(t,i=-1){
  edit={t,i};msg='';draw();
@@ -14266,6 +14586,7 @@ function handleDay(a,n){
   draw();reveal('.alert');return true
  }
  if(a==='cancel'){
+  if(edit.fromBank){edit=null;bank.back();return true}
   const prev=edit.t,idx=edit.i;edit=null;draw();
   if(view===1)reveal('.quickLine',idx>=0?prev:null);
   return true
@@ -14281,6 +14602,7 @@ function handleDay(a,n){
 function fresh(d,a,b){return [d,a,b,0,11,'','',0,0,'']}
 function onClick(e){
  const a=e.target.closest('[data-a]')?.dataset.a;if(!a||(edit&&!['delete','cancel'].includes(a)))return;
+ if(a==='ideas'&&!demo){bank.open();return}
  const n=Number(a.match(/[0-9]+/)?.[0]);msg='';if(mobileAction(a))return;if(handleDay(a,n))return;
  if(a.startsWith('filter')||a==='demo')pageIndex=0;
  if(a==='all'){view=0;filter=0;pageIndex=Math.floor(day/daysPerPage)}else if(a.startsWith('view')){view=n;if(view===2)searchDay=-1;if(view===0)filter=0}
@@ -14299,8 +14621,9 @@ function onInput(e){
  e.preventDefault();if(e.target.matches('.quickLine')){quickAdd(e.target);return}const t=readPlan();
  if(!t[5]){const input=e.target.elements.namedItem('title');input.setCustomValidity('Введи название');input.reportValidity();return}
  if(!check(t)||!valid(t)){reveal('.calc');return}
- const a=items.slice();if(edit.i<0)a.push(t);else {if(!demo)t[10]=items[edit.i][10];a[edit.i]=t}
+ const a=items.slice();if(edit.i<0){if(edit.fromBank)t[10]=edit.fromBank;a.push(t)}else {if(!demo)t[10]=items[edit.i][10];a[edit.i]=t}
  if(!commit(a)){main.querySelector('.calc').textContent=msg;return}
+ if(edit.fromBank){edit=null;undo=null;bank.saved(t);return}
  day=t[0];view=1;edit=null;filter=0;draw();reveal(null,t)
 };
 
