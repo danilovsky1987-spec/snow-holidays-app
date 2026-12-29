@@ -1,0 +1,12 @@
+{
+  "name": "Снежные каникулы",
+  "short_name": "Каникулы",
+  "lang": "ru",
+  "description": "Семейные планы с 31 декабря 2026 по 11 января 2027",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#10363d",
+  "background_color": "#f8f4e8"
+}

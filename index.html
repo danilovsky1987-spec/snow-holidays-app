@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://cashdo-56ff1-default-rtdb.europe-west1.firebasedatabase.app; base-uri 'none'; form-action 'none'"><title>Зимние пейзажи · 2026–2027 · Праздничная печать</title><style>body{margin:0;padding:clamp(4px,1.6vw,24px);background:#ebeee9}@media print{body{padding:0}}</style><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://cashdo-56ff1-default-rtdb.europe-west1.firebasedatabase.app; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10363d"><meta name="apple-mobile-web-app-title" content="Каникулы"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Зимние пейзажи · 2026–2027 · Праздничная печать</title><style>body{margin:0;padding:clamp(4px,1.6vw,24px);background:#ebeee9}@media print{body{padding:0}}</style><style>
 .nyPrint{font:14px/1.4 "Segoe UI",sans-serif;background:#e5ebe7;color:#153e3c;border-radius:18px;overflow:hidden;container-type:inline-size;color-scheme:light}
 .nyPrint *{box-sizing:border-box}
 .nyPrint .toolbar,.nyPrint .npTabs,.nyPrint .npTitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
@@ -375,6 +375,7 @@ body.sheets27>*:not(#paper27){display:none!important}
 .snowSync code{display:block;color:#123b43;font:600 17px/1.5 monospace;letter-spacing:1px;user-select:all;-webkit-user-select:all;margin:6px auto 12px;max-width:255px}
 .snowSync .snowPair small{display:block;margin-top:8px}
 .snowSync section{grid-template-columns:minmax(0,1fr)}
+.snowSync .cacheNote{margin-top:6px;font-size:14px;color:#235747;font-weight:600}
 .snowSync details summary{min-height:36px;line-height:1.5;padding-top:6px}
 @media print{#frost button.snowWelcome{display:none!important}}
 </style></head><body><div id="frost"><main></main></div><style>#frost{--ink:#163d40;--pine:#10584f;--line:#dfdfd0;--paper:#fffef8;--red:#a83532;--muted:#526e6d;color:var(--ink);background:#f8f5ea;font:15px/1.4 "Segoe UI",Arial,sans-serif;max-width:1180px;margin:auto;border-radius:24px;container-type:inline-size;box-shadow:0 8px 34px #21384012;overflow:hidden}
@@ -3142,10 +3143,11 @@ var qrcode = function() {
   }
  }
  function later(delay=1200){clearTimeout(timer);if(room&&!blocked&&!conflict)timer=setTimeout(()=>sync(),delay)}
- function dirty(){conflict=null;mark(room?'В очереди':'На устройстве','Изменения сохранены на устройстве.');later()}
+ function dirty(){conflict=null;mark(room?'В очереди':'На устройстве','Изменения сохранены на устройстве.');if(navigator.onLine===false)disconnected();else later()}
  function pause(){return edit||demo||document.querySelector('dialog[open]:not(.snowSync)')||document.activeElement?.name==='quick'}
  async function sync(choice){
   if(!room||busy||demo||edit||blocked||(!choice&&conflict))return;
+  if(navigator.onLine===false){disconnected();return}
   if(pause()){later(3000);return}
   busy=true;
   mark('Сверяю…','Проверяю расписание.');
@@ -3188,6 +3190,58 @@ var qrcode = function() {
   finally{busy=false;if(dialog.open)render()}
  }
 
+const isWeb=/^https?:$/.test(location.protocol);
+let available=isWeb?'Сохраняю календарь для работы без сети…':'Файл открывается без интернета.';
+function reportOffline(line){
+ available=line;
+ const el=dialog.querySelector('.cacheNote');
+ if(el)el.textContent=line
+}
+const cacheFailure='Автономная копия пока не готова. Открой страницу с интернетом ещё раз.';
+async function checkCopy(){
+ if(!isWeb)return;
+ if(!navigator.serviceWorker||!window.isSecureContext){reportOffline(cacheFailure);return}
+ try{
+  const previous=await navigator.serviceWorker.getRegistration('./');
+  const local=previous?.active?.scriptURL===new URL('./sw.js',location.href).href;
+  const reg=local?previous:await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  let worker=reg.active;
+  if(!worker){
+   worker=reg.installing||reg.waiting;
+   if(!worker)throw Error();
+   const installing=worker;
+   await new Promise((ok,fail)=>{
+    const check=()=>{
+     if(installing.state==='activated')ok();
+     if(installing.state==='redundant')fail()
+    };
+    installing.addEventListener('statechange',check);check()
+   })
+  }
+  const channel=new MessageChannel();
+  const timer=setTimeout(()=>{channel.port1.close();reportOffline(cacheFailure)},15000);
+  channel.port1.onmessage=e=>{
+   clearTimeout(timer);channel.port1.close();
+   reportOffline(e.data===true?'Доступно без интернета':cacheFailure)
+  };
+  worker.postMessage('snow-check',[channel.port2])
+ }catch{reportOffline(cacheFailure)}
+}
+function disconnected(){
+ if(!room||conflict||busy||blocked)return;
+ mark('Без интернета','Планы сохранены здесь. Сверю изменения, когда появится сеть.');
+ if(dialog.open&&!pairing)render()
+}
+function connected(){
+ checkCopy();
+ if(room&&!conflict&&!busy&&!blocked&&!pairing&&!document.hidden)sync()
+}
+window.addEventListener('offline',disconnected);
+window.addEventListener('online',connected);
+if(isWeb&&navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',checkCopy);
+if(isWeb)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)checkCopy()});
+checkCopy();
+
  const welcome=document.createElement('button');
  welcome.type='button';welcome.className='snowWelcome';welcome.textContent='Подключить устройства  →';
  function mount(){
@@ -3211,7 +3265,7 @@ var qrcode = function() {
    '<details><summary>У меня уже есть код</summary>'+join+'</details>';
   const tools='<details><summary>Перенос и резервная копия</summary><p>Файл содержит личные планы без кода и шифрования.</p>'+action('save','Скачать планы')+(localStorage.getItem(ns+'-before')?action('before','Скачать предыдущую копию'):'')+(!room&&!plans.length?'<label>Восстановить из файла<input type="file" accept=".json" name="restore"></label>':'')+'</details>';
   dialog.innerHTML='<div class="syncTitle"><h2>Мой календарь</h2>'+action('close','Закрыть')+'</div><section>'+
-   '<div class="signal" role="status"><strong>'+esc(status)+'</strong><br>'+esc(note)+'</div>'+
+   '<div class="signal" role="status"><strong>'+esc(status)+'</strong><br>'+esc(note)+'<div class="cacheNote">'+esc(available)+'</div></div>'+
    (blocked?'':busy?'<p>Идёт обмен…</p>':
     conflict?'<div class="cloudChoice"><b>На этом устройстве</b>'+info(conflict.local)+action('local','Оставить с устройства')+'<hr><b>В общем календаре</b>'+info(conflict.remote)+action('remote','Взять из календаря')+'</div>':
     room?(pairing?share():action('show','QR и код для другого устройства','connect')+action('now','Сверить сейчас')+tools+
@@ -3291,7 +3345,7 @@ var qrcode = function() {
   setTimeout(()=>invite(code),0)
  }
  function resume(){if(!document.hidden&&room&&!conflict&&!busy&&!pause()&&!dialog.open)sync()}
- window.addEventListener('online',resume);window.addEventListener('focus',resume);
+ window.addEventListener('focus',resume);
  document.addEventListener('visibilitychange',resume);
  window.addEventListener('hashchange',()=>invite(linkCode()));
  window.addEventListener('storage',e=>{
