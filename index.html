@@ -361,7 +361,6 @@ body.sheets27>*:not(#paper27){display:none!important}
 .snowSync .cloudError:empty{display:none}
 .snowSync details{border-top:1px solid #e2dac6;padding:8px 0}
 .snowSync details button{margin:6px 0}
-@media(max-width:540px){#frost .cover .cloudMeter span{display:none}#frost .cover .cloudMeter{margin-left:0}}
 @media print{.snowSync,#frost .cloudMeter{display:none!important}}
 
 
@@ -496,7 +495,8 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .tile .blip{font-size:14px;line-height:1.3}
 #frost .tile .blip time{font-size:13px;white-space:nowrap}
 #frost .cover{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-#frost .cover svg{width:150px;border-radius:11px}
+#frost .cover>svg{width:150px;border-radius:11px}
+#frost .cover>svg.dayNight{display:none}
 #frost .cover button{margin-left:auto}
 #frost .cover small{display:block;font-size:13px;color:var(--muted)}
 
@@ -517,8 +517,30 @@ body.sheets27>*:not(#paper27){display:none!important}
 
 #frost .note{font-size:12px;color:#66746a;margin-top:12px}
 
-@container(max-width:580px){#frost .date27 small{font-size:10px}#frost .tile .blip{font-size:13px}#frost .tilebody{padding:4px 8px 8px}#frost .bottom{padding:7px}#frost .cover svg{display:none}#frost .cover{flex-wrap:wrap}#frost .date27{top:6%}}
-@media(max-width:540px){#frost{padding:9px}}
+@container(max-width:580px){#frost .date27 small{font-size:10px}#frost .tile .blip{font-size:13px}#frost .tilebody{padding:4px 8px 8px}#frost .bottom{padding:7px}#frost .date27{top:6%}}
+@media(max-width:540px){#frost{padding:9px;--day-inset:9px}}
+@container(max-width:690px){
+ #frost .cover{--bleed:calc(-1 * var(--day-inset,16px));display:grid;grid-template-columns:1fr auto auto;gap:5px 6px;align-items:start;position:relative;isolation:isolate;overflow:hidden;min-height:104px;margin:0 var(--bleed) 14px;padding:12px 13px 10px;background:#0e3741;color:#fff5da;border-radius:16px}
+ #frost .cover:first-child{margin-top:var(--bleed);border-radius:0}
+ #frost .cover>svg{display:none}
+ #frost .cover>svg.dayNight{display:block;position:absolute;inset:0 0 0 auto;z-index:-1;width:min(100%,445px);height:100%;border-radius:0;pointer-events:none}
+ #frost .cover .dayDate{display:flex;flex-direction:column-reverse;align-self:center;gap:3px}
+ #frost .cover h2{font-size:clamp(20px,6.4cqw,26px);letter-spacing:-.55px}
+ #frost .cover small{font-size:11px;text-transform:uppercase;letter-spacing:1.35px;color:#f9f0d9}
+ #frost .cover button{margin:0;white-space:nowrap}
+ #frost .cover :is([data-a=all],.print27){background:#0a323bea;color:#fff5da;border:1px solid #fff6dc85;min-height:44px;padding:0 10px;font-size:clamp(13px,4cqw,15px)}
+ #frost .cover [data-a=all] span{display:none}
+ #frost .cover .print27{width:44px;padding:0;font-size:0;gap:0}
+ #frost .cover .print27 svg{display:block;width:21px;height:21px}
+ #frost .cover button.cloudMeter{position:relative;grid-column:1/-1;justify-self:start;min-height:33px;border:none;border-radius:20px;padding:5px 11px;gap:5px;color:#435e62}
+ #frost .cover .cloudMeter::after{content:"";position:absolute;inset:-6px 0}
+ #frost .cover .cloudMeter i{display:none}
+ #frost .cover .cloudMeter svg{width:20px;height:20px}
+ #frost .cover .cloudMeter[data-signal=green]{color:#117850}
+ #frost .cover .cloudMeter[data-signal=red]{color:#ac3326}
+ #frost .cover .cloudMeter[data-signal=gold]{color:#875608}
+ #frost .cover .cloudMeter[data-signal=green] .dayCheck{display:inline}
+}
 #frost .sample{margin:-9px 0 12px}#frost .sample button{padding:0;min-height:36px;border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:#386654}#frost .tilebody{min-width:0}#frost .blip span{min-width:0}</style><style>
 #frost .land{display:flex;flex-direction:column;min-height:844px;position:relative;background:#f7f3e8}
 #frost .crest{position:relative;isolation:isolate;color:#fff7e3;padding:18px 17px 0;background:#0e343c;min-height:148px;overflow:hidden}
@@ -649,7 +671,7 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .land .dock .print27 svg{display:block}
 #frost .land .tile{scroll-margin-bottom:calc(95px + env(safe-area-inset-bottom,0px))}
 </style>
-<script>(()=>{const mode=0,host=document.getElementById('frost'),main=host.querySelector('main');function art(i){
+<script>(()=>{const mode=0,host=document.getElementById('frost'),main=host.querySelector('main');function art(i,postcard=false){
  const C=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',P=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',G=(x,y,s,k)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+k+'</g>';
  const star=(x,y,s)=>G(x,y,s,P('M0 -7 2 -2 7 0 2 2 0 7 -2 2 -7 0 -2 -2Z','#ffce69'));
  const pine=(x,y,s,lit=false)=>G(x,y,s,P('M-3 0V-20H3V0','#703c2c')+[0,1,2].map(j=>G(0,-6-j*17,1-j*.15,P('M0 -39 -24 0Q0 7 24 0Z',j===1?'#247460':'#175844')+P('M0 -39 -18 -10Q-8 -11 -4 -16Q-4 -10 14 -16Z','#effaff')+(lit?C(-10,-6,2.6,'#fa8663')+C(7,-9,2.6,'#ffd355')+C(1,-3,2,'#fff9ce'):''))).join('')+(lit?star(0,-70,1.2):''));
@@ -663,6 +685,15 @@ body.sheets27>*:not(#paper27){display:none!important}
  const bell=P('M-26 -13Q-16 -22 -17 -38C-17 -66 17 -66 17 -38Q16 -21 26 -13Z','#edac38','#af692a',2)+C(0,-9,6,'#b46026')+P('M-23 -15H24','none','#ffdc79',6)+P('M0 -55Q-24 -76 -20 -55L0 -50 21 -55Q23 -74 0 -55','#b53631');
  const skate=P('M-21 -16L-21 -7M17 -17V-7M-32 -6H24Q34 -6 34 -12','none','#4c7882',3)+P('M-30 -55H0Q-1 -32 17 -30Q35 -30 29 -16H-30Z','#fffefa','#436677',2)+P('M-30 -53H0','none','#cb5343',7)+P('M-11 -43H0M-10 -37H2M-7 -31H8','none','#426975',2);
 
+if(postcard){
+ const flakes=Array.from({length:76},(_,j)=>C(109+(j*73%251),j*37%101,.48+j%3*.27,'#fff8e6ae')).join('');
+ return '<svg class="dayNight" aria-hidden="true" viewBox="0 0 360 104" preserveAspectRatio="none">'+flakes+
+  P('M135 104L223 41L266 69L323 32L360 58V104Z','#285c67')+
+  P('M163 9a15 15 0 1 0 17 18a14 14 0 0 1-17 -18','#ffe59f')+star(151,43,.62)+
+  P('M100 104Q245 65 360 75V104Z','#9bc9d4')+pine(184,95,.44)+pine(201,93,.5)+pine(352,96,.61)+
+  cabin(233,96,.54,'#bb4938')+'<g transform="translate(278 100) scale(.73 .53)">'+pine(0,0,1,true)+'</g>'+G(319,100,.55,snowman)+
+  P('M90 104Q190 95 260 98T360 91V105Z','#f8faf3')+'</svg>'
+}
 const night=mode===2;
 const sky=night?'#152943':['#193956','#b45748','#256679','#716080','#245661','#ac5241','#516788','#17544e','#974353','#39636e','#554976','#286056'][i];
 let s='<rect width="260" height="119" fill="'+sky+'"/>';
@@ -13380,7 +13411,7 @@ return self.jsQR})();
   return {rows:verify([...merged.values()])}
  }
 
- const icon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-1.1-8.86A7.2 7.2 0 0 1 19 10a4 4 0 0 1 0 8H6Z"/></svg>';
+ const icon='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 18a4.5 4.5 0 0 1-1.1-8.86A7.2 7.2 0 0 1 19 10a4 4 0 0 1 0 8H6Z"/><path class="dayCheck" display="none" d="M9 12l2 2 4-5"/></svg>';
  function mark(title,desc){
   status=title;note=desc;mount();
   meter.title='Календарь · '+status;meter.setAttribute('aria-label',meter.title);
@@ -14120,7 +14151,7 @@ el('#close27').onclick=()=>pop.close();
 el('#go27').onclick=()=>window.print();
 pop.onclose=()=>{document.body.classList.remove('sheets27');sheet.textContent='';out.replaceChildren()};
 return ()=>{const anchor=main.querySelector('.land .dock')||main.querySelector('nav,.calhead,.cover');if(!anchor||edit)return;
-const button=document.createElement('button');button.type='button';button.className='print27';button.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM17 11h2"/></svg> Печатать';
+const button=document.createElement('button');button.type='button';button.className='print27';button.setAttribute('aria-label','Печатать');button.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM17 11h2"/></svg> Печатать';
 button.onclick=()=>{d=day;page=view===1?1:0;render();document.body.classList.add('sheets27');pop.showModal();pop.scrollTop=0};anchor.append(button)}
 }
 const addPrinter=setupPrint();
@@ -14200,7 +14231,7 @@ const cards=days.map((_,i)=>{
  const foot=(a.length>2?'Ещё '+(a.length-2)+'　':'')+(first?'Выезд '+tm(start(first)):a.length?'До '+when(end(a.at(-1)),i):'Выбрать время');
  return btn('day'+i,cap+'<div class="tilebody">'+(text||'<span class="rest">День свободен</span>')+'</div>'+track+'<div class="bottom">'+foot+'<em>→</em></div>','tile')
 }).join('');
-main.innerHTML=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(demo?'<div class="flex head"><strong>Пример расписания</strong>'+(edit?'':btn('demo','К моим планам','subtle'))+'</div>':'')+(msg?'<div class="alert">'+esc(msg)+'</div>':'')+(edit&&view!==1?editor():view===1?'<div class="cover">'+art(day)+'<div><h2>'+label(day)+'</h2><small>'+['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+'</small></div>'+btn('all','← Все 12 дней')+'</div>'+agenda():top+(!demo?'<div class="sample">'+btn('demo','Посмотреть пример','subtle')+'</div>':'')+'<div class="days">'+cards+'</div>'+(cards?'':'<div class="empty">Таких дней пока нет</div>'))+(undo&&!edit&&view!==1?btn('restore','Отменить удаление'):'');
+main.innerHTML=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(demo?'<div class="flex head"><strong>Пример расписания</strong>'+(edit?'':btn('demo','К моим планам','subtle'))+'</div>':'')+(msg?'<div class="alert">'+esc(msg)+'</div>':'')+(edit&&view!==1?editor():view===1?'<div class="cover">'+art(day)+art(day,true)+'<div class="dayDate"><h2>'+label(day)+'</h2><small>'+['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+'</small></div>'+btn('all','← <span>Все </span>12 дней')+'</div>'+agenda():top+(!demo?'<div class="sample">'+btn('demo','Посмотреть пример','subtle')+'</div>':'')+'<div class="days">'+cards+'</div>'+(cards?'':'<div class="empty">Таких дней пока нет</div>'))+(undo&&!edit&&view!==1?btn('restore','Отменить удаление'):'');
  if(edit){
   const form=main.querySelector('.edit form');
   const detail=form.querySelector('details');
