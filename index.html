@@ -1511,6 +1511,36 @@ svg.leaflet-image-layer.leaflet-interactive path {
  #frost .myDay{margin:-8px}
  #frost .myDay .md-phone{border-radius:16px}
 }
+#frost .myDay .md-phone button.goOpen{background:var(--pine);color:#fffdf6;gap:12px;padding:10px 15px;margin:4px 0 12px;border-radius:17px;font-size:16px;font-weight:600}
+#frost .myDay .md-phone button.goOpen span{flex:1;overflow-wrap:anywhere}
+#frost .myDay .md-phone button.goOpen small{display:block;color:#e1f0df;font-weight:400;margin-top:3px}
+#frost .myDay .md-phone button.goOpen svg{flex:none}
+#frost .myDay .goReady .goTop,#frost .myDay .goReady .goBag>div,#frost .myDay .goReady .goForecast{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#frost .myDay .goReady .goTop{margin:-5px 0 10px}
+#frost .myDay .goReady .goTop select{max-width:61%;min-width:0;font:inherit;font-size:16px;text-overflow:ellipsis;background:var(--paper);color:inherit;border:1px solid var(--ed);border-radius:12px;padding:8px;height:44px}
+#frost .myDay .goReady :is(.goTop,.goBag,.goWeather) button{width:auto;color:var(--pine);font-weight:600}
+#frost .myDay .goReady h3{overflow-wrap:anywhere}
+#frost .myDay .goReady .md-counter{font-size:clamp(24px,8cqw,36px);max-width:54%}
+#frost .myDay .goReady .goRail{display:flex;margin:13px 0 15px;justify-content:space-between;position:relative;text-align:center}
+#frost .myDay .goReady .goRail:before{content:"";position:absolute;left:16%;right:16%;top:5px;border-top:2px dashed #92aba0}
+#frost .myDay .goReady .goRail>div{width:32%;position:relative;font-size:17px}
+#frost .myDay .goReady .goRail i{display:block;width:12px;height:12px;background:var(--pine);border:2px solid var(--ivory);box-shadow:0 0 0 1px #9fbcae;border-radius:50%;margin:0 auto 4px}
+#frost .myDay .goReady .goRail>div:first-child{color:var(--chin)}
+#frost .myDay .goReady :is(.goRail,.goWeather) small{display:block;color:var(--dim);font-size:12px}
+#frost .myDay .goReady :is(.goWeather,.goBag,.goMissing){background:var(--paper);border-radius:17px;padding:12px 14px;margin:9px 0;box-shadow:0 2px 0 var(--ed)}
+#frost .myDay .goReady .goBag{padding-bottom:2px;font-size:15px}
+#frost .myDay .goReady .goBag label{display:flex;align-items:center;gap:11px;min-height:46px;border-bottom:1px solid var(--ed);overflow-wrap:anywhere;cursor:pointer}
+#frost .myDay .goReady .goBag input{flex:none;appearance:auto;width:22px;height:22px;accent-color:var(--pine);margin:0}
+#frost .myDay .goReady .goBag input:checked+span{text-decoration:line-through;color:var(--dim)}
+#frost .myDay .goReady .goBag button{font-size:13px}
+#frost .myDay .goReady .goMeter{height:6px;background:var(--ed);border-radius:10px;margin:9px 0 3px}
+#frost .myDay .goReady .goMeter i{background:#278365;height:100%;border-radius:inherit}
+#frost .myDay .goReady .goForecast svg{width:36px;flex:none}
+#frost .myDay .goReady .goForecast>div{flex:1}
+#frost .myDay .goReady .goForecast button{max-width:37%;overflow-wrap:anywhere}
+#frost .myDay .goReady .goWeather a{color:var(--pine)}
+#frost .myDay .goReady .navTrip{padding:2px 0}
+#frost .myDay .goReady .goDocs .tkMain{flex-wrap:wrap;gap:5px}
 #frost .kp{--ink:#153b40;--dim:#536967;--paper:#fffef8;--base:#f8f3e7;--line:#e4dece;--mint:#deefe6;--leaf:#125948;--rose:#a33227;--yellow:#ffe2a3;color:var(--ink);background:var(--base);font:15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:25px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px #897a5626,0 6px 16px #162d3712}
 #frost .kp{max-width:490px;margin:auto;--row:55px;--rad:17px}
 #frost .kp *{box-sizing:border-box}
@@ -16406,7 +16436,7 @@ function clock(){
  return demo?{d:2,time:555}:{d,time:date.getHours()*60+date.getMinutes()}
 }
 const inside=d=>d>=0&&d<12
-function reset(){expanded=packing=null;lastCurrent=undefined}
+function reset(){departID=null;expanded=packing=null;lastCurrent=undefined}
 function open(selected){
  reset()
  const {d}=clock()
@@ -16596,6 +16626,42 @@ function suggest(rows,name){
 }
 return {entry,paint,collect,toggle,suggest}
 })()
+
+let departID=null,showPacked=false
+function paintDeparture(rows,trips,e,date,minute){
+ const idx=trips.indexOf(e),t=e.t,all=packDay.collect(rows),left=all.filter(x=>!x.done)
+ const remaining=e.leave-minute
+ const count=all.length-left.length
+ const stage=remaining>0?'До выезда':remaining===0?'Пора выезжать':minute<e.at?'До начала':minute<e.end?'До конца':minute<e.home?'До возвращения':'Поездка завершена'
+ const until=[e.leave,e.at,e.end,e.home].find(x=>x>minute)
+ const text=remaining>=1440?Math.floor(remaining/1440)+' дн. '+Math.floor(remaining%1440/60)+' ч':remaining===0?tm(e.leave):until?span(until-minute):when(e.home,day)
+ const select=trips.length>1?'<select aria-label="Выбрать выезд">'+trips.map((x,i)=>'<option value="'+i+'"'+(x===e?' selected':'')+'>'+when(x.leave,day)+' · '+esc(x.t[5])+'</option>').join('')+'</select>':''
+ const line=(s,time)=>'<div><i></i><b>'+when(time,day)+'</b><small>'+s+'</small></div>'
+ const kit=all.map((x,i)=>x.done&&!showPacked?'':'<label><input type="checkbox" data-grab="'+i+'" '+(x.done?'checked':'')+'><span>'+esc(x.name)+'</span></label>').join('')
+ const fold=count?'<button type="button" class="goFold" aria-expanded="'+showPacked+'">'+(showPacked?'Скрыть собранное ↑':'В рюкзаке · '+count+' ↓')+'</button>':''
+ const route=travelNav.render(t)
+ main.innerHTML='<div class="myDay"><div class="md-phone goReady">'+
+ '<div class="md-head md-hero">'+hero(e)+'<div class="md-date"><span>'+date+'</span><b>'+(demo?'Пример':'')+'</b></div><h2>Перед выездом</h2><div class="md-lead">'+stage+'</div><div class="md-counter">'+text+'</div></div>'+
+ '<div class="md-inside"><div class="goTop"><button type="button" class="goBack">← Мой день</button>'+select+'</div>'+
+ '<h3>'+esc(t[5])+'</h3><div class="goRail">'+line('Выезд',e.leave)+line('Начало',e.at)+line('Дома',e.home)+'</div>'+
+ '<div class="goBag"><div><b aria-live="polite">'+(left.length?'Осталось взять':count?'Всё собрано ✓':'Список пока пуст')+'</b><b>'+count+' из '+all.length+'</b></div>'+
+ (all.length?'<div class="goMeter"><i style="width:'+count/all.length*100+'%"></i></div>':'')+kit+
+ '<div>'+fold+'<button type="button" data-a="packDay">Все сборы →</button></div></div>'+
+ '<div class="goDocs"></div><div class="goWeather"></div>'+
+ (route||'<div class="goMissing">Место не указано. Добавь адрес в плане дня.<button type="button" data-a="day'+day+'">План дня →</button></div>')+
+ '</div></div></div>'
+ const el=main.querySelector('.goReady')
+ function redraw(){showPacked=false;draw();host.scrollIntoView({block:'start'})}
+ el.querySelector('.goBack').onclick=()=>{departID=null;redraw()}
+ if(select)el.querySelector('select').onchange=ev=>{departID=trips[+ev.target.value].id;redraw()}
+ if(fold)el.querySelector('.goFold').onclick=()=>{showPacked=!showPacked;draw()}
+ el.querySelector('.goBag').onchange=ev=>{
+  const x=all[ev.target.dataset.grab]
+  if(x){packDay.toggle(x,ev.target.checked);draw()}
+ }
+ wallet.mount(rows,e)
+ weather.departure(e,el.querySelector('.goWeather'))
+}
 
 const reminders=(()=>{
  const bells='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">'+dot(16,26,3,'#bc5837')+path('M5 24Q9 20 9 13A7 7 0 0 1 23 13Q23 20 27 24Z','#ffc959','#ab6722',1.4)+path('M16 7Q3 6 9 1Q13 1 16 7Q20 0 24 2Q28 6 16 7','#b63930')+'</svg>'
@@ -16881,7 +16947,18 @@ const weather=(()=>{
   }
   render()
  }
- return {mount}
+ async function departure(e,box){
+  const loc=city(e)
+  if(!loc){box.innerHTML=button('city','Погода · выбрать город ›');box.onclick=()=>choose(e);return}
+  box.textContent='Загружаю погоду…'
+  const data=demo?{}:await load(loc)
+  if(!box.isConnected)return
+  const w=forecast(data,e.leave)
+  box.innerHTML='<div class="goForecast">'+(w?pic(w.type):'')+'<div><b>'+(w?temp(w.t)+' · '+w.type:'Погода к выезду')+'</b><small>'+(w?'Ощущается как '+temp(w.feel):empty(data))+'</small></div>'+(demo?esc(loc.name):button('city',esc(loc.name)+' ⌄'))+'</div><small>'+source(data)+'</small>'
+  const cityBtn=box.querySelector('button')
+  if(cityBtn)cityBtn.onclick=()=>choose(e)
+ }
+ return {mount,departure}
 })()
 
 const wallet=(()=>{
@@ -16899,15 +16976,15 @@ return '<svg viewBox="-2 -2 29 29" role="img" aria-label="Декоративны
  const pass='<svg aria-hidden="true" width="25" height="24" viewBox="0 0 28 24">'+path('M2 3H26V9Q20 12 26 15V21H2V15Q8 12 2 9Z','#ffda8b','#874431',1.4)+star(11,12,.8).replace('#ffdb85','#ac3529')+path('M18 4V7M18 10V14M18 17V20','none','#874431',1.5)+'</svg>'
  let refresh=()=>{}
  window.addEventListener('snow-wallet',()=>refresh())
- function mount(rows){
+ function mount(rows,departure){
   const sampleMode=demo
   const events=rows.map((e,j)=>({...e,uid:demo?'demo'+j:e.t[10]}))
   const examples=events.flatMap(e=>e.pic===0?[0,1,2].map(who=>({who,kind:'Билет',event:e.uid,id:'x'+who,parts:who<2?1:0,ready:true})):e.pic===3?[{who:3,kind:'Бронь',event:e.uid,id:'c',note:'Столик на троих · ОБРАЗЕЦ',parts:0,ready:true}]:[])
   let dlg,mode='list',item,record,large=false,url,viewId=0,working=false
   const anchor=document.createElement('div')
   anchor.className='tkEntry'
-  main.querySelector('.md-nav').after(anchor)
-  const fold=main.querySelector('.md-fold'),row=events.find(e=>e.id===expanded)
+  if(departure)main.querySelector('.goDocs').append(anchor);else main.querySelector('.md-nav').after(anchor)
+  const fold=main.querySelector('.md-fold'),row=events.find(e=>e.id===(departure?.id??expanded))
   const inline=document.createElement('div')
   inline.className='tkEntry'
   if(row&&fold)fold.querySelector('.md-route').after(inline)
@@ -16920,6 +16997,11 @@ return '<svg viewBox="-2 -2 29 29" role="img" aria-label="Декоративны
   function renderEntry(){
    if(!anchor.isConnected)return
    const all=events.flatMap(by),a=row?by(row):[]
+   if(departure){
+    const title=!a.length?'Нет записей':'Без сети · '+count(a)
+    anchor.innerHTML=btn('direct',pass+'<span>Билеты и брони</span><small>'+title+'</small>'+ico('right'),'tkMain')
+    return
+   }
    anchor.innerHTML=btn('list',pass+'<span>Билеты и брони</span><small>'+(all.length?count(all):'На день')+'</small>'+ico('right'),'tkMain')
    if(row&&fold)inline.innerHTML=btn('direct',pass+(a.length?(a[0].kind==='Бронь'?'Открыть бронь':'Показать билеты'):'Добавить билет или бронь'),'tkMain')
   }
@@ -17463,6 +17545,10 @@ function paint(){
  lastTick=[d,time,demo].join('/')
  const big=today&&active
  const date=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+' · '+label(day)
+ const trips=rows.filter(e=>e.leave<e.at||e.home>e.end)
+ const chosen=trips.find(e=>e.id===departID)
+ if(chosen)return paintDeparture(rows,trips,chosen,date,d*1440+time)
+ departID=null
  const heading='<div class="md-head'+(big?' md-hero':'')+'">'+(big?hero(active):sky)+'<div class="md-date"><span>'+date+'</span><b class="md-stamp">'+(demo?'Пример · ':'')+(today?tm(time):'')+'</b></div><h2>Мой день</h2>'+
   (big?'<div class="md-lead">'+status(active)[0]+'</div><div class="md-counter">'+status(active)[1]+'</div>':'')+'</div>'
  const nav='<div class="md-nav"><button type="button" data-a="all">← 12 дней</button><button type="button" data-a="day'+day+'">План дня →</button></div>'
@@ -17481,6 +17567,11 @@ function paint(){
  weather.mount(rows)
  wallet.mount(rows)
  main.querySelector('.md-nav').insertAdjacentHTML('afterend',places.entry(true))
+ if(trips.length){
+  const target=trips.find(e=>e.leave>=d*1440+time)||trips.find(e=>e.home>d*1440+time)||trips[0]
+  main.querySelector('.md-nav').insertAdjacentHTML('afterend','<button type="button" class="goOpen">'+ico('bag',23)+'<span>Готовность к выезду<small>'+when(target.leave,day)+' · '+esc(target.t[5])+'</small></span>'+ico('right')+'</button>')
+  main.querySelector('.goOpen').onclick=()=>{departID=target.id;showPacked=false;draw();host.scrollIntoView({block:'start'})}
+ }
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
@@ -17508,7 +17599,7 @@ function tick(){
 }
 setInterval(tick,5000)
 document.addEventListener('visibilitychange',tick)
-return {initial,open,paint,paintKit:packDay.paint,entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)}
+return {initial,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)}
 })()
 
 // END MY DAY
