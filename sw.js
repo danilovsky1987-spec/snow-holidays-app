@@ -1,7 +1,7 @@
-// Only the two public files of this app. No pair links, user records or Firebase responses.
+// Only public files of this app. No pair links, user records or Firebase responses.
 const prefix='snow-holidays-app-shell-';
-const files={"index.html":"3c604d33dd82e4e7d4d676b33cb22e9382fe64b9b0f637840679a1965b620469","manifest.webmanifest":"f3924e6fd0b84478d209350f705a4f5b3470d0bb5b862896c647ce20572c1335"};
-const cacheName=prefix+'caa4d64206b651c97384';
+const files={"index.html":"ae939e0b8c88c2294b7e466483b614a86ec3418d03137e5556274389c936af19","manifest.webmanifest":"5907b8816c748b91fb5748d513eed479e02f2bd2b36350e67c1ec6b45dbf9a97","icon-32.png":"b7a007d2391a0064438053a0e54b2ba38e861df49b1d3bf1116ee07655ff2f90","icon-180.png":"1e4b604c21d2830964ba42e23e4e8e7463a6b93cddfd49a1c8af4e780c607249","icon-192.png":"c5e72e4fd4dbdeb1c6c87dd037d490b1602b2be7b40f088f3cc7ed5447ec6bf1","icon-512.png":"22b389e60a0b13eb65f0d6df4b15962c9d8e8c1e880feebba10902cbc79d0a5d"};
+const cacheName=prefix+'8d23fad7d5c5f2c7f802';
 const root=self.registration.scope;
 const urlFor=name=>new URL(name,root).href;
 async function verified(name){
@@ -39,7 +39,7 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET')return;
  const url=new URL(request.url);
  const path=url.origin+url.pathname;
- const file=path===root||path===urlFor('index.html')?'index.html':path===urlFor('manifest.webmanifest')?'manifest.webmanifest':null;
+ const file=path===root?'index.html':Object.keys(files).find(name=>path===urlFor(name));
  if(!file)return;
  event.respondWith((async()=>{
   const hit=await caches.match(urlFor(file),{cacheName}).catch(()=>null);
