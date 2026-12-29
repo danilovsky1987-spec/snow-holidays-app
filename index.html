@@ -386,6 +386,16 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .wxDialog .wxClose{float:right;font-size:24px;width:44px;padding:0}
 #frost .wxDialog [role=status]{margin:10px 0}
 #frost .wxDialog [role=status] button,#frost .wxDialog .wxClear{display:block;text-align:left;background:#fffefa;color:#15433e;margin:4px 0;width:100%}
+#frost .wxMove{width:min(94vw,420px);max-height:90dvh;overflow:auto;padding:14px;background:#faf6ea;color:#163c3b;border:none;border-radius:24px;margin:auto;font:15px/1.45 system-ui;overflow-wrap:anywhere}
+#frost .wxMove::backdrop{background:#102e3e88}
+#frost .wxMove header{background:linear-gradient(125deg,#103842,#26645b);color:#fff9e6;padding:16px;border-radius:16px}
+#frost .wxMove h3{font:27px Georgia;color:inherit;margin:6px 0}
+#frost .wxMove nav{display:flex;gap:4px}
+#frost .wxMove button,#frost .wxMove article,#frost .wxTrip [data-wx=move]{width:100%;border:0;border-radius:14px;background:#fffdf7;color:#13483d;padding:12px 6px;margin-top:8px;min-height:44px;font:inherit;text-align:center;white-space:normal}
+#frost .wxMove article,#frost .wxTrip [data-wx=move]{background:#dceee4;font-weight:500}
+#frost .wxMove .chosen{background:#12574c;color:white}
+#frost .wxMove .wxPic{width:36px;margin:auto;display:block}
+#frost .wxMove small{display:block;margin:6px 0}
 @media print{#frost .wxBox,#frost .wxMini,#frost .wxDialog{display:none!important}}
 #frost .myDay .md-phone .tkMain{padding:8px 12px;margin:8px 0;gap:8px;background:#fbe7c5;color:#65452b;font-weight:600;justify-content:center}
 #frost .myDay .md-phone .tkMain span{flex:1}
@@ -1565,6 +1575,182 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .myDay .md-phone .shPlan{font:normal 22px Georgia,serif;margin:14px 0 4px}
 #frost .myDay .md-phone .md-head:not(.md-hero)+.md-inside .sh{margin-top:0}
 #frost .myDay .md-phone .md-hero .md-counter{font-size:clamp(26px,8.6cqw,40px);max-width:56%}
+#frost .myDay .md-phone .seasonNav{position:sticky;bottom:0;z-index:4;background:#faf6eb;padding:9px 0 calc(9px + env(safe-area-inset-bottom));margin-bottom:0;box-shadow:0 -6px 12px #1835300a}
+#frost .myDay .md-phone .seasonNav button[data-a=new]{background:#a63430;color:white}
+#frost .seasonAlbum header{background:#10383e;color:#fff9de;position:relative;padding:20px 16px 92px;isolation:isolate}
+#frost .seasonAlbum header svg{position:absolute;inset:auto 0 0;width:100%;z-index:-1}
+#frost .seasonAlbum header h2{font:32px Georgia;color:inherit;margin:5px 0}
+#frost .seasonAlbum header small{color:#ffdf9c;letter-spacing:1px}
+#frost .seasonStory{background:#fffef9;box-shadow:0 3px #e3decc;border-radius:20px;padding:12px;margin:10px auto 18px;overflow-wrap:anywhere}
+#frost .seasonStory :is(img,svg){display:block;width:100%;max-height:35vh;object-fit:contain;border-radius:12px;margin-bottom:12px}
+#frost .seasonStory h3{font:24px Georgia;margin:5px 0}
+#frost .seasonStory nav{display:flex;align-items:center;justify-content:space-between}
+#frost .seasonStory nav button{width:44px;justify-content:center}
+#frost .myDay .seasonAlbum .seasonBook{background:#15574c;color:white;border-radius:14px;width:100%;justify-content:center;min-height:48px}
+#frost .land.land .moneyLinks,#frost .land .moneyLinks.moneyLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px 12px 95px}
+#frost .land.land .moneyLinks>button{grid-column:auto;min-width:0;width:100%;margin:0;white-space:normal;font:600 13px system-ui;padding:7px 3px}
+#frost .land.land .moneyLinks>button:last-child{grid-column:1/-1}
+#frost .land.land .days .tile .date27{background:transparent}
+@media screen and (max-width:650px){
+#frost .myDay .md-phone .seasonNav{position:fixed;inset:auto 0 0;margin:auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));max-width:480px;box-sizing:border-box;box-shadow:0 -3px 12px #14363022}
+#frost .myDay .md-inside:has(.seasonNav){padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+#frost .land.land .days .tile .date27{inset:3px auto auto 5px}
+
+#frost .land.land .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:6px;height:auto}
+#frost .land .days .tile{min-width:0;display:block;min-height:0;padding:0;border-radius:13px}
+#frost .land.land .days .tile .pic{position:relative;height:74px;min-height:0;display:block}
+#frost .land .days .tile .pic svg{width:100%;height:100%}
+#frost .land .days .tile .date27{position:absolute;top:3px;left:4px;display:block;font:23px Georgia;color:white;text-shadow:0 1px 4px #123}
+#frost .land .days .tile .date27 small{display:block;font:10px system-ui}
+#frost .land .days .tile .bottom,#frost .land .days .tile .blip~.blip{display:none}
+#frost .land .days .tile .tilebody{display:block;padding:6px 1px;min-height:0;font-size:11px;text-align:center}
+#frost .land .days .tile .blip{display:block;text-align:center}
+#frost .land .days .tile .blip span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:11px/1.4 system-ui}
+#frost .land .days .tile .rest{font-size:0}
+#frost .land .days .tile .rest:after{content:'Свободно';font:11px system-ui}
+}
+#frost button.shopOpen,#frost .myDay .md-phone button.shopOpen{background:#ffedc8;color:#774322;padding:11px 14px;justify-content:center;font-weight:600;border-radius:15px;min-height:44px;margin:6px 0}
+#frost .land .shopOpen{width:100%;grid-column:1/-1}
+#frost .shopDlg{--ivory:#faf5e9;width:min(440px,96vw);font:15px/1.3 system-ui;color:#143e40}
+#frost .shopDlg button{background:none;border:0;color:inherit;padding:5px;font:inherit;min-height:44px;display:flex;align-items:center;justify-content:center;width:100%;border-radius:13px}
+#frost .shopDlg .shopHead{position:relative;isolation:isolate;background:#103841;color:#fff8df;padding:17px;height:148px}
+#frost .shopHead svg{position:absolute;right:0;bottom:0;width:100%;height:72%;z-index:-1}
+#frost .shopHead small{font-size:10px;letter-spacing:1.3px;color:#ffd884}
+#frost .shopHead>span{display:flex;align-items:center;gap:7px;width:max-content;padding-right:3px;background:#103841;border-radius:16px}
+#frost .shopHead h2{font:normal clamp(21px,6vw,26px) Georgia;margin:7px 0;color:inherit}
+#frost .shopHead .shopClose{position:absolute;top:6px;right:7px;background:#11363cdc;color:white;width:44px;font-size:25px}
+#frost .shopBody{padding:0 12px 15px}
+#frost .shopBody section,#frost .shopBody form{background:#fffef8;margin:10px 0;border-radius:17px;padding:0 12px;box-shadow:0 2px #e4dfd0}
+#frost .shopBody .shopGroup,#frost .shopRow,#frost .shopTabs{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#frost .shopBody .shopGroup{padding:9px 0;font:19px Georgia;overflow-wrap:anywhere}
+#frost .shopNum{flex:none;display:grid;place-items:center;min-width:31px;height:31px;border-radius:50%;font:bold 17px system-ui;color:#8b4116;background:#ffe3b5}
+#frost .shopNum.finished,#frost .shopTabs button[aria-pressed=true],#frost .shopBody .shopAdd,#frost .shopCheck[aria-pressed=true] i{background:#126352;color:white;font-weight:700}
+#frost .shopRow{border-top:1px solid #eae4d7}
+#frost .shopRow .shopEdit{gap:8px;text-align:left;padding:7px 0;min-height:53px;justify-content:start;min-width:0;overflow-wrap:anywhere}
+#frost .shopRow strong{flex:1;font-size:15px}
+#frost .shopRow span{font-size:22px}
+#frost .shopRow small{display:block;color:#57706b;font-weight:400;font-size:12px}
+#frost .shopRow .shopEdit>small{max-width:31%}
+#frost .shopRow:has([aria-pressed=true]) strong{text-decoration:line-through;color:#6a8079}
+#frost .shopRow .shopCheck{width:44px;flex:none}
+#frost .shopCheck i{display:grid;place-items:center;width:26px;height:26px;border:1px solid #96b4a5;border-radius:9px;font-style:normal}
+#frost .shopTabs button{font-size:clamp(12px,3.4vw,14px);font-weight:600;padding:2px}
+#frost .shopBody>small{display:block;text-align:center;margin-top:10px;font-size:12px;color:#526865}
+#frost .shopBody form{padding:14px}
+#frost .shopBody label{display:block;margin-bottom:12px}
+#frost .shopBody :is(input,select){display:block;width:100%;font-size:16px;margin-top:5px;min-height:44px}
+#frost .shopPair{display:flex;gap:4px;align-items:center;flex-wrap:wrap;padding:6px;background:#e5eee6;border-radius:16px;font-size:13px}
+#frost .shopPair button{flex:1;font-weight:600;width:auto}
+#frost .shopPair button[aria-pressed=true]{background:#14594f;color:#fff}
+#frost .shopRow .shopAssign{width:auto;flex:none;font-size:13px;background:#f9e8be;padding:6px}
+#frost .shopHead .shopNum{width:51px;height:51px;font-size:16px;font-weight:800;white-space:nowrap}
+#frost .shopHead .finished{font-size:24px}
+#frost .shopRow strong small{display:block;text-decoration:none}
+#frost .shopBody .shopDelete{color:#a7362c}
+#frost .journal{width:min(480px,96vw);font:15px/1.4 system-ui;color:#143d42;--ivory:#faf5e9}
+#frost .journal button{background:none;border:none;min-height:44px;font:inherit;color:inherit;width:100%;padding:4px;border-radius:12px}
+#frost .journal [hidden]{display:none}
+#frost .journal .jHead{isolation:isolate;position:relative;background:#103840;color:#fff9e4;height:129px;padding:14px}
+#frost .jHead svg{position:absolute;width:100%;bottom:0;left:0;height:75%;z-index:-1}
+#frost .jHead h2{font:clamp(21px,5vw,27px) Georgia;margin:5px 0;color:inherit}
+#frost .jHead small{color:#ffdb91;font-size:11px;letter-spacing:1px}
+#frost .journal .jClose{position:absolute;right:6px;top:2px;width:44px;font-size:24px}
+#frost .jBody{padding:0 12px 14px;overflow-wrap:anywhere}
+#frost .jBody :is(.jNav,.jTabs,.jStars){display:flex;align-items:center;justify-content:space-between;gap:3px;margin:6px 0}
+#frost .jBody .jTabs button{font-size:clamp(12px,3vw,14px);font-weight:600}
+#frost .jBody button[aria-pressed=true]:not(.jHeart),#frost .jBody button.jMain{background:#145d50;color:#fff;font-weight:600}
+#frost .jBody .jMain{margin:10px 0}
+#frost .jBody article,#frost .jBody .jStory{background:#fffef8;border-radius:16px;padding:10px;box-shadow:0 2px #e5dece}
+#frost .jBody .jNav button{width:44px;flex:none;font-size:25px}
+#frost .jBody .jNav .jHeart,#frost .jBody .jDelete{color:#b13d35}
+#frost .jBody h3{font:22px Georgia;margin:9px 0}
+#frost .jBody :is(img,svg){width:100%;display:block;border-radius:10px}
+#frost .jBody img{height:auto;max-height:40vh;object-fit:contain}
+#frost .jBody :is(strong,.jStars button){display:block;color:#ab6204;letter-spacing:2px}
+#frost .jBody .jStars button{font-size:27px}
+#frost .jBody .jStory{display:flex;align-items:center;text-align:left;gap:10px;margin:8px 0}
+#frost .jBody .jStory :is(svg,img){width:30%;flex:none}
+#frost .jBody .jGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#frost .jBody .jThumb :is(img,svg){height:98px;object-fit:cover;margin-bottom:6px}
+#frost .jBody label{display:block;margin:6px 0}
+#frost .jBody :is(input,textarea,select){display:block;width:100%;font-size:16px;padding:9px;border:1px solid #bacbc4;border-radius:12px}
+#frost .jBody .jFile{position:relative;overflow:hidden;text-align:center;padding:12px;background:#dcece5;border-radius:12px}
+#frost .jFile input{position:absolute;inset:0;opacity:0;height:100%}
+#frost .jBody [role=alert]{color:#ac3c2b}
+#frost .jBody p{white-space:pre-wrap}
+#frost .jPreview{container-type:inline-size}
+#frost .jPreview .jPage,#snowBook .jPage{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;background:#fffcf4;color:#123c40;text-align:center;overflow-wrap:anywhere;gap:3cqw;aspect-ratio:190/277;padding:6cqw;margin:8px 0;font:4cqw/1.4 Georgia}
+#frost .jPreview .jPage>*,#snowBook .jPage>*{width:100%;margin:0;max-width:100%}
+#frost .jPreview .jPage>:is(img,svg),#snowBook .jPage>:is(img,svg){height:62cqw;object-fit:contain}
+#frost .jPreview .jPage h2,#snowBook .jPage h2{font:6cqw Georgia}
+#frost .jPreview .jCover div,#snowBook .jCover div{background:#103840;color:#fff5db;display:flex;flex-direction:column;padding-top:4cqw}
+#frost .jPreview .jCover div svg,#snowBook .jCover div svg{width:100%;order:5;--ivory:#fffcf4}
+#frost .jPreview .jCover h1,#snowBook .jCover h1{font:8cqw Georgia;margin:2cqw;color:inherit}
+#snowBook{display:none}
+.rcLine{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:.56em 0;border-bottom:1px solid #dfdfce;text-align:left}
+.rcLine b{white-space:nowrap;color:#126050}
+.rcPlace{padding:.5em 0;text-align:left;border-bottom:1px dashed #90b5aa}
+#frost .journal .rcTrail{padding:12px;background:#e0eee7;border-radius:20px}
+#frost .journal .rcTrail button{display:flex;gap:10px;align-items:center;text-align:left;padding:9px;margin:4px 0}
+#frost .rcTrail b{display:grid;place-items:center;background:#ffe6ac;color:#734422;border-radius:50%;width:32px;height:32px;flex:none}
+#frost .journal article{margin-bottom:12px;overflow-wrap:anywhere}
+#frost .journal .jPic img,#frost .journal .jPic svg{width:100%;max-height:300px;object-fit:contain;border-radius:14px}
+#frost .journal input[data-cost]{width:51%;padding:9px;border:1px solid #cbd9cc;border-radius:12px;background:#faf7ea;color:#163c39}
+#frost .jPreview .rcPage>svg{height:32cqw}
+#snowBook .rcPage.jPage>svg{height:52mm}
+#snowBook .rcPage.jPage{font:12pt/1.3 system-ui}
+#frost .journal .rcMap{position:relative;background:#dceee8;border-radius:18px;overflow:hidden}
+#frost .journal .rcMap button{position:absolute;transform:translate(-50%,-50%);width:44px;border-radius:50%;background:#ffedbc;font-weight:bold}
+#frost .journal .rcMap button[aria-pressed=true]{background:#12584d;color:white}
+@page snowAlbum{size:A4 portrait;margin:10mm}
+@media print{
+ body:has(#snowBook)>*:not(#snowBook),body:has(#snowBook) dialog::backdrop{display:none!important}
+ html:has(#snowBook),body:has(#snowBook){padding:0!important;margin:0!important;height:auto!important;overflow:visible!important;background:white}
+ #snowBook{display:block!important;page:snowAlbum;container-type:inline-size;print-color-adjust:exact}
+ #snowBook .jPage{height:275mm;width:100%;margin:0;break-inside:avoid;gap:5mm;padding:10mm;font:14pt/1.35 Georgia}
+ #snowBook .jPage+.jPage{break-before:page}
+ #snowBook .jPage h2{font:24pt Georgia}
+ #snowBook .jPage strong{color:#a85e00}
+ #snowBook .jPage p{white-space:normal}
+ #snowBook .jPage>:is(img,svg){height:119mm}
+ #snowBook .jCover div{background:#103840!important}
+}
+#frost .snowArc{width:min(460px,95vw);font:15px/1.45 system-ui}
+#frost .snowArc header{padding:19px;background:linear-gradient(125deg,#103940,#1d6159);color:#ffdf99}
+#frost .snowArc h2{color:#fff8e5;font:26px Georgia;margin:6px 0}
+#frost .snowArc button,#frost .snowArc .arcFile{width:100%;min-height:44px;border:0;border-radius:12px;background:#dceee6;color:#14483e;font:600 14px system-ui;padding:10px;margin:6px 0;text-align:center;display:block}
+#frost .snowArc header button{float:right;width:44px;margin:0;font-size:21px}
+#frost .snowArc :is([data-arc=save],[data-arc=read]){background:#11564c;color:white}
+#frost .snowArc .arcContent{padding:16px 16px 60px}
+#frost .snowArc section{padding:6px 13px;background:#fffdf8;border-radius:16px;margin:10px 0}
+#frost .snowArc section div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #eee6d9}
+#frost .snowArc section b{background:#e1efe6;color:#175a49;padding:4px 10px;border-radius:20px}
+#frost .snowArc :is(p,[role=status]:not(:empty)){padding:10px 14px;background:#ffedca;color:#714419;border-radius:12px;overflow-wrap:anywhere}
+#frost .snowArc [role=status]{position:sticky;bottom:0;pointer-events:none}
+#frost .snowArc label{display:block;margin:10px 0;overflow-wrap:anywhere}
+#frost .snowArc input:not([type=radio]){display:block;max-width:100%;width:100%;font-size:16px;border:1px solid #c9d5cd;border-radius:10px;padding:9px;margin-top:5px;box-sizing:border-box}
+#frost .snowArc fieldset{border:1px solid #d5c096;border-radius:12px;min-width:0}
+#frost .snowArc input[type=radio]{width:19px;height:19px;vertical-align:middle;margin-right:6px}
+#frost .restoreBar{padding:12px 16px;background:#faeac5;color:#664218;border-radius:14px;margin:8px;font-size:14px}
+#frost .restoreBar button{border:0;border-radius:12px;background:#14554c;color:white;padding:10px 14px}
+#frost .snowArc :is([data-arc=confirm],[data-arc=merge]){background:#11564c;color:white}
+#frost .snowArc [data-arc=replace]{background:#f7e5ce;color:#78391e}
+#frost .snowArc fieldset label{display:block;overflow-wrap:anywhere;padding:8px}
+#frost .snowArc summary{padding:10px;cursor:pointer}
+#frost button.chooseArt{display:block;margin:9px auto 12px;background:#e0eee6;color:#14594d;padding:8px 15px;border-radius:14px;font-size:14px;min-height:44px}
+#frost .cardPicker{padding:15px;width:min(460px,96vw);background:#faf5e9}
+#frost .cardPicker header{display:flex;align-items:center;justify-content:space-between}
+#frost .cardPicker h3{font:25px Georgia;margin:0}
+#frost .cardPicker p{font-size:14px;margin:0 0 10px}
+#frost .cardPicker header button{font-size:24px;width:44px;height:44px}
+#frost .cardPicker>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#frost .cardPicker button{background:#fffdf5;color:#153e41;border:0;border-radius:12px;padding:0 0 6px;font-size:14px;overflow:hidden;font-weight:600}
+#frost .cardPicker button[aria-pressed=true]{color:white;background:#10594d;box-shadow:0 0 0 2px #10594d}
+#frost .cardPicker button[aria-pressed=true]:after{content:' ✓'}
+#frost .cardPicker svg{display:block;width:100%;margin:0 0 5px}
+#frost .cardPicker>button{width:100%;display:flex;align-items:center;gap:8px;margin-bottom:11px;padding:0}
+#frost .cardPicker>button svg{width:30%;margin:0}
+@media print{#frost button.chooseArt,#frost .cardPicker{display:none!important}}
 #frost .kp{--ink:#153b40;--dim:#536967;--paper:#fffef8;--base:#f8f3e7;--line:#e4dece;--mint:#deefe6;--leaf:#125948;--rose:#a33227;--yellow:#ffe2a3;color:var(--ink);background:var(--base);font:15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:25px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px #897a5626,0 6px 16px #162d3712}
 #frost .kp{max-width:490px;margin:auto;--row:55px;--rad:17px}
 #frost .kp *{box-sizing:border-box}
@@ -2086,7 +2272,46 @@ const span=n=>[Math.floor(n/60)?Math.floor(n/60)+' ч':'',n%60?n%60+' мин':''
 const money=n=>n.toLocaleString('ru-RU')+' ₽';
 const when=(n,d)=>tm(n)+(n<d*1440?' накануне':n>=(d+1)*1440?' (+1 день)':'');
 const btn=(a,t,c='',attrs='')=>'<button type="button" class="cursor-interaction '+c+'" data-a="'+a+'" '+attrs+'>'+t+'</button>';
-const key='winter-postcards-2027-v1-festive';
+// BEGIN PROFILES
+const profiles=(()=>{
+ const base='winter-postcards-2027-v1-festive',slot=base+'-versions'
+ const read=()=>JSON.parse(localStorage.getItem(slot)||'[]')
+ let versions=[]
+ try{versions=read()}catch{}
+ const current=versions[0]?.id||base
+ function select(next){
+  if(JSON.stringify(read())!==JSON.stringify(versions))throw Error()
+  localStorage.setItem(slot,JSON.stringify(next))
+  location.reload()
+ }
+ function switchTo(i){
+  if(!confirm('Открыть «'+versions[i].name+'»? Текущий календарь останется на ПК.'+(versions[i].id===base?' В исходном календаре возобновится ранее настроенная синхронизация.':'')))return
+  select([versions[i],...versions.filter((_,j)=>j!==i)])
+ }
+ function publish(id,name){
+  select([{id,name:name+' · '+new Date().toLocaleString('ru-RU')},...(versions.length?versions:[{id:base,name:'Исходный календарь'}])])
+ }
+ function database(id,store,rows){
+  return new Promise((ok,no)=>{
+   const q=indexedDB.open(id+'-'+store,1)
+   q.onupgradeneeded=()=>q.result.createObjectStore(store==='diary'?'notes':'docs',{keyPath:'id'})
+   q.onerror=()=>no(q.error)
+   q.onsuccess=()=>{
+    const db=q.result
+    const tx=db.transaction(db.objectStoreNames[0],rows?'readwrite':'readonly')
+    const os=tx.objectStore(db.objectStoreNames[0])
+    if(rows)for(const r of rows)os.add(r)
+    const all=os.getAll()
+    tx.oncomplete=()=>{db.close();ok(all.result)}
+    tx.onabort=()=>{db.close();no(tx.error)}
+   }
+  })
+ }
+ return {current,versions,local:current!==base,switchTo,publish,database,base}
+})()
+const key=profiles.current;
+
+// END PROFILES
 const exampleCosts=[800,4600,2400,2400,900,1800,500,3200,7200,2000,1600]
 let demo=false,examples=seed.map((t,i)=>[...t,t[3],exampleCosts[i]]),plans=[],stored=null,blocked=false;
 examples[5][11]=['Снежная улица, 12 · парковка за ареной','Снежная улица, 12 · вход № 2']
@@ -2095,6 +2320,91 @@ if(!demo)try{stored=localStorage.getItem(key);const a=JSON.parse(stored??'[]');i
 let items=demo?examples:plans,view=0,day=demo?2:0,edit=null,filter=0,len=60,road=15,activity=1,searchDay=-1,undo=null,msg='';
 const list=d=>items.filter(t=>start(t)<(d+1)*1440&&end(t)>d*1440).sort((a,b)=>start(a)-start(b));
 const dateInfo=(t,d)=>t[0]<d?'до '+tm(end(t)):t[0]>d?'выезд '+tm(start(t)):tm(t[1]);
+// BEGIN CARDS
+const postcards=(()=>{
+function art(i,p){
+ const C=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',P=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',G=(x,y,s,k)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+k+'</g>';
+ const star=(x,y,s)=>G(x,y,s,P('M0 -7 2 -2 7 0 2 2 0 7 -2 2 -7 0 -2 -2Z','#ffce69'));
+ const pine=(x,y,s,lit=false)=>G(x,y,s,P('M-3 0V-20H3V0','#703c2c')+[0,1,2].map(j=>G(0,-6-j*17,1-j*.15,P('M0 -39 -24 0Q0 7 24 0Z',j===1?'#247460':'#175844')+P('M0 -39 -18 -10Q-8 -11 -4 -16Q-4 -10 14 -16Z','#effaff')+(lit?C(-10,-6,2.6,'#fa8663')+C(7,-9,2.6,'#ffd355')+C(1,-3,2,'#fff9ce'):''))).join('')+(lit?star(0,-70,1.2):''));
+ const cabin=(x,y,s,c)=>G(x,y,s,P('M-29 0V-35L0 -60 29 -35V0Z',c)+P('M15 -45V-62H23V-42','#8f4235')+P('M-36 -35L0 -68 36 -35 31 -31 0 -56 -31 -31Z','#fffaf0')+P('M-30 -31H30','#0000','#874533',2)+C(0,-42,5,'#ffdc82')+[-20,8].map(a=>G(a,-24,1,P('M0 0H13V15H0Z','#ffdc86','#914c39',2)+P('M7 0V15M0 7H13','none','#914c39',1.5))).join('')+P('M-33 0Q-20 -6 0 -1T34 -1L34 4H-33Z','#fff'));
+ const snowman=G(0,0,1,C(0,-18,19,'#fff','#d7e0e7')+C(0,-46,14,'#fff')+P('M-14 -33Q0 -27 14 -34M7 -32L16 -19','none','#c73d34',6)+P('M-16 -55H16M-9 -56V-69H10V-56','none','#17394c',4)+P('M-9 -56V-68H10V-56','#17394c')+C(-5,-48,1.7,'#123b41')+C(5,-48,1.7,'#123b41')+P('M-1 -44L-17 -41 -1 -40Z','#eb8332')+C(0,-22,2,'#17394c')+C(0,-13,2,'#17394c')+P('M-16 -22L-29 -37M15 -21L28 -36','none','#845039',2.5));
+ const gift=(x,y,s,c)=>G(x,y,s,P('M-22 -36H22V0H-22Z',c)+P('M-25 -42H25V-32H-25Z',c)+P('M0 0V-42M-25 -33H25','none','#ffd474',6)+P('M0 -42C-38 -48 -11 -72 0 -42C40 -50 10 -71 0 -42','none','#edab38',4));
+ const fire=(x,y,s,c)=>G(x,y,s,Array.from({length:14},(_,j)=>'<g transform="rotate('+j*360/14+')">'+P('M0 6 Q1 14 0 '+(j%2?21:29),'none',c,1.7)+C(0,j%2?26:35,1.5,c)+'</g>').join('')+star(0,0,.7));
+ const sled=P('M-19 -25L-14 -7M13 -25L18 -7M-33 -7H24Q37 -8 30 -17','none','#824630',4)+P('M-31 -25H23M-25 -32H19','none','#c83d32',7)+P('M26 -25Q41 -35 35 -48','none','#815337',2);
+ const mug=P('M13 -36C46 -43 33 -10 15 -15','none','#b64133',6)+P('M-22 -42H20L17 -6Q0 1 -19 -6Z','#c34434')+P('M-22 -41H20','none','#fff9e7',5)+P('M-11 -49Q-17 -56 -9 -64 M4 -49Q12 -55 7 -67','none','#fff',3)+star(0,-23,1.5);
+ const car=P('M-37 -7V-25L-20 -30 -9 -45H15L27 -29 37 -25V-7Z','#bb3b32')+P('M-14 -29L-6 -42H3V-29M6 -42H14L22 -29H6Z','#deeff3')+[-21,21].map(n=>C(n,-8,8,'#173d42')+C(n,-8,4,'#bdc9c9')).join('')+P('M-20 -50H24','none','#784332',3)+P('M-26 -51L19 -65 14 -58 26 -52Z','#216351')+C(32,-21,3,'#ffe6ac');
+ const bell=P('M-26 -13Q-16 -22 -17 -38C-17 -66 17 -66 17 -38Q16 -21 26 -13Z','#edac38','#af692a',2)+C(0,-9,6,'#b46026')+P('M-23 -15H24','none','#ffdc79',6)+P('M0 -55Q-24 -76 -20 -55L0 -50 21 -55Q23 -74 0 -55','#b53631');
+ const skate=P('M-21 -16L-21 -7M17 -17V-7M-32 -6H24Q34 -6 34 -12','none','#4c7882',3)+P('M-30 -55H0Q-1 -32 17 -30Q35 -30 29 -16H-30Z','#fffefa','#436677',2)+P('M-30 -53H0','none','#cb5343',7)+P('M-11 -43H0M-10 -37H2M-7 -31H8','none','#426975',2);
+
+const night=mode===2;
+const sky=night?'#152943':['#193956','#b45748','#256679','#716080','#245661','#ac5241','#516788','#17544e','#974353','#39636e','#554976','#286056'][i];
+let s='<rect width="260" height="119" fill="'+sky+'"/>';
+for(let j=0;j<55;j++)s+=C((j*83+i*23)%260,(j*37+i*13)%95,.45+j%4*.32,'#fff9dfbd');
+s+=C(211,25,15,'#ffe9a8')+(i%2?C(217,20,14,sky):'')+star(125,20,.65)+star(243,36,.53);
+s+=P('M0 83L44 66 85 81 132 41 158 58 201 39 260 70V119H0Z','#ffffff30')+P('M103 66L132 41 151 54 132 49 125 55 122 53Z','#d3e6e7');
+for(let j=0;j<9;j++)s+=pine(87+j*23,89-j%3*5,.28+((i+j)*3%7)*.05);
+s+=P('M0 84Q56 98 145 78T260 78V120H0Z','#b7d5df');
+if(i%3===0||i===7)s+=cabin(125,90,.66,'#bb5037');
+else s+=pine(119,89,.76,true);
+s+=pine(250,92,1.12)+pine(227,83,.65)+P('M0 98Q56 109 128 93T260 92V120H0Z','#f0f5f0');
+const ski=P('M-39-4L24-4Q31-4 35-9M-21 0L40 0Q45 0 47-5','none','#a53429',3)+P('M-7-31L-22-17 -32-8M-7-31L11-21 4-6','none','#163448',8)+P('M-8-31L4-53','none','#db4231',15)+P('M-17-35L-39-7M20-34L4-5','none','#49535a',2)+P('M3-49L-9-48 -18-35M4-49L9-38 22-36','none','#ffb43d',6)+C(10,-62,9,'#ffcea0')+P('M0-64Q3-80 19-69L22-63Z','#bf392f')+C(6,-74,3,'#fff7db')+P('M10-62H20','none','#193956',4)+P('M5-54L-19-60 -28-56','none','#fff7d6',4)
+const lamp=P('M0 0V-50M-6 0H6','none','#173c47',3)+C(0,-53,14,'#ffe27a44')+P('M-6-60H6L4-46H-4Z','#ffdc75','#253f47',2)+P('M-10-60L0-68 10-60Z','#203b41')
+const park=G(-32,-1,1,lamp)+G(31,-12,.72,lamp)+P('M-19-2V-15M17-2V-15','none','#364744',4)+P('M-21-22H21M-21-16H21M-23-10H23','none','#ab5032',5)+P('M-21-25H21','none','#fff',3)
+const designs=[fire(0,-54,.78,'#ffdc7d')+fire(23,-30,.46,'#ff9277'),gift(-12,0,.78,'#bd3a2d')+gift(18,0,.56,'#196556'),sled+gift(0,-29,.44,'#af3322'),snowman,car,mug,skate,pine(0,0,1.12,true)+gift(19,0,.48,'#c63223')+gift(-19,0,.36,'#f6ac37'),bell,ski,cabin(0,0,1,'#a73e31'),park]
+if(p.length===2)s+=G(135,102,.76,designs[p[0]])+G(206,104,.8,designs[p[1]])
+else if(p.length)s+=G(175,101,1,designs[p[0]])
+else s+=pine(190,101,1.03)+pine(157,96,.8)
+s+=P('M0 109 Q65 90 151 107T260 99V120H0Z',night?'#233e54':'#fffdf4');
+return '<svg aria-hidden="true" viewBox="0 0 260 118">'+s+'</svg>'
+}
+const names=['Салют','Подарки','Тюбинги','Снеговик','За город','Какао','Каток','На ёлку','Концерт','Лыжи','В гости','Парк']
+ const sample=new Map(),local=new Map()
+ function theme(t){
+  const title=t[5].toLowerCase().replaceAll('ё','е')
+  const patterns=[/салют|фейерверк/,/подар/,/тюбинг|санк|ватруш|покатуш|горк/,/снегов|снежн.*крепост/,/за город|поездк|машин/,/какао|кафе|кофе|шоколад/,/каток|коньк|коньках|катке|катка/,/(?:^|[^а-я])елк|новый год/,/концерт|театр|спектакл/,/лыж/,/гост|домаш|кино/,/парк|прогул|лес/]
+  const n=patterns.findIndex(r=>r.test(title))
+  return n>=0?n:[7,2,6,4,5,8,10,9,1,11,10,1][t[4]]
+ }
+ const storage=i=>key+'-postcard-'+i
+ function choice(i){
+  if(demo)return sample.get(i)??-1
+  if(local.has(i))return local.get(i)
+  try{const n=Number(localStorage.getItem(storage(i))??-1);return names[n]?n:-1}catch{return -1}
+ }
+ const automatic=i=>[...new Set(list(i).map(theme))].slice(0,2)
+ function card(i,night=false){
+  const k=choice(i),p=k<0?automatic(i):[k]
+  const svg=art(i,p)
+  return night?svg.replace('<svg ','<svg class="dayNight" preserveAspectRatio="none" '):svg
+ }
+ function control(){
+  const k=choice(day)
+  return '<button type="button" class="chooseArt">Картинка дня · '+(k<0?'Авто':names[k])+' ⌄</button>'
+ }
+ main.addEventListener('click',ev=>{
+  if(!ev.target.closest('.chooseArt')||edit)return
+  const i=day,d=document.createElement('dialog')
+  d.className='navDialog cardPicker';d.setAttribute('aria-label','Картинка дня')
+  const current=choice(i)
+  d.innerHTML='<header><h3>Картинка дня</h3><button type="button" aria-label="Закрыть">×</button></header><p>'+label(i)+' · '+(demo?'Пример':'Выбор на этом ПК')+'</p><button type="button" data-art="-1" aria-pressed="'+(current<0)+'">'+art(i,automatic(i))+'<span>Авто · по планам дня</span></button><div>'+names.map((s,k)=>'<button type="button" data-art="'+k+'" aria-pressed="'+(current===k)+'">'+art(i,[k]).replace('0 0 260 118','90 0 170 118')+s+'</button>').join('')+'</div>'
+  d.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return
+   if(!b.hasAttribute('data-art')){d.close();return}
+   const n=+b.dataset.art
+   if(demo)sample.set(i,n)
+   else{
+    local.set(i,n)
+    try{localStorage.setItem(storage(i),String(n))}catch{alert('Картинка сохранится только до перезагрузки.')}
+   }
+   d.close();draw()
+  }
+  d.onclose=()=>d.remove()
+  host.append(d);d.showModal()
+ })
+ return {card,control}
+})()
+
+// END CARDS
 // BEGIN PRIVATE SYNC
 const cloud=(()=>{
 //---------------------------------------------------------------------
@@ -15036,6 +15346,13 @@ const kitSync=(()=>{
 // Immutable attachments, one encrypted index and independent ciphertext chunks.
 // No attachment bytes or identifiers are added to the calendar snapshot.
 const tickets=(()=>{
+ if(profiles.local){
+  let docs=[]
+  const init=profiles.database(key,'docs').then(a=>{docs=a;window.dispatchEvent(new Event('snow-wallet'))})
+  return {list:()=>docs,async cached(){await init;return docs},sync(){},status:'Билеты из архива · только чтение',
+   async open(id){await init;const x=docs.find(v=>v.id===id);const bin=atob(x.file.split(',')[1]);return new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))],{type:x.file.slice(5,x.file.indexOf(';'))})},
+   async remove(){throw Error('read only')}}
+ }
  const size=480000,limit=10*1024*1024
  let db,session,busy=false,again=false,last=0
  function database(){
@@ -15227,7 +15544,7 @@ const tickets=(()=>{
  document.addEventListener('visibilitychange',()=>sync())
  setInterval(()=>sync(),45000)
  setTimeout(()=>sync(),2500)
- return {list,open,add,remove,sync,get status(){return active()?.status||'Подключи календарь через облако'}}
+ return {async cached(){if(!room)return [];if(!await active().init)throw Error();return list()},list,open,add,remove,sync,get status(){return active()?.status||'Подключи календарь через облако'}}
 })()
 
 // Запланированная идея и событие используют один UUID. Дата берётся только из события.
@@ -15498,6 +15815,12 @@ checkCopy();
  function mount(){
   meter.remove();welcome.remove();quickPair.remove();
   if(demo||edit)return;
+  if(profiles.local){
+   const bar=document.createElement('div');bar.className='restoreBar'
+   const b=document.createElement('button');b.textContent='Сменить календарь';b.onclick=()=>main.querySelector('.archiveOpen')?.click()
+   if(main.querySelector('.archiveOpen')&&!main.querySelector('.restoreBar')){bar.append('Только ПК · '+profiles.versions[0].name+' ',b);main.prepend(bar)}
+   return
+  }
   const anchor=main.querySelector('.crest,.sample,.cover,.bankHead,.findHead,.md-nav,.budgetNav');
   anchor?.append(meter);
   if(!room&&!blocked&&!busy&&anchor&&view!==3&&view!==4&&view!==5&&view!==7){
@@ -15600,7 +15923,7 @@ checkCopy();
   if(dialog.open)render();else showPanel()
  }
  async function init(){
-  const code=linkCode();
+  const code=profiles.local?null:linkCode();
   try{
    if(blocked)throw failure('Браузер заблокировал местное хранилище.');
    configRaw=localStorage.getItem(ns);
@@ -15618,7 +15941,7 @@ checkCopy();
     const r=await keys(configRaw);current();attach(r);busy=false;later(10)
    }else mark('На устройстве','Пока события сохранены только в этом браузере.')
   }catch(e){busy=false;blocked=true;mark('Нет связи',e.userMessage||'Не удалось открыть сохранённую копию. Изменения остановлены.')}
-  setTimeout(()=>invite(code),0)
+  if(!profiles.local)setTimeout(()=>invite(code),0)
  }
  function resume(){if(!document.hidden&&room&&!conflict&&!busy&&!pause()&&!dialog.open)sync()}
  window.addEventListener('focus',resume);
@@ -15628,7 +15951,7 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
+ return {archivePlan:()=>snapshot(plans),unpack,snapshot,verify,kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -16060,7 +16383,7 @@ const addPrinter=setupPrint();
 // Главная на телефоне. Редактор, расписание и печать общие с большой версией.
 const narrowScreen=matchMedia('(max-width: 600px)');
 let pageIndex=0;
-const daysPerPage=4;
+const daysPerPage=12;
 const calendarSymbol='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3V7M16 3V7M8 14H10M14 14H16M8 17H10"/></svg>';
 const shortDate=n=>(n||31)+(n?' янв':' дек');
 const winterSky=winPanorama().replaceAll('#f8f5ea','#f7f3e8').replace('class="panorama"','class="panorama" preserveAspectRatio="none"');
@@ -16469,9 +16792,60 @@ function open(selected){
  if(day<0)day=0
  view=5;draw();host.scrollIntoView({block:'start'})
 }
+let calendarDay=null
+function season(d){
+ calendarDay=d
+ if(blocked||demo||location.hash)return
+ reset();follow=true
+ day=inside(d)?d:d>=12?11:0
+ view=inside(d)?5:d>=12?8:0
+}
+function albumHome(){
+ main.innerHTML='<div class="myDay"><div class="md-phone seasonAlbum"><header>'+sky+'<small>✦　31 ДЕКАБРЯ — 11 ЯНВАРЯ</small><h2>Наши каникулы</h2></header><div class="md-inside"><div class="seasonStory" aria-live="polite">Открываю дневник…</div>'+diary.entry()+'<button class="seasonBook">Фотокнига А4</button><div class="md-nav"><button data-a="all">Все 12 дней</button><button data-a="new">＋ Добавить</button></div></div></div></div>'
+ const box=main.querySelector('.seasonStory')
+ main.querySelector('.seasonBook').onclick=()=>diary.book()
+ diary.notes().then(rows=>{
+  if(!box.isConnected)return
+  rows.sort((a,b)=>Number(!!b.fav)-Number(!!a.fav)||Number(!!b.photo)-Number(!!a.photo)||a.d-b.d)
+  let pos=0
+  function show(){
+   const x=rows[pos]
+   if(!x){if(!items.length)main.querySelector('.seasonBook').hidden=true;box.innerHTML=postcards.card(11)+'<h3>Сохрани первый момент</h3><p>Добавь в дневник фотографию или пару слов о прошедших каникулах.</p>';return}
+   box.innerHTML=(x.photo?'<img alt="Фото из дневника" src="'+esc(x.photo)+'">':postcards.card(x.d))+'<div><small>'+label(x.d)+(x.fav?'　♥ Любимое':'')+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.memo)+'</p></div>'+(rows.length>1?'<nav><button aria-label="Назад">←</button>'+(pos+1)+' / '+rows.length+'<button aria-label="Дальше">→</button></nav>':'')
+   box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{pos=(pos+(i?1:-1)+rows.length)%rows.length;show()})
+  }
+  show()
+ }).catch(()=>{box.textContent='Не удалось открыть дневник в этом браузере.'})
+}
+function polishDay(){
+ const body=main.querySelector('.md-inside'),line=body.querySelector('.md-line'),nav=body.querySelector('.md-nav')
+ const plan=body.querySelector('.shPlan')
+ if(line&&plan){
+  const wx=body.querySelector(':scope > .wxBox')
+  if(wx)plan.after(wx,line)
+  else plan.after(line)
+ }
+ body.append(nav)
+ nav.classList.add('seasonNav')
+}
+function polishOverview(){
+ if(view!==0||edit||demo)return
+ const land=main.querySelector('.land')
+ if(land){
+  const tools=land.querySelector('.moneyLinks'),grid=land.querySelector('.days')
+  if(grid&&tools)grid.after(tools)
+ }
+ if(clock().d>=12){
+  const b=document.createElement('button')
+  b.className='md-entry';b.textContent='← Наши каникулы'
+  b.onclick=()=>{view=8;draw()}
+  main.querySelector('.calhead')?.prepend(b)
+ }
+}
+
 function initial(){
  const {d}=clock()
- if(inside(d)&&!demo&&!blocked&&(plans.length||cloud.connected)&&!location.hash){day=d;view=5}
+ season(d)
 }
 function event(t){
  const kit=(t[9]||(demo?sampleThings[t[4]]:'')||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)
@@ -16648,7 +17022,7 @@ function paint(){
 function suggest(rows,name){
  if(!collect(rows).some(x=>norm(x.name)===norm(name)))save([...extras(),{name,done:false}])
 }
-return {entry,paint,collect,toggle,suggest}
+return {entry,paint,collect,toggle,suggest,exportDay(rows){return collect(rows).map(x=>({name:x.name,done:x.done,owner:owner(x),extra:x.extra!==undefined}))}}
 })()
 
 let departID=null,showPacked=false
@@ -16743,6 +17117,644 @@ function smartHome(rows,active,d,time){
   if(b)jump(+b.dataset.event)
  }
 }
+
+const shopping=(()=>{
+ const store=key+'-local-shopping-v1'
+ const departments=['Продукты','Напитки','Для дома','Аптека','Одежда','Другое']
+ const sample=[['Мандарины','2 кг',0,3],['Попкорн','2 пачки',0,3],['Какао','1 пачка',1,2],['Вода','3 бутылки',1,0],['Салфетки','1 уп.',2,0]]
+ let example,mode=0,fold=false
+ function entry(){return '<button type="button" class="shopOpen">🛒 Покупки</button>'}
+ main.addEventListener('click',ev=>{if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen)'))open()})
+ function open(){
+  if(host.querySelector('.shopDlg'))return
+  const mock=demo,events=[...items].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+  const id=t=>t?(t[10]||JSON.stringify(t.slice(0,6))):''
+  const desc=t=>label(t[0])+' · '+tm(t[1])+' · '+t[5]
+  let data=[],warning='',editing=null
+  let actor=1,team=false,changeNote='',saving=false
+  const names=['Без назначения','Я','Супруга']
+  const read=()=>{
+   const rows=JSON.parse(localStorage.getItem(store)||'[]')
+   if(!Array.isArray(rows))throw Error()
+   return rows.map((x,i)=>({...x,id:x.id||'old-'+i+'-'+x.name}))
+  }
+  try{actor=sessionStorage.getItem(store+'-actor')==='2'?2:1}catch{}
+  if(mock)data=example??=sample.map(([name,qty,d,j],i)=>({id:'demo'+i,name,qty,d,event:id(events.filter(t=>t[0]===2)[j]),done:i===1||i===4,buyer:i===1?2:i===4?1:0}))
+  else try{data=read()}catch{warning='Не удалось прочитать покупки. Сохранение отключено.'}
+  const dlg=document.createElement('dialog')
+  dlg.className='navDialog shopDlg';dlg.setAttribute('aria-label','Список покупок')
+  host.append(dlg)
+  const channel=!mock&&typeof BroadcastChannel==='function'?new BroadcastChannel(store):null
+  const refresh=()=>{
+   if(!dlg.open||saving||mock||editing!==null)return
+   try{
+    const fresh=read()
+    if(JSON.stringify(fresh)!==JSON.stringify(data)){data=fresh;changeNote='Список обновлён в другой вкладке';paint()}
+   }catch{warning='Не удалось прочитать список.';paint()}
+  }
+  const storageEvent=e=>{if(e.key===store)refresh()}
+  const connection=()=>{if(editing===null&&!mock)paint()}
+  if(channel)channel.onmessage=refresh
+  window.addEventListener('storage',storageEvent)
+  window.addEventListener('focus',refresh)
+  window.addEventListener('online',connection)
+  window.addEventListener('offline',connection)
+  dlg.onclose=()=>{
+   channel?.close()
+   window.removeEventListener('storage',storageEvent)
+   window.removeEventListener('focus',refresh)
+   window.removeEventListener('online',connection)
+   window.removeEventListener('offline',connection)
+   dlg.remove()
+  }
+  async function save(index,patch){
+   if(saving||warning)return
+   saving=true;dlg.inert=true
+   const old=data[index]
+   const apply=()=>{
+    const rows=mock?data:read()
+    const j=old?rows.findIndex(x=>x.id===old.id):-1
+    if(old&&j<0)changeNote='Покупку уже удалили в другой вкладке'
+    else if(!old)rows.push({...patch,id:crypto.randomUUID()})
+    else if(!patch)rows.splice(j,1)
+    else if(patch.done&&rows[j].done)changeNote='Покупку уже отметили'
+    else{
+     const fields=Object.keys(patch).filter(k=>patch[k]!==old[k])
+     if(fields.some(k=>rows[j][k]!==old[k]&&rows[j][k]!==patch[k]))changeNote='Запись изменилась. Проверь её и повтори правку.'
+     else for(const k of fields)rows[j][k]=patch[k]
+    }
+    if(!mock)localStorage.setItem(store,JSON.stringify(rows))
+    data=rows
+    channel?.postMessage('refresh')
+    editing=null
+   }
+   changeNote=''
+   try{
+    if(!mock&&navigator.locks)await navigator.locks.request(store,apply)
+    else apply()
+   }catch{changeNote='Не удалось сохранить. Проверь свободное место.'}
+   finally{saving=false;dlg.inert=false;paint();refresh()}
+  }
+  const btn=(k,s,c='',attrs='')=>'<button type="button" class="'+c+'" data-buy="'+k+'" '+attrs+'>'+s+'</button>'
+  function badge(list){
+   const n=list.filter(x=>!x.done).length
+   return '<b class="shopNum '+(n?'':'finished')+'" aria-label="'+(n?'Осталось '+n:'Всё куплено')+'">'+(n||'✓')+'</b>'
+  }
+  function row(x){
+   const i=data.indexOf(x),ev=events.find(t=>id(t)===x.event)
+   const icon=[/мандарин/i,/попкорн/i,/какао/i,/вод[ау]/i].findIndex(r=>r.test(x.name))
+   const pic=['🍊','🍿','☕','💧'][icon]||['🥐','🧃','🧻','🩹','🧣','🛍️'][x.d]
+   return '<div class="shopRow">'+btn('edit'+i,'<span>'+pic+'</span><strong>'+esc(x.name)+(x.done&&names[x.buyer]&&x.buyer?'<small>'+(x.buyer===2?'Купила супруга':'Купил я')+'</small>':!x.done&&x.owner&&names[x.owner]?'<small>Берёт · '+esc(names[x.owner])+'</small>':'')+(mode===2&&ev?'<small>'+esc(ev[5])+'</small>':'')+'</strong><small>'+esc(x.qty)+'</small>','shopEdit')+
+    (team&&!x.done?btn('assign'+i,['Кто?','Я','Супруга'][x.owner||0]||'Кто?','shopAssign','aria-label="Сменить назначение · '+esc(x.name)+'"'):'')+btn('check'+i,'<i>'+(x.done?'✓':'')+'</i>','shopCheck','aria-label="Куплено · '+esc(x.name)+'" aria-pressed="'+x.done+'"')+'</div>'
+  }
+  function group(name,list,cart=false){
+   if(!list.length)return ''
+   const header='<span>'+esc(name)+'</span>'+badge(list)
+   return '<section>'+(cart?btn('fold','В корзине · '+list.length+(fold?' ↑':' ↓'),'shopGroup','aria-expanded="'+fold+'"'):'<div class="shopGroup">'+header+'</div>')+(!cart||fold?list.map(row).join(''):'')+'</section>'
+  }
+  function paint(){
+   const left=data.filter(x=>!x.done)
+   const title='<div class="shopHead">'+sky+'<small>СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Список покупок</h2><span role="status">'+(data.length?left.length?'Куплено <b class="shopNum shopRatio">'+(data.length-left.length)+' / '+data.length+'</b>':'Всё куплено '+badge(data):'На все 12 дней')+'</span>'+btn('close','×','shopClose','aria-label="Закрыть"')+'</div>'
+   let body=''
+   if(editing!==null){
+    const x=data[editing]||{name:'',qty:'',d:0,event:''}
+    const options=(a,n)=>a.map((s,i)=>'<option value="'+i+'" '+(n===i?'selected':'')+'>'+esc(s)+'</option>').join('')
+    body='<form><label>Что купить<input name="product" required maxlength="80" value="'+esc(x.name)+'" placeholder="Например, мандарины"></label><label>Количество<input name="qty" maxlength="30" value="'+esc(x.qty)+'" placeholder="1 кг"></label><label>Отдел<select name="dept">'+options(departments,x.d)+'</select></label><label>Мероприятие<select name="event">'+options(['Без привязки',...events.map(desc)],events.findIndex(t=>id(t)===x.event)+1)+'</select></label><label>Кто берёт · необязательно<select name="owner">'+options(names,x.owner||0)+'</select></label><button class="shopAdd">Сохранить</button>'+btn('cancel','Отмена')+(editing>=0?btn('delete','Удалить покупку','shopDelete'):'')+'</form>'
+   }else{
+    body='<div class="shopTabs">'+['По отделам','К планам','В магазине'].map((s,i)=>btn('mode'+i,s,'','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'
+    body+='<div class="shopPair"><span>Отмечает</span>'+[1,2].map(n=>btn('actor'+n,names[n],'','aria-pressed="'+(actor===n)+'"')).join('')+btn('team','Разделить','', 'aria-pressed="'+team+'"')+'</div>'
+    if(team)body+='<small>Нажми на имя справа, чтобы сменить ответственного.</small>'
+    if(!data.length)body+='<p>Добавь первую покупку. Её можно связать с мероприятием.</p>'
+    else if(team)body+=[1,2,0].map(n=>group(['Без назначения','Беру я','Берёт супруга'][n],left.filter(x=>(x.owner||0)===n))).join('')+group('В корзине',data.filter(x=>x.done),true)
+    else if(mode===0)body+=departments.map((s,i)=>group(s,data.filter(x=>x.d===i))).join('')
+    else if(mode===1)body+=events.map(t=>group(desc(t),data.filter(x=>x.event===id(t)))).join('')+group('Без привязки',data.filter(x=>!events.some(t=>id(t)===x.event)))
+    else body+=group('Осталось купить',left)+group('В корзине',data.filter(x=>x.done),true)
+    body+=btn('add','＋ Добавить покупку','shopAdd')
+   }
+   dlg.innerHTML=title+'<div class="shopBody">'+body+'<small>'+ (warning||changeNote||(mock?'Пример · изменения только до перезагрузки':(navigator.onLine?'Общий список · вкладки этого браузера':'Без сети · покупки сохраняются на ПК')))+'</small></div>'
+  }
+  dlg.onclick=ev=>{
+   const a=ev.target.closest('[data-buy]')?.dataset.buy
+   if(!a||saving)return
+   if(a==='close')return dlg.close()
+   if(a==='delete'){if(confirm('Удалить покупку?')){save(editing,null)}return}
+   const i=Number(a.replace(/^\D+/,''))
+   if(a.startsWith('check')){return save(i,{done:!data[i].done,buyer:data[i].done?0:actor})}
+   if(a.startsWith('mode')){mode=i;team=false}
+   if(a==='team')team=!team
+   if(a.startsWith('actor')){actor=i;if(!mock)try{sessionStorage.setItem(store+'-actor',String(i))}catch{}}
+   if(a.startsWith('assign'))return save(i,{owner:((data[i].owner||0)+1)%3})
+   if(a==='fold')fold=!fold
+   if(a==='cancel'){editing=null;refresh()}
+   if(a==='add'||a.startsWith('edit'))editing=a==='add'?-1:i
+   paint();if(editing!==null)dlg.querySelector('input').focus()
+  }
+  dlg.onsubmit=ev=>{
+   ev.preventDefault()
+   const f=new FormData(ev.target),name=f.get('product').trim()
+   if(!name)return
+   const x={name,qty:f.get('qty').trim()||'1 шт.',d:+f.get('dept'),event:id(events[+f.get('event')-1]),owner:+f.get("owner")}
+   if(editing<0)x.done=false
+   save(editing,x)
+  }
+  paint();dlg.showModal()
+ }
+ return {entry}
+})()
+
+const diary=(()=>{
+ const sampleFacts=new Map()
+ const entry=()=>'<button type="button" class="shopOpen diaryOpen">Дневник каникул</button><button type="button" class="shopOpen recapOpen">Итоги каникул</button>'
+ let examples=[{id:'a',d:0,title:'Ёлка на площади',memo:'Загадали желания под бой курантов.',score:5,fav:true},{id:'b',d:2,title:'Семейный каток',memo:'Сын впервые проехал целый круг без моей руки. А потом позвал меня догонять!',score:5,fav:true},{id:'c',d:4,title:'Зимний лес',memo:'На тропинке нашли следы зайца.',score:4}]
+ async function database(){
+  return new Promise((ok,no)=>{
+   const q=indexedDB.open(key+'-diary',1)
+   q.onupgradeneeded=()=>q.result.createObjectStore('notes',{keyPath:'id'})
+   q.onerror=()=>no(q.error);q.onsuccess=()=>ok(q.result)
+  })
+ }
+ function run(db,action,value){
+  return new Promise((ok,no)=>{
+   const tx=db.transaction('notes',action==='getAll'?'readonly':'readwrite')
+   const q=tx.objectStore('notes')[action](value)
+   tx.oncomplete=()=>ok(q.result);tx.onabort=()=>no(tx.error)
+  })
+ }
+ const btn=(k,s,c='',attrs='')=>'<button type="button" data-j="'+k+'" class="'+c+'" '+attrs+'>'+s+'</button>'
+ const art=x=>x.photo?'<img alt="Фото · '+esc(x.title)+'" src="'+x.photo+'">':scene(/каток|коньк|льд/i.test(x.title)?0:/санк|тюбинг|горк/i.test(x.title)?2:/какао|кофе|чай/i.test(x.title)?3:1)
+ const stars=x=>x.score?'★'.repeat(x.score)+'☆'.repeat(5-x.score):''
+ const date=x=>label(x.d)+' '+(x.d?'2027':'2026')
+ main.addEventListener('click',ev=>{if(ev.target.closest('.diaryOpen'))open();else if(ev.target.closest(".recapOpen"))open(true)})
+ async function open(summary=false,book=false){
+  if(host.querySelector('.journal'))return
+  const mock=demo,dlg=document.createElement('dialog')
+  dlg.className='navDialog journal';dlg.setAttribute('aria-label','Дневник каникул')
+  host.append(dlg);dlg.showModal()
+  let db,rows=[],idx=0,mode=0,favs=false,draft=null,busy=false
+  const close=btn('close','×','jClose','aria-label="Закрыть"')
+  dlg.onclose=()=>{db?.close();dlg.remove();if(view===8)draw()}
+  dlg.oncancel=e=>{if(busy)e.preventDefault()}
+  const selected=()=>rows.filter(x=>!favs||x.fav)
+  const heart=(x,i)=>btn('heart'+i,x.fav?'♥':'♡','jHeart','aria-label="В избранное" aria-pressed="'+!!x.fav+'"')
+  const events=items.slice().sort((a,b)=>start(a)-start(b))
+  let tab=0,stop=0
+  const id=t=>key+'-recap1-'+(t[10]||JSON.stringify([t[0],t[1],t[5],t[6]]))
+  function facts(t){
+   if(mock)return sampleFacts.get(t)||{status:events.indexOf(t)%4===3?2:1,cost:events.indexOf(t)%4===3?0:t[8]}
+   try{return JSON.parse(localStorage.getItem(id(t)))||{}}catch{return {}}
+  }
+  const trips=()=>events.filter(t=>facts(t).status===1&&(t[3]||t[7]||t[6].trim()&&!/^дома?$/i.test(t[6].trim())))
+  const duration=n=>Math.floor(n/60)+' ч '+n%60+' мин'
+  function totals(){
+   const done=events.filter(t=>facts(t).status===1),cancel=events.filter(t=>facts(t).status===2)
+   const costs=events.filter(t=>Number.isFinite(facts(t).cost))
+   const sum=f=>events.reduce((n,t)=>n+(f(t)||0),0)
+   return [['В плане',events.length],['Состоялось',done.length],['Отменили',cancel.length],['Без отметки',events.length-done.length-cancel.length],['План расходов',money(sum(t=>t[8]))],['Расходы · внесено '+costs.length+' из '+events.length,costs.length?money(sum(t=>facts(t).cost)):'—'],['На занятиях по расписанию',duration(sum(t=>facts(t).status===1?t[2]-t[1]:0))],['Дорога по расписанию',duration(sum(t=>facts(t).status===1?t[3]+(t[7]||0):0))]]
+  }
+  const metrics=()=>totals().map(([s,n])=>'<div class="rcLine"><span>'+s+'</span><b>'+n+'</b></div>').join('')
+  function extra(){
+   const a=trips()
+   let out='<article class="jPage rcPage"><header>✦　12 ДНЕЙ ВМЕСТЕ　✦</header><h2>План и факт</h2>'+scene(0)+'<div>'+metrics()+'</div></article>'
+   for(let i=0;i<a.length;i+=5)out+='<article class="jPage rcPage"><header>✦　СНЕЖНЫЕ КАНИКУЛЫ　✦</header><h2>Где мы были</h2>'+scene(1)+'<div>'+a.slice(i,i+5).map((t,j)=>'<div class="rcPlace">'+(i+j+1)+' · '+label(t[0])+'　<b>'+esc(t[5].slice(0,48))+'</b><br>'+esc(t[6].slice(0,55))+'</div>').join('')+'</div></article>'
+   return out
+  }
+  function recap(){
+   const a=trips(),t=a[stop]||a[0],photos=selected()
+   let s='<div class="jTabs">'+['Альбом','План и факт','Поездки'].map((v,i)=>btn('tab'+i,v,'','aria-pressed="'+(tab===i)+'"')).join('')+'</div>'
+   if(tab===0){
+    s+='<div class="jTabs">'+btn('all','Все · '+rows.length,'','aria-pressed="'+!favs+'"')+btn('fav','♥ Любимые','' ,'aria-pressed="'+favs+'"')+'</div>'
+    const x=photos[idx%photos.length]
+    if(x)s+='<article><div class="jNav">'+btn('prev','‹')+label(x.d)+btn('next','›')+'</div><div class="jPic">'+art(x)+'</div><h3>'+esc(x.title)+'</h3><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p></article>'
+    else s+='<p>'+(favs?'Выбери сердечком записи в дневнике.':'Добавь в дневник первое фото или историю.')+'</p>'
+    s+=btn('add','＋ Добавить воспоминание')
+   }
+   if(tab===1)s+='<article>'+metrics()+'</article>'+events.map((v,i)=>{
+    const f=facts(v)
+    return '<article><small>'+label(v[0])+' · '+tm(v[1])+' · план '+money(v[8]||0)+'</small><h3>'+esc(v[5])+'</h3><div class="jTabs">'+[1,2].map(n=>btn('mark'+(2*i+n-1),(f.status===n?'✓ ':'')+(n===1?'Были':'Отменили'),'','aria-pressed="'+(f.status===n)+'"')).join('')+'</div><label>Потратили, ₽ <input data-cost="'+i+'" type="number" min="0" max="99999999" step="0.01" placeholder="Не указано" value="'+(Number.isFinite(f.cost)?f.cost:'')+'"></label></article>'
+   }).join('')
+   if(tab===2){
+    if(!t)s+='<p>Отметь «Были» у выездов в разделе «План и факт». Для места укажи адрес в мероприятии.</p>'
+    else{
+     const offset=Math.floor(stop/5)*5,points=[[48,39],[167,65],[279,34],[230,135],[84,132]]
+     const part=a.slice(offset,offset+5)
+     s+='<div class="rcMap"><svg viewBox="0 0 330 175" aria-hidden="true"><path d="M0 64Q40 100 145 39T330 55V0H0Z" fill="#afd8e1"/><path d="M0 137Q150 177 330 100V175H0Z" fill="#fffdf3"/>'+[16,115,144,308,23,191,263].map((x,i)=>'<path transform="translate('+x+' '+[92,20,29,105,115,150,87][i]+')" d="M0 -17L-9 0H-5L-13 12H13L5 0H9Z" fill="#458172"/>').join('')+'<polyline fill="none" stroke="#44796d" stroke-width="3" stroke-dasharray="5 5" points="'+points.slice(0,part.length).join(' ')+'"/></svg>'+part.map((v,i)=>btn('stop'+(offset+i),offset+i+1,'','style="left:'+points[i][0]/3.3+'%;top:'+points[i][1]/1.75+'%" aria-label="'+esc(v[5])+'" aria-pressed="'+(v===t)+'"')).join('')+'</div><small>Схема поездок · по порядку</small>'
+     const photo=rows.find(x=>x.d===t[0]&&x.title===t[5]&&x.photo)
+     s+='<article><div class="jPic">'+(photo?art(photo):scene(t[0]%3))+'</div><h3>'+esc(t[5])+'</h3>'+esc(t[6])+' · '+label(t[0])+'<p>'+esc(photo?.memo||'')+'</p></article><div class="rcTrail">'+a.map((v,i)=>btn('stop'+i,'<b>'+(i+1)+'</b><span>'+label(v[0])+' · '+esc(v[5])+'</span>','','aria-pressed="'+(v===t)+'"')).join('')+'</div>'
+    }
+   }
+   return s+(photos.length||events.length?btn('book','Фотокнига А4 · Предпросмотр','jMain'):'')
+  }
+  function record(t,patch){
+   const f={...facts(t),...patch}
+   try{if(mock)sampleFacts.set(t,f);else localStorage.setItem(id(t),JSON.stringify(f))}
+   catch{error('Не удалось сохранить отметку.');return}
+   if('cost' in patch){dlg.querySelector('.jBody article').innerHTML=metrics();return}
+   const y=dlg.scrollTop;paint();dlg.scrollTop=y
+  }
+  function pages(){
+   if(mode===4&&!selected().length)return events.length?extra():''
+   const a=selected()
+   return '<article class="jPage jCover"><div>'+sky+'<small>✦　СЕМЕЙНЫЙ АЛЬБОМ</small><h1>Снежные каникулы</h1><p>31 декабря 2026 — 11 января 2027</p></div>'+art(a.find(x=>x.photo)||a[0])+'<h2>'+(mock?'Пример':favs?'Любимые моменты':'Наши воспоминания')+'</h2></article>'+
+    a.map((x,i)=>'<article class="jPage"><header>'+date(x)+'　✦　'+(i+1)+' / '+a.length+'</header>'+art(x)+'<h2>'+esc(x.title)+'</h2><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p></article>').join('')+(mode===4?extra():'')
+  }
+  function paint(){
+   const x=rows[idx],a=selected()
+   let html=''
+   if(draft){
+    html='<form><label>Дата<select name="d">'+days.map((_,j)=>'<option value="'+j+'" '+(j===draft.d?'selected':'')+'>'+label(j)+'</option>').join('')+'</select></label><label>Название<input name="title" maxlength="60" required list="journalEvents" placeholder="Например, семейный каток" value="'+esc(draft.title)+'"></label><datalist id="journalEvents"></datalist><div class="jPic">'+art(draft)+'</div><label class="jFile">＋ Выбрать фото<input type="file" accept="image/*"></label>'+btn('clear','Убрать фото','jClear')+'<div class="jStars">'+repeat(5,j=>btn('rate'+(j+1),'☆','','aria-label="'+(j+1)+' из 5"'))+'</div><label>Что запомнилось?<textarea name="memo" maxlength="350" rows="4">'+esc(draft.memo)+'</textarea></label><button type="submit" class="jMain">Сохранить</button>'+btn('cancel','Отмена')+(rows.some(y=>y.id===draft.id)?btn('delete','Удалить запись','jDelete'):'')+'</form>'
+   }else{
+    html='<div class="jTabs">'+(summary?['Итоги','Фотокнига']:['Открытки','Лента','Альбом','Печать']).map((s,i)=>btn(summary?'rec'+i:'mode'+i,s,'','aria-pressed="'+(summary?mode===i+3:mode===i)+'"')).join('')+'</div>'
+    if(summary){html+=mode===4?(selected().length||events.length?btn('print','Печатать А4 / PDF','jMain'):'<p>Добавь воспоминание или выбери все записи.</p>')+'<div class="jPreview">'+pages()+'</div>':recap()}else{
+    if(mode>=2)html+='<div class="jTabs">'+btn('all','Все · '+rows.length,'','aria-pressed="'+!favs+'"')+btn('fav','♥ Любимые · '+rows.filter(y=>y.fav).length,'','aria-pressed="'+favs+'"')+'</div>'
+    if(!rows.length)html+='<p>Сохрани первое воспоминание о каникулах.</p>'
+    else if(!mode)html+='<div class="jNav">'+btn('prev','‹','','aria-label="Предыдущая запись"')+'<b>'+label(x.d)+' · '+(idx+1)+' из '+rows.length+'</b>'+btn('next','›','','aria-label="Следующая запись"')+'</div><article>'+btn('edit'+idx,art(x),'jPic')+'<div class="jNav"><h3>'+esc(x.title)+'</h3>'+heart(x,idx)+'</div><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p>'+btn('edit'+idx,'Изменить запись')+'</article>'
+    else if(mode===1)html+=rows.map((y,i)=>(y.d!==rows[i-1]?.d?'<h3>'+label(y.d)+'</h3>':'')+btn('view'+i,art(y)+'<span><b>'+esc(y.title)+'</b><strong>'+stars(y)+'</strong>'+esc(y.memo)+'</span>','jStory')).join('')
+    else if(!a.length)html+='<p>Отметь любимые записи сердечком.</p>'
+    else if(mode===2)html+='<div class="jGrid">'+a.map(y=>{const i=rows.indexOf(y);return '<article>'+btn('view'+i,art(y)+'<b>'+esc(y.title)+'</b>','jThumb')+'<div class="jNav">'+label(y.d)+heart(y,i)+'</div></article>'}).join('')+'</div>'
+    else html+=btn('print','Печатать А4 / PDF · стр. '+(a.length+1),'jMain')+'<div class="jPreview">'+pages()+'</div>'
+    if(mode!==3||!rows.length)html+=btn('add','＋ Добавить воспоминание','jMain')
+    }
+   }
+   dlg.innerHTML='<div class="jHead">'+sky+'<small>✦ СНЕЖНЫЕ КАНИКУЛЫ</small><h2>'+(summary?'Итоги каникул':'Дневник каникул')+'</h2>'+close+'</div><div class="jBody">'+html+'<small>'+(mock?'Пример · до перезагрузки':'Только в этом браузере на ПК')+'</small><div role="alert"></div></div>'
+   if(draft){suggestions();rating();picture()}
+  }
+  function suggestions(){dlg.querySelector('datalist').innerHTML=items.filter(t=>t[0]===draft.d).map(t=>'<option value="'+esc(t[5])+'"></option>').join('')}
+  function rating(){dlg.querySelectorAll('.jStars button').forEach((b,i)=>b.textContent=i<draft.score?'★':'☆')}
+  function picture(){dlg.querySelector('.jPic').innerHTML=art(draft);dlg.querySelector('.jClear').hidden=!draft.photo}
+  const error=s=>dlg.querySelector('[role=alert]').textContent=s
+  async function change(x,remove=false){
+   busy=true
+   try{
+    if(!mock)await run(db,remove?'delete':'put',remove?x.id:x)
+    rows=rows.filter(y=>y.id!==x.id)
+    if(!remove)rows.push(x)
+    rows.sort((a,b)=>a.d-b.d||(a.created||0)-(b.created||0))
+    if(mock)examples=rows
+    idx=Math.max(0,rows.indexOf(x));if(draft)mode=summary?3:0
+    draft=null;paint()
+   }catch{error('Не удалось сохранить. Проверь свободное место в браузере.')}
+   finally{busy=false}
+  }
+  dlg.onchange=async ev=>{
+   const f=ev.target
+   if(f.hasAttribute('data-cost')){if(!f.reportValidity())return;return record(events[+f.dataset.cost],{cost:f.value===''?null:f.valueAsNumber})}
+   if(f.name==='d'){draft.d=+f.value;suggestions();picture()}
+   if(!f.files?.length||busy)return
+   busy=true;error('Подготавливаю фото…')
+   try{
+    const img=await createImageBitmap(f.files[0])
+    const c=document.createElement('canvas'),scale=Math.min(1,2400/Math.max(img.width,img.height))
+    c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
+    const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()
+    draft.photo=c.toDataURL('image/jpeg',.93);picture();error('')
+   }catch{error('Не удалось прочитать фото. Попробуй JPEG или PNG.')}
+   finally{busy=false;f.value=''}
+  }
+  dlg.onsubmit=ev=>{
+   ev.preventDefault();if(busy)return
+   const f=new FormData(ev.target),title=f.get('title').trim()
+   if(!title)return error('Добавь название.')
+   change({...draft,title,memo:f.get('memo').trim()})
+  }
+  dlg.onclick=async ev=>{
+   const k=ev.target.closest('[data-j]')?.dataset.j
+   if(!k||busy)return
+   const i=+k.replace(/^\D+/,'')
+   if(k==='close')return dlg.close()
+   if(summary&&!draft&&k!=='print'&&k!=='add'){
+    if(k.startsWith('mark')){const t=events[Math.floor(i/2)],v=i%2+1;return record(t,{status:facts(t).status===v?0:v})}
+    if(k.startsWith('tab')){tab=i;stop=idx=0}
+    if(k.startsWith('stop'))stop=i
+    if(k==='book'||k==='rec1')mode=4
+    if(k==='rec0')mode=3
+    if(k==='all'||k==='fav'){favs=k==='fav';idx=0}
+    if(k==='prev'||k==='next')idx=(idx+selected().length+(k==='next'?1:-1))%selected().length
+    paint();dlg.scrollTop=0;return
+   }
+   if(k==='print'){
+    busy=true
+    const book=document.createElement('div');book.id='snowBook';book.innerHTML=pages();document.body.append(book)
+    try{await Promise.all([...book.querySelectorAll('img')].map(im=>im.decode()));window.print()}
+    catch{error('Не удалось подготовить фотографии к печати.')}
+    finally{book.remove();busy=false}
+    return
+   }
+   if(k==='delete'){if(confirm('Удалить запись вместе с фотографией?'))await change(draft,true);return}
+   if(k==='clear'){draft.photo='';picture();return}
+   if(k.startsWith('rate')){draft.score=draft.score===i?0:i;rating();return}
+   if(k.startsWith('heart'))return change({...rows[i],fav:!rows[i].fav})
+   if(k==='add')draft={id:crypto.randomUUID(),created:Date.now(),d:day,title:'',memo:'',score:0,fav:false}
+   if(k.startsWith('edit'))draft={...rows[i]}
+   if(k==='cancel')draft=null
+   if(k.startsWith('mode'))mode=i
+   if(k.startsWith('view')){idx=i;mode=0}
+   if(k==='next'||k==='prev')idx=(idx+rows.length+(k==='next'?1:-1))%rows.length
+   if(k==='all'||k==='fav')favs=k==='fav'
+   paint();dlg.scrollTop=0
+  }
+  try{
+   if(mock)rows=examples
+   else{db=await database();rows=await run(db,'getAll');rows.sort((a,b)=>a.d-b.d||a.created-b.created)}
+   idx=Math.max(0,rows.findIndex(x=>x.d===day));if(summary){mode=book?4:3;idx=0;dlg.setAttribute('aria-label','Итоги каникул')}paint()
+  }catch{dlg.innerHTML=close+'Дневник недоступен. Проверь разрешение на хранение данных в браузере.'}
+ }
+ return {entry,book:()=>open(true,true),async notes(){const db=await database();try{return await run(db,'getAll')}finally{db.close()}}}
+})()
+
+const archive=(()=>{
+ const entry=()=>demo?'':'<button type="button" class="shopOpen archiveOpen">Резервная копия</button>'
+ const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true}),magic='SNOW27A1'
+ const bytes=n=>crypto.getRandomValues(new Uint8Array(n))
+ async function crypt(pass,salt){
+  const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ }
+ async function seal(data,pass){
+  const salt=bytes(16),iv=bytes(12),k=await crypt(pass,salt)
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)))
+  return new Blob([magic,salt,iv,cipher],{type:'application/octet-stream'})
+ }
+ async function unseal(blob,pass){
+  const b=new Uint8Array(await blob.arrayBuffer())
+  if(dec.decode(b.slice(0,8))!==magic)throw Error()
+  const key=await crypt(pass,b.slice(8,24))
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(24,36)},key,b.subarray(36))))
+ }
+ function url(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)})}
+  const normName=s=>s.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+ function extended(plan){
+  const cards=days.map((_,i)=>Number(localStorage.getItem(key+'-postcard-'+i)??-1))
+  const facts=plan.events.flatMap(t=>{
+   const x=JSON.parse(localStorage.getItem(key+'-recap1-'+t[10])||'null')
+   return x?[{id:t[10],...x}]:[]
+  })
+  return {cards,facts}
+ }
+ function checkExtras(x){
+  const text=v=>typeof v==='string',date=d=>Number.isInteger(d)&&d>=0&&d<12
+  const unique=a=>a.every(v=>text(v.id)&&v.id.length>0)&&new Set(a.map(v=>v.id)).size===a.length
+  if(!unique(x.notes)||!unique(x.docs)||!unique(x.facts||[]))throw Error()
+  if(x.cards&&(!Array.isArray(x.cards)||x.cards.length!==12||!x.cards.every(n=>n===-1||date(n))))throw Error()
+  for(const v of x.facts||[])if(![undefined,0,1,2].includes(v.status)||v.cost!=null&&(!Number.isFinite(v.cost)||v.cost<0))throw Error()
+  for(const v of x.notes)if(!date(v.d)||!text(v.title)||!text(v.memo)||!Number.isInteger(v.score)||v.score<0||v.score>5||v.photo&&!text(v.photo))throw Error()
+  for(const v of x.docs)if(!/^[a-zA-Z0-9-]+$/.test(v.id)||!text(v.event)||!['Билет','Бронь'].includes(v.kind)||!Number.isInteger(v.who)||v.who<0||v.who>3||!text(v.note||'')||v.file&&!text(v.file))throw Error()
+  for(const v of x.kit.flat())if(!text(v.name)||!['','Я','Супруга','Сын'].includes(v.owner||''))throw Error()
+  for(const v of x.shopping)if(!text(v.name)||!text(v.qty)||v.d!=null&&(!Number.isInteger(v.d)||v.d<0||v.d>5))throw Error()
+ }
+ function mergeFull(a,b,answers){
+  const {issues,plan}=combine(cloud.unpack(a.plan),cloud.unpack(b.plan),answers)
+  function union(left,right,id,title,describe){
+   const rows=new Map(left.map(v=>[id(v),v]))
+   for(const v of right){
+    const k=id(v),old=rows.get(k)
+    if(old&&JSON.stringify(old)!==JSON.stringify(v)){
+     const i=issues.length
+     issues.push([title,describe(old),describe(v)])
+     if(answers[i]!==1)continue
+    }
+    rows.set(k,v)
+   }
+   return [...rows.values()]
+  }
+  const byId=v=>v.id,desc=v=>(v.done?'✓ ':'○ ')+v.name+' '+(v.qty||v.owner||'')
+  const cards=(a.cards||days.map(()=>-1)).map((n,i)=>{
+   const m=b.cards?.[i]??-1
+   if(n===m||m<0)return n
+   if(n<0)return m
+   issues.push(['Открытка · '+label(i),'Рисунок №'+(n+1),'Рисунок №'+(m+1)])
+   return answers[issues.length-1]===1?m:n
+  })
+  const facts=union(a.facts||[],b.facts||[],byId,'Итоги',v=>(plan.events.find(t=>t[10]===v.id)?.[5]||'Событие')+' · '+(['Без отметки','Были','Отменили'][v.status||0])+' · '+(v.cost??'—')+' ₽')
+  const notes=union(a.notes,b.notes,byId,'Дневник',v=>label(v.d)+' · '+v.title+' · '+v.memo+' · '+v.score+' ★')
+  const docs=union(a.docs,b.docs,byId,'Документ',v=>v.kind+' '+v.note+' · '+(v.file?'с файлом':'без файла'))
+  const shopping=union(a.shopping,b.shopping,v=>JSON.stringify([normName(v.name),v.event||'',v.d]),'Покупка',desc)
+  const kit=a.kit.map((xs,i)=>union(xs,b.kit[i],v=>normName(v.name),'Сборы · '+label(i),desc))
+  return {issues,result:{...a,plan,cards,facts,notes,docs,shopping,kit}}
+ }
+ async function stage(x,mode,unchanged){
+  validate(x)
+  const id=profiles.base+'-local-'+crypto.randomUUID()
+  try{
+  const plan=cloud.unpack(x.plan),put=(suffix,v)=>localStorage.setItem(id+suffix,JSON.stringify(v))
+  const docs=x.docs.map(v=>({...v,ready:!!(v.file||v.note)}))
+  if(docs.some(v=>v.parts&&!v.file))throw Error()
+  for(const [store,rows] of [['diary',x.notes],['docs',docs]]){
+   const saved=await profiles.database(id,store,rows)
+   if(saved.length!==rows.length)throw Error()
+  }
+  const checks=new Map()
+  for(const [d,rows] of x.kit.entries()){
+   const root='-day-extras-'+d,extras=[]
+   const events=plan.events.filter(t=>start(t)<(d+1)*1440&&end(t)>d*1440).map(event)
+   for(const v of rows){
+    let found=false
+    for(const e of events)e.kit.forEach((name,k)=>{
+     if(normName(name)!==normName(v.name))return
+     found=true
+     if(v.done){const uid=e.t[10];if(!checks.has(uid))checks.set(uid,[]);checks.get(uid).push(keyFor(e,k))}
+    })
+    if(!found||v.extra)extras.push({name:v.name,done:!!v.done})
+    if(v.owner)localStorage.setItem(id+root+'-owner-'+normName(v.name),v.owner)
+   }
+   if(extras.length)put(root,extras)
+  }
+  for(const [uid,ids] of checks)put('-pack-'+uid,ids)
+  put('-local-shopping-v1',x.shopping)
+  x.cards?.forEach((n,i)=>{if(n>=0)put('-postcard-'+i,n)})
+  for(const f of x.facts||[])if(plan.events.some(t=>t[10]===f.id))put('-recap1-'+f.id,{status:f.status,cost:f.cost})
+  put('-snow-v2-ideas',plan.limit?{ideas:plan.ideas,limit:plan.limit}:plan.ideas)
+  put('',plan.events)
+  if(!await unchanged())throw Error()
+  profiles.publish(id,mode)
+  }catch(err){
+   if(!localStorage.getItem(profiles.base+'-versions')?.includes(id)){
+    for(const k of Object.keys(localStorage))if(k===id||k.startsWith(id+'-'))localStorage.removeItem(k)
+    for(const store of ['diary','docs'])indexedDB.deleteDatabase(id+'-'+store)
+   }
+   throw err
+  }
+ }
+ function versionsUI(){
+  return profiles.versions.map((v,i)=>i?button('switch'+i,(i===1?'Вернуться · ':'Открыть · ')+esc(v.name)):'<p>Сейчас · '+esc(v.name)+'</p>').join('')
+ }
+
+ async function capture(){
+  const plan=structuredClone(cloud.archivePlan()),kit=[],old=day
+  try{for(day=0;day<12;day++)kit.push(packDay.exportDay(list(day).map(event)))}finally{day=old}
+  const shopping=JSON.parse(localStorage.getItem(key+'-local-shopping-v1')||'[]')
+  const notes=await diary.notes(),docs=[]
+  for(const x of await cloud.tickets.cached()){
+   const y={...x}
+   if(x.parts&&x.ready)y.file=await url(await cloud.tickets.open(x.id))
+   docs.push(y)
+  }
+  if(JSON.stringify(plan)!==JSON.stringify(cloud.archivePlan()))throw Error()
+  return {format:1,...extended(plan),created:new Date().toISOString(),plan,kit,shopping,notes,docs,connected:cloud.connected}
+ }
+ function validate(x){
+  if(x.format!==1||!Array.isArray(x.kit)||x.kit.length!==12||!x.kit.every(Array.isArray)||![x.notes,x.docs,x.shopping].every(Array.isArray))throw Error()
+  cloud.unpack(x.plan)
+  checkExtras(x)
+  for(const y of x.notes)if(y.photo&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(y.photo))throw Error()
+  for(const y of x.docs)if(y.file&&!/^data:(application\/pdf|image\/(png|jpeg|webp|gif|avif|heic|heif));base64,[A-Za-z0-9+/]+=*$/.test(y.file))throw Error()
+  return x
+ }
+ function combine(pc,phone,answers){
+  const issues=[]
+  function choose(a,b,name,show){
+   if(JSON.stringify(a)===JSON.stringify(b))return a
+   const n=issues.length;issues.push([name,show(a),show(b)])
+   return answers[n]===1?b:a
+  }
+  const events=pc.events.slice()
+  for(const t of phone.events){
+   const collides=events.filter(e=>e[10]===t[10]||hit(t,e))
+   if(collides.length){
+    const picked=choose(collides,[t],'Мероприятие',xs=>xs.map(e=>label(e[0])+' '+tm(e[1])+'–'+tm(e[2])+' '+e[5]+' · '+e[6]+' · '+e[8]+' ₽ · '+(e[9]||'')+' · дорога '+e[3]+'/'+e[7]+' мин '+(e[11]||[]).join(' ')).join(' / '))
+    if(picked===collides)continue
+    for(const e of collides)events.splice(events.indexOf(e),1)
+   }
+   events.push(t)
+  }
+  const ideas=pc.ideas.slice()
+  for(const x of phone.ideas){
+   const j=ideas.findIndex(y=>y.id===x.id)
+   if(j<0)ideas.push(x)
+   else ideas[j]=choose(ideas[j],x,'Идея',y=>y.title+' · '+y.place+' · '+types[y.kind]+' · голоса '+y.votes)
+  }
+  const limit=pc.limit&&phone.limit?choose(pc.limit,phone.limit,'Бюджет',n=>n+' ₽'):pc.limit||phone.limit||null
+  return {issues,plan:cloud.snapshot(events,ideas,limit)}
+ }
+ function download(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }
+ const button=(a,s)=>'<button type="button" data-arc="'+a+'">'+s+'</button>'
+ const pass='<label>Пароль архива<input autocomplete="off" type="password" name="pw" placeholder="Не менее 10 символов"></label>'
+ const file=(k,title,ext)=>'<label class="arcFile">'+title+'<input type="file" name="'+k+'" accept="'+ext+'"></label>'
+ main.addEventListener('click',ev=>{if(ev.target.closest('.archiveOpen')&&!demo)open()})
+ async function open(){
+  if(host.querySelector('.snowArc'))return
+  const dlg=document.createElement('dialog');dlg.className='navDialog snowArc';dlg.setAttribute('aria-label','Резервная копия')
+  host.append(dlg)
+  let data,base,answers=[],phone,locked=false,preview=false
+  dlg.innerHTML='<header>'+button('close','×')+'<small>✦ СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Резервная копия</h2></header><div class="arcContent"></div><div role="status">Читаю данные ПК…</div>'
+  const q=s=>dlg.querySelector(s),msg=t=>q('[role=status]').textContent=t
+  dlg.showModal();dlg.onclose=()=>dlg.remove()
+  dlg.oncancel=e=>{if(locked)e.preventDefault()}
+  function paint(){
+   const missing=data.docs.filter(x=>x.parts&&!x.file||!x.parts&&!x.note).length
+   const counts=[['Мероприятия',data.plan.events.length],['Идеи',data.plan.ideas?.length||0],['Бюджет',data.plan.limit?data.plan.limit+' ₽':'без лимита'],['Вещи на все дни',data.kit.flat().length],['Билеты и брони',data.docs.length],['Покупки',data.shopping.length],['Дневник · фото',data.notes.length+' · '+data.notes.filter(x=>x.photo).length]]
+   counts.push(['Картинки дней',data.cards?.filter(n=>n>=0).length??'нет в архиве'],['Итоги · отметки и расходы',data.facts?.length??'нет в архиве'])
+   q('.arcContent').innerHTML=versionsUI()+'<b>'+(preview?'Проверка архива · без замены данных':phone?'ПК + файл iPhone':'Данные этого браузера')+'</b><section>'+counts.map(([s,n])=>'<div>'+s+'<b>'+n+'</b></div>').join('')+'</section>'+
+    (missing?'<p>Нет файла или текста брони у записей — '+missing+'. Открой их на ПК и создай копию заново.</p>':'')+
+    (!data.connected?'<p>Нет подключения к общему календарю. Включены только местные данные. Облачные билеты не проверены.</p>':'')+
+    (preview?recovery():file('phone','＋ Добавить планы с iPhone (.json)','.json')+
+    '<small>На iPhone открой облако → Перенос и резервная копия → Скачать планы. В JSON нет билетов и сборов. Они берутся с ПК. Файл планов не зашифрован.</small><div class="conflicts"></div>'+
+    pass+'<label>Повтори пароль<input type="password" name="again" autocomplete="off"></label><small>Без пароля восстановить архив нельзя.</small>'+
+    (missing?'':button('save','Сохранить защищённую копию')))+
+    '<hr>'+button('check','Открыть и проверить архив')+button('reload','Заново прочитать ПК')
+   if(phone&&!preview){
+    const res=combine(base,phone,answers)
+    q('.conflicts').innerHTML=res.issues.slice(0,answers.length+1).map(([s,a,b],i)=>'<fieldset><legend>'+s+' · выбери версию</legend>'+[a,b].map((v,j)=>'<label><input type="radio" name="c'+i+'" value="'+j+'" '+(answers[i]===j?'checked':'')+'>'+['ПК','iPhone'][j]+' · '+esc(v)+'</label>').join('')+'</fieldset>').join('')
+   }
+   msg('');dlg.scrollTop=0
+  }
+  let currentCopy,mode='',picks=[],nextCopy
+  const fingerprint=x=>JSON.stringify({...x,created:null})
+  function review(){
+   const merged=mode==='merge'?mergeFull(currentCopy,data,picks):{issues:[],result:data}
+   nextCopy=merged.result
+   const a=currentCopy.plan.events,b=nextCopy.plan.events
+   const lost=a.filter(t=>!b.some(y=>y[10]===t[10]))
+   const conflicts=merged.issues.slice(0,picks.length+1).map(([title,left,right],i)=>'<fieldset><legend>'+esc(title)+'</legend>'+[left,right].map((v,j)=>'<label><input type="radio" name="pick'+i+'" value="'+j+'" '+(picks[i]===j?'checked':'')+'>'+['На ПК','В архиве'][j]+' · '+esc(v)+'</label>').join('')+'</fieldset>').join('')
+   const missing=nextCopy.docs.filter(v=>v.parts&&!v.file)
+   const orphan=nextCopy.docs.filter(v=>!b.some(t=>t[10]===v.event))
+   if(mode==='separate'){
+    q('.arcContent').innerHTML='<h3>Два календаря</h3><p>Открыть архив рядом с текущим, без объединения. Сменить календарь можно в «Резервной копии».</p>'+[currentCopy,data].map((x,i)=>'<details '+(i?'open':'')+'><summary>'+['Сейчас на ПК','Из архива'][i]+' · '+x.plan.events.length+'</summary>'+x.plan.events.slice().sort((a,b)=>start(a)-start(b)).map(t=>'<p>'+label(t[0])+' · '+tm(t[1])+' '+esc(t[5])+'</p>').join('')+'</details>').join('')+'<p>Новый календарь будет доступен только на ПК.</p>'+(missing.length?'<p>Не хватает файлов билетов.</p>':button('confirm','Открыть отдельный календарь'))+button('back','Назад')
+    dlg.scrollTop=0;msg('');return
+   }
+   q('.arcContent').innerHTML='<h3>'+esc(names[mode])+'</h3><p>Мероприятия · '+a.length+' → '+b.length+'<br>Записи дневника · '+nextCopy.notes.length+' · Документы · '+nextCopy.docs.length+'</p>'+conflicts+
+    (lost.length?'<p>Только в прежней версии</p>'+lost.map(t=>'<small>'+label(t[0])+' · '+esc(t[5])+'</small>').join(''):'')+
+    '<p>Исходный календарь сохранится. Новая версия останется на ПК без синхронизации. Вернуться можно через «Резервная копия».</p>'+
+    (missing.length?'<p>Не хватает файлов билетов. Проверь архив.</p>':picks.length<merged.issues.length?'<p>Выбери версию каждой спорной записи.</p>':button('confirm',mode==='merge'?'Подтвердить объединение':mode==='replace'?'Восстановить и открыть':'Открыть отдельный календарь'))+button('back','Назад')
+   msg('');dlg.scrollTop=0
+  }
+  const names={replace:'Восстановить всё',merge:'Сравнить и объединить',separate:'Открыть отдельно'}
+  function recovery(){
+   const line=s=>'<p>'+esc(String(s))+'</p>'
+   const section=(s,h)=>'<details><summary>'+s+'</summary>'+h+'</details>'
+   return Object.entries(names).map(([k,v])=>button(k,v)).join('')+section('Планы и идеи',data.plan.events.map(t=>line(label(t[0])+' · '+tm(t[1])+' '+t[5])).join('')+button('plans','Извлечь планы для календаря (.json)')+'<small>Без шифрования. Загрузка в пустой календарь через меню облака.</small>')+
+    section('Сборы и покупки',data.kit.map((a,d)=>a.map(x=>line(label(d)+' · '+(x.done?'✓ ':'○ ')+x.name+' '+x.owner)).join('')).join('')+data.shopping.map(x=>line((x.done?'✓ ':'○ ')+x.name+' '+x.qty)).join(''))+
+    section('Дневник',data.notes.map((x,i)=>line(label(x.d)+' · '+x.title+' · '+x.memo)+(x.photo?button('photo'+i,'Извлечь снимок '+(i+1)):'')).join(''))+
+    section('Билеты и брони',data.docs.map((x,i)=>line(x.kind+' '+(x.note||''))+(x.file?button('doc'+i,'Извлечь файл '+(i+1)):'')).join(''))+
+    button('extract','Извлечь все данные в открытый JSON')
+  }
+  async function work(fn){
+   if(locked)return
+   locked=true;dlg.querySelectorAll('input,button').forEach(b=>b.disabled=true)
+   try{await fn()}catch{msg('Не удалось прочитать данные. Проверь файл, пароль и доступ к хранилищу. Календарь не изменён.')}
+   finally{locked=false;dlg.querySelectorAll('input,button').forEach(b=>b.disabled=false)}
+  }
+  async function reload(){phone=null;answers=[];preview=false;data=await capture();base=cloud.unpack(data.plan);paint()}
+  dlg.onchange=e=>{
+   const f=e.target
+   if(/^pick\d+$/.test(f.name)){const i=+f.name.slice(4);picks=picks.slice(0,i);picks.push(+f.value);review();return}
+   if(f.name==='phone'&&f.files.length)work(async()=>{
+    if(f.files[0].size>1500000)throw Error()
+    const incoming=cloud.unpack(JSON.parse(await f.files[0].text()))
+    phone=incoming;answers=[];data.plan=combine(base,phone,answers).plan;paint()
+    msg('Проверь состав. Записи, которые есть только на одном устройстве, сохраняются.')
+   })
+   if(/^c\d+$/.test(f.name)){const i=+f.name.slice(1);answers=answers.slice(0,i);answers[i]=+f.value;data.plan=combine(base,phone,answers).plan;paint()}
+  }
+  dlg.onclick=e=>{
+   const a=e.target.closest('[data-arc]')?.dataset.arc
+   if(!a||locked)return
+   if(a==='close')return dlg.close()
+   if(/^switch\d+$/.test(a))return profiles.switchTo(+a.slice(6))
+   if(a==='back')return paint()
+   if(Object.hasOwn(names,a))return work(async()=>{mode=a;picks=[];currentCopy=mode==="merge"?validate(await capture()):{plan:structuredClone(cloud.archivePlan())};review()})
+   if(a==='confirm')return work(async()=>{
+    msg('Проверяю и создаю локальную версию…')
+    await stage(nextCopy,names[mode],async()=>fingerprint(currentCopy)===fingerprint(mode==="merge"?await capture():{plan:cloud.archivePlan()})&&localStorage.getItem(key)===stored)
+   })
+   if(a==='reload')return work(reload)
+   if(a==='check'){
+    q('.arcContent').innerHTML=file('archive','Выбрать архив (.snow)','.snow')+pass+button('read','Проверить без замены данных')+button('reload','Назад')
+    msg('');return
+   }
+   if(a==='plans'||a==='extract'){
+    if(confirm('Файл будет без пароля. Сохранить?'))download(new Blob([JSON.stringify(a==='plans'?data.plan:data)],{type:'application/json'}),'Каникулы-'+a+'.json')
+    return
+   }
+   if(/^(doc|photo)/.test(a)){
+    const i=+a.replace(/^\D+/,'')
+    const u=a.startsWith('doc')?data.docs[i].file:data.notes[i].photo
+    const link=document.createElement('a');link.href=u;link.download='Каникулы-'+a+'.'+u.split('/')[1].split(';')[0];link.click();return
+   }
+   const password=q('[name=pw]')?.value
+   if(a==='read')return work(async()=>{
+    const blob=q('[name=archive]').files[0];if(!blob)return msg('Выбери файл .snow')
+    msg('Проверяю пароль и архив…');data=validate(await unseal(blob,password));preview=true;paint();msg('Архив открыт. Текущие записи не изменены.')
+   })
+   if(a==='save'){
+    if(phone&&combine(base,phone,answers).issues.some((_,i)=>answers[i]==null))return msg('Выбери версии всех спорных записей.')
+    if(password.length<10||password!==q('[name=again]').value)return msg('Нужны два одинаковых пароля от 10 символов.')
+    work(async()=>{
+     msg('Шифрую и проверяю…')
+     const file=await seal(validate(data),password)
+     validate(await unseal(file,password))
+     download(file,'Каникулы-'+data.created.slice(0,19).replaceAll(':','-')+'.snow')
+     q('[name=pw]').value=q('[name=again]').value=''
+     msg('Копия проверена и передана на скачивание. Проверь папку загрузок.')
+    })
+   }
+  }
+  await work(reload)
+  if(!q('.arcContent').children.length)q('.arcContent').innerHTML=versionsUI()+button('check','Открыть и проверить архив')
+ }
+ return {entry}
+})()
 
 const reminders=(()=>{
  const bells='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">'+dot(16,26,3,'#bc5837')+path('M5 24Q9 20 9 13A7 7 0 0 1 23 13Q23 20 27 24Z','#ffc959','#ab6722',1.4)+path('M16 7Q3 6 9 1Q13 1 16 7Q20 0 24 2Q28 6 16 7','#b63930')+'</svg>'
@@ -16943,6 +17955,107 @@ const weather=(()=>{
  const button=(action,html,pressed)=>'<button type="button" data-wx="'+action+'"'+(pressed==null?'':' aria-pressed="'+pressed+'"')+'>'+html+'</button>'
  const source=data=>demo?'Пример · Условные данные':(data?.at?(data.failed?'Сохранено ':'Обновлено ')+new Date(data.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · ':'')+'<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>'
  const empty=data=>!data?.rows?'Погода недоступна. Проверь интернет.':'На этот час прогноза пока нет.'
+ function moveWeather(e,data){
+  const t=e.t, original=items, sample=demo, stamp=JSON.stringify(items)
+  const locked=x=>demo?[2,4].includes(x[4]):cloud.tickets.list().some(doc=>doc.event===x[10])
+  const atNow=()=>{const c=clock();return c.d*1440+c.time}
+  const shift=(x,d,h)=>[d,h,h+x[2]-x[1],...x.slice(3)]
+  const fits=(x,skip)=>valid(x)&&start(x)>=atNow()&&!items.some(y=>!skip.includes(y)&&hit(x,y))
+  function outlook(x){
+   let worst=-1,peak
+   for(let n=Math.floor(start(x)/60)*60;n<end(x);n+=60){
+    const w=forecast(data,n)
+    if(!w||!w.type||![w.wind,w.risk,w.feel].every(Number.isFinite))return null
+    const score=w.risk+5*w.wind+Math.max(0,-10-w.feel)*4+(/дождь|гроза|морось|туман/i.test(w.type)?150:0)
+    if(score>worst){peak=w;worst=score}
+   }
+   return {score:worst,w:peak}
+  }
+  const dlg=document.createElement('dialog')
+  dlg.className='wxMove'
+  dlg.setAttribute('aria-label','Перенос по погоде')
+  host.append(dlg)
+  dlg.onclose=()=>dlg.remove()
+  const before=outlook(t), choices=[], swaps=[]
+  const summary=o=>o?temp(o.w.t)+' · '+o.w.type+' · '+val(o.w.wind,' м/с')+' · Осадки '+val(o.w.risk,'%'):'Нет полного прогноза'
+  function candidate(x,y,z){
+   const o=outlook(x)
+   if(!o||o.score>=before.score||o.score>=150||o.w.wind>=12)return
+   return {x,y,z,o,rank:o.score+Math.abs(x[1]-t[1])/60}
+  }
+  const reason=locked(t)?'Есть билет или бронь. Сначала уточни условия переноса.':start(t)<atNow()?'Время выезда уже прошло.':data.failed||!before?'Нужен свежий прогноз на всю поездку.':''
+  if(!reason){
+   days.forEach((_,d)=>{
+    const options=[]
+    for(let h=540;h<1260;h+=30){
+     const x=shift(t,d,h)
+     if(start(x)<1440*d+540||end(x)>1440*d+1260||hit(x,t)||!fits(x,[t]))continue
+     const a=candidate(x)
+     if(a)options.push(a)
+    }
+    if(options.length)choices.push(options.sort((a,b)=>a.rank-b.rank)[0])
+   })
+   for(const y of items){
+    if(y===t||locked(y)||y[3]||y[7]||!/^дома?$/i.test(y[6].trim())||start(y)<atNow()||hit(t,y))continue
+    const x=shift(t,y[0],y[1]),z=shift(y,t[0],t[1])
+    if(start(x)<1440*y[0]+540||end(x)>1440*y[0]+1260)continue
+    if(!fits(x,[t,y])||!fits(z,[t,y])||hit(x,z))continue
+    const a=candidate(x,y,z)
+    if(a)swaps.push(a)
+   }
+   for(const a of [choices,swaps])a.sort((a,b)=>a.rank-b.rank||start(a.x)-start(b.x))
+  }
+  let mode=choices.length?0:2,idx=0
+  const btn=(k,s,on=false)=>'<button type="button" data-move="'+k+'" class="'+(on?'chosen':'')+'">'+s+'</button>'
+  const title='<header><small>✦ &nbsp; '+esc(city(e).name)+' · '+label(t[0])+' · '+tm(t[1])+'</small><h3>'+esc(t[5])+'</h3>'+summary(before)+'</header>'
+  const fmt=x=>label(x[0])+' · '+tm(x[1])+'–'+when(x[0]*1440+x[2],x[0])
+  const row=a=>'<b>'+fmt(a.x)+'</b><br>'+summary(a.o)
+  const stale=()=>sample!==demo||original!==items||stamp!==JSON.stringify(items)||(!demo&&Date.now()-data.at>=3600000)
+  function renderMove(){
+   const group=mode===2?swaps:choices,a=group[idx]
+   let s=title
+   if(reason)s+='<p>'+reason+'</p>'
+   else{
+    s+='<nav>'+['Лучшее','По дням','Обмен'].map((v,i)=>btn('m'+i,v,i===mode)).join('')+'</nav>'
+    if(!a)s+='<p>'+(mode===2?'Нет подходящего домашнего дела без билетов и брони для обмена.':'Среди свободных часов с 09:00 до 21:00 с прогнозом нет погоды лучше.')+'</p>'
+    else{
+     if(mode===0)s+='<article>'+pic(a.o.w.type)+row(a)+'</article>'
+     else s+=group.map((v,i)=>btn('i'+i,(i===idx?'✓ ':'')+row(v)+(v.y?'<br>Вместо «'+esc(v.y[5])+'»':''),i===idx)).join('')
+     s+='<article>Выезд <b>'+tm(start(a.x))+'</b> · Дома <b>'+when(end(a.x),a.x[0])+'</b>'+(a.y?'<br>↔ '+esc(a.y[5])+' → '+fmt(a.z):'')+'</article><small>Показана погода в худший час поездки. Проверь внешние брони и напоминания iPhone отдельно.</small>'+btn('apply',a.y?'Поменять местами':'Перенести на '+label(a.x[0])+' · '+tm(a.x[1]),true)
+    }
+   }
+   dlg.innerHTML=s+btn('close','Оставить как есть')
+  }
+  const fail=s=>{dlg.innerHTML='<p>'+esc(s)+'</p>'+btn('close','Закрыть')}
+  dlg.onclick=ev=>{
+   const k=ev.target.closest('[data-move]')?.dataset.move
+   if(!k)return
+   if(k==='close')return dlg.close()
+   if(k==='apply'){
+    const {x,y,z}= (mode===2?swaps:choices)[idx]
+    if(stale()||locked(t)||start(t)<atNow()||!fits(x,[t,y])||(y&&(locked(y)||start(y)<atNow()||!fits(z,[t,y]))))return fail('Планы или прогноз изменились. Открой подбор заново.')
+    const next=items.map(v=>v===t?x:v===y?z:v)
+    if(!commit(next))return fail(msg)
+    undo=null
+    const after=JSON.stringify(items)
+    dlg.innerHTML='<header>✓ &nbsp; Планы обновлены<h3>'+esc(t[5])+'</h3>'+fmt(x)+'</header>'+(y?'<p>'+esc(y[5])+' · '+fmt(z)+'</p>':'')+btn('done','Открыть день',true)+btn('back','Отменить перенос')
+    const finish=()=>{dlg.close();open(x[0])}
+    dlg.oncancel=ev=>{ev.preventDefault();finish()}
+    dlg.onclick=ev=>{
+     const action=ev.target.closest('[data-move]')?.dataset.move
+     if(action==='done')return finish()
+     if(action==='back'){
+      if(items!==next||JSON.stringify(items)!==after||demo!==sample||!commit(original)){dlg.onclick=()=>dlg.close();return fail('Планы изменились. Обнови календарь.')}
+      dlg.close();open(t[0])
+     }
+    }
+    return
+   }
+   if(k[0]==='m'){mode=+k[1];idx=0}else idx=+k.slice(1)
+   renderMove()
+  }
+  renderMove();dlg.showModal()
+ }
  function mount(rows){
   const top=document.createElement('div')
   top.className='wxBox'
@@ -17000,6 +18113,7 @@ const weather=(()=>{
     return button('h'+h,tm(h*60)+(v?compact(v):'—'),h===hour)
    }).join('')+'</div>'
    if(data.failed)html+=button('retry','Обновить прогноз')
+   if(item&&w&&!data.failed)html+=button('move','Перенести по погоде →')
    box.innerHTML=html
   }
   function render(){
@@ -17019,6 +18133,7 @@ const weather=(()=>{
    if(!action)return
    const item=box===top?null:e
    if(action==='city')return choose(item)
+   if(action==='move')return moveWeather(e,getData(city(e)))
    if(action==='kit'){packDay.suggest(rows,box.dataset.tip);draw();return}
    if(action==='retry'){memory.delete('data-'+city(item).id);draw();return}
    if(action.startsWith('t'))phase=+action.slice(1)
@@ -17130,7 +18245,7 @@ return '<svg viewBox="-2 -2 29 29" role="img" aria-label="Декоративны
     const a=by(e)
     html+='<div class="tkPaper">'+btn('e'+j,(e.pic==null?pass:scene(e.pic,true))+'<span>'+esc(e.t[5])+'<small>'+tm(e.at)+(a.length?' · '+count(a):'')+'</small></span>'+ico('right'),'tkRow')
     for(const x of a)html+=btn('v'+x.id,'<span>'+owner(x)+'</span><small class="'+(ready(x)?'':'tkMissing')+'">'+(ready(x)?'Открыть ›':x.parts?'Скачать':'＋ Добавить')+'</small>','tkRow')
-    html+=btn('a'+j,'＋ Билет или бронь','tkAdd')+'</div>'
+    html+=(profiles.local?'':btn('a'+j,'＋ Билет или бронь','tkAdd'))+'</div>'
    }
    if(!sampleMode){
     const unused=docs().filter(x=>!plans.some(t=>t[10]===x.event))
@@ -17140,6 +18255,7 @@ return '<svg viewBox="-2 -2 29 29" role="img" aria-label="Декоративны
   }
   function form(fill){
    if(sampleMode)return '<p>Это пример. Для своих файлов выйди из режима «Пример».</p>'+(fill?btn('example','Добавить образец','tkGo'):'')
+   if(profiles.local)return '<p>Билеты восстановленной копии доступны для просмотра. Добавление доступно в исходном календаре.</p>'
    if(!cloud.connected)return '<p>Сначала подключи семейный календарь через значок облака. Для шифрования нужен его код.</p>'
    if(!item?.uid)return '<p>Сначала сохрани мероприятие в подключённом календаре.</p>'
    return '<h3>'+esc(item.t[5])+'</h3>'+(fill?'<p>'+owner(record)+'</p>':'<div class="tkGrid"><label>Документ<select name="kind"><option>Билет</option><option>Бронь</option></select></label><label>Для кого<select name="person">'+people.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select></label></div>')+
@@ -17153,7 +18269,7 @@ return '<svg viewBox="-2 -2 29 29" role="img" aria-label="Декоративны
    return '<div class="tkPaper">'+(!large&&item?illustration(item):'')+'<div class="tkPad"><h3>'+esc(item?.t[5]||'Без мероприятия')+'</h3><small>'+esc(item?.t[6]||'')+'</small></div><div class="tkTear"></div>'+
     (a.length>1?'<div class="tkTabs">'+a.map((t,j)=>btn('v'+t.id,people[t.who]+'<small>'+t.kind+' '+(j+1)+'</small>',t.id===x.id?'tkActive':'')).join('')+'</div>':'')+
     '<div class="tkPad"><b>'+owner(x)+'</b><div class="tkFile'+(large?' tkLarge':'')+'">'+(x.note?'<p>'+esc(x.note)+'</p>':!x.parts?btn('fill','＋ Добавить документ','tkGo'):!x.ready?btn('sync','Скачать для работы без сети','tkGo'):sampleMode?btn('zoom',sample(x.who)+'<small>Образец · Изменить размер</small>'):'Открываю…')+'</div></div></div>'+
-    (item?btn('more','＋ Ещё билет или бронь','tkAdd'):'')+(!sampleMode?btn('ask','Удалить документ','tkDel'):'')
+    (item&&!profiles.local?btn('more','＋ Ещё билет или бронь','tkAdd'):'')+(!sampleMode&&!profiles.local?btn('ask','Удалить документ','tkDel'):'')
   }
   async function preview(id){
    try{
@@ -17656,13 +18772,14 @@ function paint(){
  reminders.mount(rows)
  weather.mount(rows)
  wallet.mount(rows)
- main.querySelector('.md-nav').insertAdjacentHTML('afterend',places.entry(true))
+ main.querySelector('.md-nav').insertAdjacentHTML('afterend',places.entry(true)+shopping.entry()+diary.entry()+archive.entry())
  if(trips.length){
   const target=trips.find(e=>e.leave>=d*1440+time)||trips.find(e=>e.home>d*1440+time)||trips[0]
   main.querySelector('.md-nav').insertAdjacentHTML('afterend','<button type="button" class="goOpen">'+ico('bag',23)+'<span>Готовность к выезду<small>'+when(target.leave,day)+' · '+esc(target.t[5])+'</small></span>'+ico('right')+'</button>')
   main.querySelector('.goOpen').onclick=()=>{departID=target.id;showPacked=false;draw();host.scrollIntoView({block:'start'})}
  }
  smartHome(rows,active,d,time)
+ polishDay()
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
@@ -17685,13 +18802,17 @@ function paint(){
  }
 }
 function tick(){
- if(view!==5||edit||document.hidden||host.querySelector(".navDialog[open]"))return
+ if(edit||document.hidden||host.querySelector('dialog[open]')||main.querySelector('form:focus-within'))return
+ if(!demo&&clock().d!==calendarDay&&[0,5,8].includes(view)&&!blocked&&!location.hash){
+  season(clock().d);draw();return
+ }
+ if(view!==5)return
  const {d,time}=clock()
  if(lastTick!==[d,time,demo].join('/'))draw()
 }
 setInterval(tick,5000)
 document.addEventListener('visibilitychange',tick)
-return {initial,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)}
+return {initial,albumHome,polishOverview,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)+shopping.entry()+diary.entry()+archive.entry()}
 })()
 
 // END MY DAY
@@ -17811,7 +18932,7 @@ function mobileHome(){
  const bar='<div class="calhead"><div class="switch filter">'+['Все','Свободные','С планами'].map((v,i)=>btn('filter'+i,v,i===filter?'active':'','aria-pressed="'+(i===filter)+'"')).join('')+'</div>'+btn('demo',demo?'Мои планы':'Пример','sampleSwitch','aria-label="'+(demo?'К моим планам':'Посмотреть пример')+'"')+'</div>';
  const cards=group.map(i=>{
   const a=list(i),first=a.find(t=>t[3]&&start(t)>=i*1440);
-  const artPic=art(i).replace('viewBox="0 0 260 118"','viewBox="74 0 165 118" preserveAspectRatio="xMidYMid slice"');
+  const artPic=postcards.card(i).replace('viewBox="0 0 260 118"','viewBox="74 0 165 118" preserveAspectRatio="xMidYMid slice"');
   const cap='<div class="pic">'+artPic+'<span class="date27">'+(i||31)+'<small>'+dow(i)+' · '+(i?'янв':'дек')+'</small></span></div>';
   const text=a.slice(0,2).map(t=>'<div class="blip"><time>'+dateInfo(t,i)+'</time><span>'+esc(t[5])+'</span></div>').join('');
   const foot=(a.length>2?'Ещё '+(a.length-2)+' · ':'')+(first?'Выезд '+tm(start(first)):a.length?'До '+when(end(a.at(-1)),i):'Выбрать время');
@@ -17839,12 +18960,13 @@ function mobileAction(a){
  return false
 }
 narrowScreen.addEventListener('change',()=>{if(!edit&&view===0)draw()});
-function draw(){paintPlanner();cloud.mount()}
+function draw(){paintPlanner();myDay.polishOverview();cloud.mount()}
 function paintPlanner(){
  const onPhone=narrowScreen.matches&&view===0&&!edit;
  host.classList.toggle('atHome',onPhone);
  if(view===3&&!edit){bank.paint();return}
  if(view===4&&!edit){finder.paint();return}
+ if(view===8&&!edit){myDay.albumHome();return}
  if(view===5&&!edit){myDay.paint();return}
  if(view===6&&!edit){myDay.paintKit();return}
  if(view===7&&!edit){budget.paint();return}
@@ -17856,12 +18978,12 @@ const cards=days.map((_,i)=>{
  const a=list(i);if((filter===1&&a.length)||(filter===2&&!a.length))return '';
  const first=a.find(t=>t[3]&&start(t)>=i*1440), before=i*1440+540;
  const track='';
- const cap='<div class="pic">'+art(i)+'<span class="date27">'+(i||31)+'<small>'+dow(i)+' · '+(i?'янв':'дек')+'</small></span></div>';
+ const cap='<div class="pic">'+postcards.card(i)+'<span class="date27">'+(i||31)+'<small>'+dow(i)+' · '+(i?'янв':'дек')+'</small></span></div>';
  const text=a.slice(0,2).map(t=>'<div class="blip"><time>'+dateInfo(t,i)+'</time><span>'+esc(t[5])+'</span></div>').join('');
  const foot=(a.length>2?'Ещё '+(a.length-2)+'　':'')+(first?'Выезд '+tm(start(first)):a.length?'До '+when(end(a.at(-1)),i):'Выбрать время');
  return btn('day'+i,cap+'<div class="tilebody">'+(text||'<span class="rest">День свободен</span>')+'</div>'+track+'<div class="bottom">'+foot+'<em>→</em></div>','tile')
 }).join('');
-main.innerHTML=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(demo?'<div class="flex head"><strong>Пример расписания</strong>'+(edit?'':btn('demo','К моим планам','subtle'))+'</div>':'')+(msg?'<div class="alert">'+esc(msg)+'</div>':'')+(edit&&view!==1?editor():view===1?'<div class="cover">'+art(day)+art(day,true)+'<div class="dayDate"><h2>'+label(day)+'</h2><small>'+['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+'</small></div>'+btn('all','← <span>Все </span>12 дней')+'</div>'+agenda():top+(!demo?'<div class="sample">'+btn('demo','Посмотреть пример','subtle')+'</div>':'')+'<div class="days">'+cards+'</div>'+(cards?'':'<div class="empty">Таких дней пока нет</div>'))+(undo&&!edit&&view!==1?btn('restore','Отменить удаление'):'');
+main.innerHTML=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(demo?'<div class="flex head"><strong>Пример расписания</strong>'+(edit?'':btn('demo','К моим планам','subtle'))+'</div>':'')+(msg?'<div class="alert">'+esc(msg)+'</div>':'')+(edit&&view!==1?editor():view===1?'<div class="cover">'+postcards.card(day)+postcards.card(day,true)+'<div class="dayDate"><h2>'+label(day)+'</h2><small>'+['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+'</small></div>'+btn('all','← <span>Все </span>12 дней')+'</div>'+postcards.control()+agenda():top+(!demo?'<div class="sample">'+btn('demo','Посмотреть пример','subtle')+'</div>':'')+'<div class="days">'+cards+'</div>'+(cards?'':'<div class="empty">Таких дней пока нет</div>'))+(undo&&!edit&&view!==1?btn('restore','Отменить удаление'):'');
  if(edit){
   const form=main.querySelector('.edit form');
   const detail=form.querySelector('details');
