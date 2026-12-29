@@ -1541,6 +1541,30 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .myDay .goReady .goWeather a{color:var(--pine)}
 #frost .myDay .goReady .navTrip{padding:2px 0}
 #frost .myDay .goReady .goDocs .tkMain{flex-wrap:wrap;gap:5px}
+#frost .myDay .md-phone .sh{position:relative;margin:-14px 0 12px;overflow-wrap:anywhere}
+#frost .myDay .md-phone .sh .shCard{padding:15px;margin-bottom:11px}
+#frost .myDay .md-phone .sh .shCard h3{font:normal clamp(22px,6.8cqw,28px)/1.15 Georgia,serif;padding:0;background:none;text-align:left}
+#frost .myDay .md-phone .shTitle{display:flex;gap:9px;justify-content:space-between;align-items:center}
+#frost .myDay .md-phone .shTitle>b{background:var(--mint);border-radius:10px;flex:none;padding:6px 9px;color:var(--pine)}
+#frost .myDay .md-phone .sh small{display:block;color:var(--dim);font-size:13px;margin-top:4px;font-weight:400}
+#frost .myDay .md-phone .shCard button{background:#10574c;color:white;justify-content:center;font-size:16px;min-height:47px;border-radius:14px;margin:13px 0 0;font-weight:600}
+#frost .myDay .md-phone .shTools{padding:0 13px}
+#frost .myDay .md-phone .shTools button,#frost .myDay .md-phone .shList .shJump{justify-content:flex-start;gap:11px;min-height:58px;padding:8px 0;border-radius:0}
+#frost .myDay .md-phone .shTools button+button{border-top:1px solid var(--ed)}
+#frost .myDay .md-phone .shTools svg,#frost .myDay .md-phone .shJump svg{flex:none;color:var(--pine)}
+#frost .myDay .md-phone .shWx svg{width:26px;height:28px}
+#frost .myDay .md-phone .shTools span,#frost .myDay .md-phone .shJump span{flex:1}
+#frost .myDay .md-phone .shList{padding:14px 8px 0}
+#frost .myDay .md-phone .shList>b{font:normal 20px Georgia,serif}
+#frost .myDay .md-phone .shList time{color:var(--chin);font-weight:600;position:relative;display:flex;align-items:center;gap:10px}
+#frost .myDay .md-phone .shList time:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--pine);box-shadow:0 0 0 4px #dbe9dd}
+#frost .myDay .md-phone .shList .shJump:has(+.shJump) time:before{position:absolute;content:"";border-left:2px dashed #9ebbb0;right:4px;top:22px;height:36px}
+#frost .myDay .md-phone .shList .shJump span{background:var(--paper);padding:9px 12px;border-radius:12px}
+#frost .myDay .md-phone .shList .shJump small{margin-top:2px}
+#frost .myDay .md-phone .sh+.md-nav button:nth-child(2){background:#ab3631}
+#frost .myDay .md-phone .shPlan{font:normal 22px Georgia,serif;margin:14px 0 4px}
+#frost .myDay .md-phone .md-head:not(.md-hero)+.md-inside .sh{margin-top:0}
+#frost .myDay .md-phone .md-hero .md-counter{font-size:clamp(26px,8.6cqw,40px);max-width:56%}
 #frost .kp{--ink:#153b40;--dim:#536967;--paper:#fffef8;--base:#f8f3e7;--line:#e4dece;--mint:#deefe6;--leaf:#125948;--rose:#a33227;--yellow:#ffe2a3;color:var(--ink);background:var(--base);font:15px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border-radius:25px;overflow:hidden;container-type:inline-size;box-shadow:0 0 0 1px #897a5626,0 6px 16px #162d3712}
 #frost .kp{max-width:490px;margin:auto;--row:55px;--rad:17px}
 #frost .kp *{box-sizing:border-box}
@@ -16663,6 +16687,63 @@ function paintDeparture(rows,trips,e,date,minute){
  weather.departure(e,el.querySelector('.goWeather'))
 }
 
+function updatePacking(rows){
+ const slot=main.querySelector('.shBag')
+ if(!slot)return
+ const all=packDay.collect(rows),left=all.filter(x=>!x.done)
+ slot.innerHTML=ico('bag',21)+'<span><b>'+(left.length?'Осталось взять':all.length?'Всё собрано ✓':'Сборы в дорогу')+'</b><small>'+(left.length?esc(left.slice(0,2).map(x=>x.name).join(', '))+(left.length>2?' и ещё '+(left.length-2):''):all.length?'В рюкзаке · '+all.length:'Добавить вещи')+'</small></span>'+ico('right')
+}
+function smartHome(rows,active,d,time){
+ const inside=main.querySelector('.md-inside'),nav=inside.querySelector('.md-nav')
+ const home=document.createElement('div')
+ home.className='sh'
+ const live=day===d
+ const minute=d*1440+time
+ const e=live?active:rows[0]
+ const trip=e&&(e.leave<e.at||e.home>e.end)
+ const later=rows.slice(e?rows.indexOf(e)+1:rows.length)
+ const place=e?.t[6]
+ const stamp=day<d?'Прошло':e&&e.leave<e.at?'Выезд в '+when(e.leave,day):'Начало в '+when(e?.at??0,day)
+ const whenStart=x=>x.leave<day*1440?'С прошлого дня':x.at>=(day+1)*1440?'Завтра · '+tm(x.at):tm(x.at)
+ const ready=main.querySelector('.goOpen')
+ const action=(x,txt)=>'<button type="button" class="shJump" data-event="'+rows.indexOf(x)+'">'+txt+'</button>'
+ const focus=e?'<div class="shCard md-box"><div class="shTitle"><h3>'+esc(e.t[5])+'</h3><b>'+whenStart(e)+'</b></div><small>'+(live&&minute>=e.leave?(minute<e.at?'В пути':minute<e.end?'До '+when(e.end,day):'Домой к '+when(e.home,day)):stamp)+(place?' · '+esc(place):'')+'</small>'+
+ (trip?'':action(e,'Открыть мероприятие →'))+'</div>':
+ '<div class="shCard md-box"><h3 class="md-status">'+(rows.length?'На сегодня всё':'День свободен')+'</h3>'+
+ (rows.length?'<small>Все мероприятия дня завершены</small>':'<small>Выбери занятие или оставь время для отдыха</small>')+
+ (demo?'<button type="button" data-a="day'+day+'">Открыть план дня →</button>':'<button type="button" data-a="ideas">Открыть копилку идей →</button>')+'</div>'
+ const feed=later.length?'<div class="shList"><b>Дальше по плану</b>'+later.slice(0,2).map(x=>action(x,'<time>'+tm(x.leave)+'</time><span><b>'+esc(x.t[5])+'</b><small>'+(x.leave<x.at?'Выезд · начало в '+when(x.at,day):esc(x.t[6]||'Без выезда'))+'</small></span>'+ico('right'))).join('')+(later.length>2?'<button type="button" data-a="day'+day+'">Ещё '+(later.length-2)+' →</button>':'')+'</div>':''
+ home.innerHTML=focus+'<div class="shTools md-box">'+(e?'<button type="button" class="shBag" data-a="packDay"></button>':'')+'<button type="button" class="shWx"></button></div>'+feed
+ inside.prepend(home)
+ const notice=inside.querySelector(':scope > .md-status')
+ if(notice&&!e)notice.remove()
+ if(ready&&!trip&&live&&tripsFinished())ready.remove()
+ function tripsFinished(){return !rows.some(x=>x.home>minute&&(x.leave<x.at||x.home>x.end))}
+ if(trip&&ready){
+  ready.innerHTML=minute>=e.leave&&live?'Открыть поездку →':'Готовность к выезду →'
+  ready.onclick=()=>{departID=e.id;showPacked=false;draw();host.scrollIntoView({block:'start'})}
+  home.querySelector('.shCard').append(ready)
+ }
+ home.after(nav)
+ nav.insertAdjacentHTML('afterend','<button type="button" class="shPlan" data-a="day'+day+'">План дня · '+label(day)+' →</button>')
+ updatePacking(rows)
+ const wx=home.querySelector('.shWx')
+ const wxMinute=live?Math.max(minute,e?.leave??minute):e?.leave??day*1440+720
+
+ function jump(j,forecast=false){
+  const x=rows[j]
+  if(x&&expanded!==x.id){expanded=x.id;packing=null;draw()}
+  const target=forecast?(main.querySelector('.wxTrip:not(:empty)')||main.querySelector('.wxBox')):main.querySelectorAll('.md-stop')[j]
+  target?.scrollIntoView({block:'center'})
+ }
+ wx.onclick=()=>jump(rows.indexOf(e),true)
+ weather.brief(e,wxMinute,wx)
+ home.onclick=ev=>{
+  const b=ev.target.closest('[data-event]')
+  if(b)jump(+b.dataset.event)
+ }
+}
+
 const reminders=(()=>{
  const bells='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">'+dot(16,26,3,'#bc5837')+path('M5 24Q9 20 9 13A7 7 0 0 1 23 13Q23 20 27 24Z','#ffc959','#ab6722',1.4)+path('M16 7Q3 6 9 1Q13 1 16 7Q20 0 24 2Q28 6 16 7','#b63930')+'</svg>'
 
@@ -16958,7 +17039,16 @@ const weather=(()=>{
   const cityBtn=box.querySelector('button')
   if(cityBtn)cityBtn.onclick=()=>choose(e)
  }
- return {mount,departure}
+ async function brief(e,n,box){
+  const loc=city(e)
+  if(!loc){box.textContent='Погода · выбрать город';box.onclick=()=>choose(null);return}
+  box.textContent='Загружаю прогноз…'
+  const data=demo?{}:await load(loc)
+  if(!box.isConnected)return
+  const w=forecast(data,n)
+  box.innerHTML=(w?pic(w.type)+'<span><b>'+temp(w.t)+' · '+w.type+'</b>':'<span><b>Нет прогноза</b>')+'<small>'+esc(loc.name)+' · '+tm(n)+(data?.failed?' · сохранено':'')+'</small></span>'
+ }
+ return {mount,departure,brief}
 })()
 
 const wallet=(()=>{
@@ -17551,7 +17641,7 @@ function paint(){
  departID=null
  const heading='<div class="md-head'+(big?' md-hero':'')+'">'+(big?hero(active):sky)+'<div class="md-date"><span>'+date+'</span><b class="md-stamp">'+(demo?'Пример · ':'')+(today?tm(time):'')+'</b></div><h2>Мой день</h2>'+
   (big?'<div class="md-lead">'+status(active)[0]+'</div><div class="md-counter">'+status(active)[1]+'</div>':'')+'</div>'
- const nav='<div class="md-nav"><button type="button" data-a="all">← 12 дней</button><button type="button" data-a="day'+day+'">План дня →</button></div>'
+ const nav='<div class="md-nav"><button type="button" data-a="all">Все 12 дней</button><button type="button" data-a="new">＋ Добавить</button></div>'
  const line=rows.map((e,j)=>{
   const t=e.t,show=expanded===e.id
   const info=show&&t[6]?esc(t[6]):e.home<=now?'Завершено':e.leave<e.at?'Выезд '+when(e.leave,day):esc(t[6]||types[t[4]])
@@ -17572,6 +17662,7 @@ function paint(){
   main.querySelector('.md-nav').insertAdjacentHTML('afterend','<button type="button" class="goOpen">'+ico('bag',23)+'<span>Готовность к выезду<small>'+when(target.leave,day)+' · '+esc(target.t[5])+'</small></span>'+ico('right')+'</button>')
   main.querySelector('.goOpen').onclick=()=>{departID=target.id;showPacked=false;draw();host.scrollIntoView({block:'start'})}
  }
+ smartHome(rows,active,d,time)
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
@@ -17588,6 +17679,7 @@ function paint(){
   if(x)packDay.toggle(x,input.checked)
   el.querySelectorAll('[data-item]').forEach(box=>box.checked=checked(e,+box.dataset.item))
   main.querySelector('.packEntry').outerHTML=packDay.entry(rows)
+  updatePacking(rows)
   const count=e.kit.filter((_,k)=>checked(e,k)).length
   el.querySelector('.md-pack button span:last-of-type').textContent=count===e.kit.length?'Всё готово ✓':count+' из '+e.kit.length
  }
