@@ -326,7 +326,34 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .winterPlan .quitPlan{background:none;border:none;isolation:isolate;top:0;right:0;display:grid;place-items:center;line-height:1;padding:0 0 3px}
 #frost .winterPlan .quitPlan:before{content:"";position:absolute;inset:6px;background:#10323fe6;border:1px solid #fff8;border-radius:50%;z-index:-1}
 #frost .winterPlan .oddLength{color:#a73932}
-</style><style id="snow-sync-css">
+</style><style id="snow-sync-css">#frost .myDay .md-phone button.snowBell{background:#e1f0e8;color:#145544;font-weight:600;padding:6px 12px;gap:9px;margin:10px 0}
+#frost .snowBell span{flex:1}
+#frost dialog.tripAlarms{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8f3e7;--ivory:#f8f3e7;font-variant-numeric:tabular-nums}
+#frost .tripAlarms .bellSky{height:115px;padding:24px 14px;background:#113943;position:relative;isolation:isolate;color:#fffae2}
+#frost .bellSky>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#frost .bellSky button{position:absolute;right:8px;top:7px;border:0;border-radius:50%;background:#12363be6;color:white;font-size:25px;width:44px;height:44px;padding:0}
+#frost .bellSky h2{color:inherit;font:normal clamp(24px,7vw,30px) Georgia,serif;margin:5px 0}
+#frost .tripAlarms small{display:block;color:#526962;font:13px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:4px 0}
+#frost .bellSky small{color:#ffda8b;letter-spacing:1px;text-transform:uppercase;font-size:11px}
+#frost .bellBody{padding:10px 13px 16px;overflow-wrap:anywhere}
+#frost .bellPrefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+#frost .bellPrefs label{display:block;color:#395b56;font-size:14px;min-width:0}
+#frost .bellPrefs :is(select,input){display:block;margin-top:5px;border-radius:12px;border:1px solid #d6ddd3;background:#fffef9;color:#11493d;min-height:44px;font:600 16px system-ui;width:100%;min-width:0;padding:6px 8px;box-sizing:border-box}
+#frost .bellList{border:1px solid #e1dccf;border-radius:18px;overflow:hidden;background:#fffefa}
+#frost .bellList label{display:flex;gap:10px;align-items:center;padding:12px 9px;color:#163c40;font-size:16px}
+#frost .bellList label+label{border-top:1px solid #e9e2d6}
+#frost .bellList label>svg{width:clamp(36px,11vw,48px);height:auto;border-radius:12px;flex:none}
+#frost .bellList label span{flex:1}
+#frost .bellList input{width:22px;height:22px;accent-color:#135548;flex:none;margin:0}
+#frost .bellList strong{color:#a63425}
+#frost .bellSummary{padding:12px;background:#deeee5;color:#155644;border-radius:13px;font-weight:600;margin-top:12px}
+#frost .tripAlarms summary{padding:13px 3px;cursor:pointer}
+#frost .bellPreview>div{border-top:1px solid #ddd7ca;padding:8px 0}
+#frost .bellPreview small{white-space:pre-line}
+#frost .bellActions button{width:100%;min-height:46px;color:#fffcf1;background:#105447;border-radius:13px;font-size:15px;font-weight:600;margin-bottom:6px}
+#frost .bellActions button[data-share]{color:#105447;background:#fffefa}
+@media print{#frost .myDay .md-phone button.snowBell{display:none}}
+
 #frost button.cloudMeter{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;position:relative;border:1px solid #c7d6cf;border-radius:14px;color:#16463f;background:#fffdf7;font-size:13px;font-weight:600;text-decoration:none;line-height:1.15}
 #frost .sample{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #frost .sample button.cloudMeter{min-height:44px;padding:6px 12px;color:#16463f;background:#fffdf7;border:1px solid #c7d6cf;text-decoration:none}
@@ -15417,6 +15444,113 @@ function paint(){
 return {entry,paint,collect,toggle}
 })()
 
+const reminders=(()=>{
+ const bells='<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">'+dot(16,26,3,'#bc5837')+path('M5 24Q9 20 9 13A7 7 0 0 1 23 13Q23 20 27 24Z','#ffc959','#ab6722',1.4)+path('M16 7Q3 6 9 1Q13 1 16 7Q20 0 24 2Q28 6 16 7','#b63930')+'</svg>'
+
+ const date=n=>new Date(days[0].getTime()+n*60000).toISOString().slice(0,16).replace(/[-:]/g,'')+'00'
+ const clean=s=>String(s).replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,'\\$&').replace(/[\x00-\x1f]/g,' ')
+ function fold(line){
+  let out='',len=0
+  const enc=new TextEncoder()
+  for(const ch of line){
+   const size=enc.encode(ch).length
+   if(len+size>75){out+='\r\n ';len=1}
+   len+=size;out+=ch
+  }
+  return out
+ }
+ function calendar(entries){
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Snow Holidays//Trips 1//RU','CALSCALE:GREGORIAN']
+  for(const r of entries){
+   lines.push('BEGIN:VEVENT','UID:'+r.uid+'@snow-holidays.local','DTSTAMP:'+stamp,'DTSTART:'+date(r.n),'DTEND:'+date(r.n+1),'TRANSP:TRANSPARENT','CLASS:PRIVATE','SUMMARY:'+clean(r.title),'DESCRIPTION:'+clean(r.note))
+   if(r.place)lines.push('LOCATION:'+clean(r.place))
+   lines.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:'+clean(r.title),'END:VALARM','END:VEVENT')
+  }
+  return lines.concat('END:VCALENDAR','').map(fold).join('\r\n')
+ }
+ function mount(rows){
+  const trips=rows.filter(e=>e.leave<e.at&&Math.floor(e.leave/1440)===day)
+  if(!trips.length)return
+  const b=document.createElement('button')
+  b.type='button';b.className='snowBell'
+  b.innerHTML=bells+'<span>Напоминания о выездах</span>'+ico('right')
+  main.querySelector('.md-nav').after(b)
+  b.onclick=()=>openSheet(trips)
+ }
+ function openSheet(trips){
+  const d=day,base=d*1440,sample=demo
+  const signature=JSON.stringify(trips.map(e=>e.t))
+  const dlg=document.createElement('dialog')
+  dlg.className='navDialog tripAlarms';dlg.setAttribute('aria-label','Напоминания о выездах')
+  host.append(dlg)
+  const pref=key+'-trip-alerts'
+  let morning=510,prep=30
+  if(!sample)try{
+   const cfg=JSON.parse(localStorage.getItem(pref))
+   if(cfg&&Number.isInteger(cfg.morning)&&cfg.morning>=0&&cfg.morning<1440)morning=cfg.morning
+   if([15,30,45,60].includes(cfg?.prep))prep=cfg.prep
+  }catch{}
+  dlg.innerHTML='<div class="bellSky">'+sky+'<button type="button" aria-label="Закрыть" data-exit>×</button><small>'+label(d)+' · '+(sample?'Пример':'Мой день')+'</small><h2>Выезды дня</h2></div>'+
+  '<div class="bellBody"><div class="bellPrefs"><label>План утром<input type="time" required aria-label="Утренний план" value="'+tm(morning)+'"></label><label>На сборы<select aria-label="Время на сборы">'+[15,30,45,60].map(n=>'<option value="'+n+'" '+(prep===n?'selected':'')+'>'+n+' мин</option>').join('')+'</select></label></div>'+
+  '<div class="bellList">'+trips.map((e,i)=>'<label>'+(e.pic==null?bells:scene(e.pic,true))+'<span><b>'+esc(e.t[5])+'</b><small>Сборы <strong></strong> · Выезд <strong>'+tm(e.leave)+'</strong></small></span><input type="checkbox" checked aria-label="'+esc(e.t[5])+'"></label>').join('')+'</div>'+
+  '<div class="bellSummary" aria-live="polite"></div><details><summary>Все напоминания</summary><div class="bellPreview"></div></details><div class="bellActions"></div><div role="status"></div></div>'
+  const q=s=>dlg.querySelector(s),boxes=[...dlg.querySelectorAll('[type=checkbox]')]
+  const fmt=n=>when(n,d)
+  const time=q('[type=time]')
+  let entries=[]
+  function update(){
+   prep=+q('select').value
+   morning=time.valueAsNumber/60000
+   const selected=trips.filter((e,i)=>{
+    boxes[i].closest('label').querySelector('strong').textContent=fmt(e.leave-prep)
+    return boxes[i].checked
+   })
+   const {d:today,time:minutes}=clock()
+   const current=sample?-Infinity:today*1440+minutes
+   const future=selected.filter(e=>e.leave>current)
+   const morningOK=future.length&&morning+base>current&&morning+base<future[0].leave-prep
+   entries=[]
+   if(morningOK)entries.push({uid:'plan-'+date(base),n:base+morning,title:'План дня · Выезд в '+tm(future[0].leave)+' · '+future[0].t[5],note:future.map(e=>tm(e.leave)+' — '+e.t[5]).join('\n')})
+   for(const e of future){
+    const uid=date(base)+'-'+String(e.t[10]||trips.indexOf(e)).replace(/[^a-zA-Z0-9_-]/g,'')
+    if(e.leave-prep>current)entries.push({uid:'pack-'+uid,n:e.leave-prep,title:'Пора собираться · '+e.t[5],note:'Выезд в '+tm(e.leave)+(e.kit.length?'\nВзять с собой — '+e.kit.join(', '):'')})
+    entries.push({uid:'leave-'+uid,n:e.leave,title:'Пора ехать · '+e.t[5],note:'Начало в '+when(e.at,d)+' · В пути '+span(e.at-e.leave),place:e.t[6]})
+   }
+   entries.sort((a,b)=>a.n-b.n)
+   q('.bellSummary').textContent=!selected.length?'Выбери хотя бы одну поездку':!future.length?'Все выбранные выезды уже прошли':!time.validity.valid?'Укажи время утреннего плана':(morningOK?'План в '+tm(morning)+' · ':'Без утреннего плана · ')+ 'Сигналов — '+entries.length+(!morningOK?' · Выбери время до первых сборов, чтобы добавить план.':'')+(entries.length<selected.length*2+Number(!!morningOK)?' Прошедшие сигналы пропущены.':'')
+   q('.bellPreview').innerHTML=entries.map(r=>'<div><b>'+fmt(r.n)+'</b> '+esc(r.title)+'<small>'+esc(r.note)+'</small></div>').join('')
+   q('[role=status]').textContent=''
+   q('.bellActions').innerHTML=sample?'<small>Пример · В Календарь ничего не добавится</small>':!entries.length||!time.validity.valid?'':'<button type="button" data-download>Скачать для Календаря (.ics)</button>'+(navigator.canShare?.({files:[new File(["test"],"day.ics",{type:"text/calendar"})]})?'<button type="button" data-share>Поделиться файлом</button>':'')+'<small>Открой файл и подтверди добавление в Календарь. Время местное. После изменения планов удали старые записи перед повторным импортом.</small>'
+  }
+  dlg.onchange=()=>{update();if(!sample&&time.validity.valid)try{localStorage.setItem(pref,JSON.stringify({morning,prep}))}catch{}}
+  dlg.onclose=()=>dlg.remove()
+  dlg.onclick=async ev=>{
+   const b=ev.target.closest('button')
+   if(!b)return
+   if(b.hasAttribute('data-exit'))return dlg.close()
+   if(sample)return
+   if(demo!==sample||JSON.stringify(list(d).map(event).filter(e=>e.leave<e.at&&Math.floor(e.leave/1440)===d).map(e=>e.t))!==signature){
+    q('[role=status]').textContent='Расписание изменилось. Открой напоминания заново.';return
+   }
+   const old=entries.length
+   update()
+   if(!entries.length||!time.validity.valid||entries.length!==old)return
+   const f=new File([calendar(entries)],'snow-'+date(base).slice(0,8)+'.ics',{type:'text/calendar'})
+   if(b.hasAttribute('data-share')){
+    try{await navigator.share({files:[f]})}catch(err){if(err.name!=='AbortError')q('[role=status]').textContent='Скачай файл и открой его через почту.'}
+   }else{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(f);a.download=f.name;dlg.append(a);a.click();a.remove()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    q('[role=status]').textContent='Если iPhone показывает только просмотр, отправь файл себе и открой вложение в «Почте».'
+   }
+  }
+  update();dlg.showModal()
+ }
+ return {mount}
+})()
+
 function pack(e,j){
  if(!e.kit.length)return ''
  const n=e.kit.filter((_,i)=>checked(e,i)).length,show=packing===e.id
@@ -15453,6 +15587,7 @@ function paint(){
  const notice=!rows.length?'День свободен':!active?'На сегодня всё':!today?(day>d?'Планы на '+label(day):'Ранее · '+label(day)):''
  main.innerHTML='<div class="myDay"><div class="md-phone">'+heading+'<div class="md-inside">'+nav+(notice?'<div class="md-status">'+notice+'</div>':'')+(line?'<div class="md-box md-line">'+line+'</div>':'')+(demo?'<div class="md-end">Пример · 2 января 2027</div>':'')+'</div></div></div>'
  main.querySelector('.md-nav').insertAdjacentHTML('afterend',packDay.entry(rows))
+ reminders.mount(rows)
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
