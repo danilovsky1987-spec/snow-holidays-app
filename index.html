@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://cashdo-56ff1-default-rtdb.europe-west1.firebasedatabase.app; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10363d"><meta name="apple-mobile-web-app-title" content="Каникулы"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Зимние пейзажи · 2026–2027 · Праздничная печать</title><style>body{margin:0;padding:clamp(4px,1.6vw,24px);background:#ebeee9}@media print{body{padding:0}}</style><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; connect-src https://cashdo-56ff1-default-rtdb.europe-west1.firebasedatabase.app https://api.open-meteo.com https://geocoding-api.open-meteo.com; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"><link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#10363d"><meta name="apple-mobile-web-app-title" content="Каникулы"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>Зимние пейзажи · 2026–2027 · Праздничная печать</title><style>body{margin:0;padding:clamp(4px,1.6vw,24px);background:#ebeee9}@media print{body{padding:0}}</style><style>
 .nyPrint{font:14px/1.4 "Segoe UI",sans-serif;background:#e5ebe7;color:#153e3c;border-radius:18px;overflow:hidden;container-type:inline-size;color-scheme:light}
 .nyPrint *{box-sizing:border-box}
 .nyPrint .toolbar,.nyPrint .npTabs,.nyPrint .npTitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
@@ -353,6 +353,40 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .bellActions button{width:100%;min-height:46px;color:#fffcf1;background:#105447;border-radius:13px;font-size:15px;font-weight:600;margin-bottom:6px}
 #frost .bellActions button[data-share]{color:#105447;background:#fffefa}
 @media print{#frost .myDay .md-phone button.snowBell{display:none}}
+#frost .myDay .md-phone .wxBox{background:var(--paper);border-radius:17px;overflow:hidden;margin:8px 0 12px;box-shadow:0 2px 0 #7565311c;border:1px solid var(--ed);font-variant-numeric:tabular-nums}
+#frost .myDay .md-phone .wxBox:empty{display:none}
+#frost .myDay .md-phone .wxTrip{margin:5px;border-radius:12px}
+#frost .myDay .md-phone .wxBox button{font-weight:600;color:var(--pine);padding:5px 9px;justify-content:center;gap:6px;text-align:center;overflow-wrap:anywhere}
+#frost .myDay .md-phone .wxName{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 6px;min-height:40px;padding:3px 10px;background:var(--mint);color:#144f45;font-weight:600;overflow-wrap:anywhere}
+#frost .myDay .md-phone .wxName button{width:auto;padding:0}
+#frost .myDay .md-phone .wxName small{font-size:11px;font-weight:400}
+#frost .myDay .md-phone .wxName a{color:inherit;text-decoration:underline}
+#frost .myDay .wxPic{width:35px;height:32px;flex:none}
+#frost .myDay .md-phone .wxNow{display:flex;align-items:center;gap:9px;padding:9px 12px 4px}
+#frost .myDay .md-phone .wxNow strong{margin-left:auto;font:normal 32px Georgia}
+#frost .myDay .md-phone .wxNow small{display:block;color:var(--dim);font-size:13px}
+#frost .myDay .md-phone .wxNow b{font-size:16px}
+#frost .myDay .md-phone .wxMeta,#frost .myDay .md-phone .wxMsg{padding:4px 12px 9px;font-size:13px;color:var(--dim)}
+#frost .myDay .md-phone :is(.wxHours,.wxTabs){display:flex;gap:2px;padding:5px;border-top:1px solid var(--ed)}
+#frost .myDay .md-phone :is(.wxHours,.wxTabs) button{flex:1;min-width:0;padding:6px 0;font-size:13px;border-radius:11px}
+#frost .myDay .md-phone .wxHours button{flex-direction:column;font-size:clamp(11px,3.4cqw,14px);gap:1px}
+#frost .myDay .md-phone .wxHours b{font-size:15px}
+#frost .myDay .md-phone .wxBox button[aria-pressed=true]{color:#fffbe9;background:#10574c}
+#frost .myDay .md-phone .wxMini{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--pine);flex-wrap:wrap}
+#frost .myDay .md-phone .wxMini:empty{display:none}
+#frost .myDay .md-phone .wxMini .wxPic{width:23px;height:22px}
+#frost .myDay .md-phone .wxMini b{font-size:13px}
+#frost .myDay .md-phone .wxTip{text-align:center;background:var(--mint);color:var(--pine);padding:5px;font-size:13px}
+#frost .myDay .md-phone .wxTip:has(button){padding:0}
+#frost dialog.wxDialog{padding:18px;font:15px/1.35 system-ui}
+#frost .wxDialog h3{font:normal 24px Georgia;margin:8px 40px 14px 0}
+#frost .wxDialog form{display:flex;gap:6px}
+#frost .wxDialog input{min-width:0;font:16px system-ui;flex:1}
+#frost .wxDialog button{min-height:44px;border-radius:12px;background:#12594d;color:white;padding:7px 12px;white-space:normal}
+#frost .wxDialog .wxClose{float:right;font-size:24px;width:44px;padding:0}
+#frost .wxDialog [role=status]{margin:10px 0}
+#frost .wxDialog [role=status] button,#frost .wxDialog .wxClear{display:block;text-align:left;background:#fffefa;color:#15433e;margin:4px 0;width:100%}
+@media print{#frost .wxBox,#frost .wxMini,#frost .wxDialog{display:none!important}}
 
 #frost button.cloudMeter{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;position:relative;border:1px solid #c7d6cf;border-radius:14px;color:#16463f;background:#fffdf7;font-size:13px;font-weight:600;text-decoration:none;line-height:1.15}
 #frost .sample{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -15441,7 +15475,10 @@ function paint(){
   }
  }
 }
-return {entry,paint,collect,toggle}
+function suggest(rows,name){
+ if(!collect(rows).some(x=>norm(x.name)===norm(name)))save([...extras(),{name,done:false}])
+}
+return {entry,paint,collect,toggle,suggest}
 })()
 
 const reminders=(()=>{
@@ -15551,6 +15588,186 @@ const reminders=(()=>{
  return {mount}
 })()
 
+const weather=(()=>{
+ const prefix=key+'-weather1-', pending=new Map(), memory=new Map()
+ const fields=['temperature_2m','apparent_temperature','precipitation_probability','weather_code','wind_speed_10m']
+ const hours=[9,12,14,16,18,20]
+ let current='',hour=0,phase=0,opened=null
+ const read=id=>{try{return JSON.parse(localStorage.getItem(prefix+id))}catch{return null}}
+ const placeId=e=>e?'trip-'+(e.t[10]||[e.t[0],e.t[1],e.t[4]].join('-')):'home'
+ const city=e=>demo?{name:'Москва',id:'demo'}:read(placeId(e))||read('home')
+ const temp=n=>Number.isFinite(n)?String(Math.round(n)).replace('-','−')+'°':'—'
+ const val=(n,u)=>Number.isFinite(n)?Math.round(n)+u:'—'
+ const timeKey=n=>new Date(+days[0]+Math.floor(n/60)*3600000).toISOString().slice(0,16)
+ async function get(url){
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000)
+  try{
+   const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal,redirect:'error'})
+   if(!r.ok)throw Error('weather')
+   return await r.json()
+  }finally{clearTimeout(timer)}
+ }
+ async function load(loc){
+  const id='data-'+loc.id,old=memory.get(id)||read(id)
+  if(old&&Date.now()-old.at<3600000&&Date.now()>=old.at&&!old.failed)return old
+  if(old?.failed&&Date.now()-old.failed<60000)return old
+  if(pending.has(id))return pending.get(id)
+  const job=get('https://api.open-meteo.com/v1/forecast?latitude='+loc.lat+'&longitude='+loc.lon+'&hourly='+fields.join(',')+'&wind_speed_unit=ms&forecast_days=16&timezone=auto')
+   .then(data=>{
+    const h=data.hourly
+    if(!h?.time?.length||!fields.every(k=>Array.isArray(h[k])))throw Error('empty')
+    const rows={}
+    h.time.forEach((time,j)=>{rows[time]=fields.map(k=>h[k][j])})
+    const value={at:Date.now(),rows}
+    memory.set(id,value)
+    try{localStorage.setItem(prefix+id,JSON.stringify(value))}catch{}
+    return value
+   }).catch(()=>{
+    const value={...old,failed:Date.now()}
+    memory.set(id,value);return value
+   }).finally(()=>pending.delete(id))
+  pending.set(id,job);return job
+ }
+ function forecast(data,n){
+  const h=Math.floor(n/60)%24
+  const a=demo?(h<12?[-8,-12,20,3,3]:h<15?[-5,-8,10,1,3]:h<17?[-6,-10,60,71,4]:[-7,-13,80,73,6]):data?.rows?.[timeKey(n)]
+  if(!a||!Number.isFinite(a[0]))return null
+  const [t,feel,risk,code,wind]=a
+  const type=code==null?'':code<=1?'Ясно':code<=3?'Облачно':code<=48?'Туман':code<=55?'Морось':code<=57||code===66||code===67?'Ледяной дождь':code<=65||code>=80&&code<=82?'Дождь':code>=95?'Гроза':code===71?'Небольшой снег':'Снег'
+  return {t,feel,risk,wind,type}
+ }
+ function pic(type){
+  const sun=type==='Ясно',rain=/дождь|Дождь|Морось|Гроза/.test(type)
+  return '<svg class="wxPic" viewBox="0 0 44 40" aria-hidden="true">'+(sun?dot(22,20,11,'#ffbc46')+repeat(8,j=>'<g transform="rotate('+j*45+' 22 20)">'+path('M22 3V6','none','#ec9835',3)+'</g>'):path('M11 27C0 27 0 12 11 12Q21 -6 33 12C45 12 45 27 34 27Z','#d9ecf4','#739eb3',1.4)+(rain||/снег/i.test(type)?repeat(3,j=>g(11+j*10,33+j%2*2,.75,path(rain?'M2 -3L-1 3':'M0 -5V5M-4 -2L4 2M-4 2L4 -2','none','#4896c1',2))):''))+'</svg>'
+ }
+ function choose(e){
+  const dlg=document.createElement('dialog')
+  dlg.className='navDialog wxDialog'
+  dlg.setAttribute('aria-label','Город для погоды')
+  host.append(dlg)
+  const id=placeId(e)
+  dlg.innerHTML='<button type="button" class="wxClose" aria-label="Закрыть">×</button><h3>'+(e?'Город поездки':'Погода на день')+'</h3><p>Open-Meteo получит название города и округлённые координаты. Выбор сохранится на этом устройстве.</p><form><input aria-label="Город" type="search" required minlength="2" maxlength="80" placeholder="Только город"><button>Найти</button></form><div role="status"></div>'+(read(id)?'<button type="button" class="wxClear">'+(e?'Использовать основной город':'Убрать основной город')+'</button>':'')+'<small>Поиск городов · GeoNames</small>'
+  const q=s=>dlg.querySelector(s),out=q('[role=status]')
+  const set=x=>{
+   try{if(x)localStorage.setItem(prefix+id,JSON.stringify(x));else localStorage.removeItem(prefix+id)}
+   catch{out.textContent='Не удалось сохранить город.';return}
+   dlg.close();draw()
+  }
+  q('.wxClose').onclick=()=>dlg.close()
+  if(q('.wxClear'))q('.wxClear').onclick=()=>set(null)
+  dlg.onclose=()=>dlg.remove()
+  let seq=0
+  q('form').onsubmit=async ev=>{
+   ev.preventDefault()
+   const name=q('input').value.trim(),request=++seq
+   if(!/^[\p{L}\p{M} .’'-]{2,80}$/u.test(name)){out.textContent='Введи название города без адреса.';return}
+   out.textContent='Ищу город…'
+   try{
+    const result=await get('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&language=ru&count=6')
+    if(seq!==request)return
+    out.textContent=result.results?.length?'':'Город не найден. Уточни название.'
+    for(const x of result.results||[]){
+     const b=document.createElement('button')
+     const lat=Number(x.latitude).toFixed(2),lon=Number(x.longitude).toFixed(2)
+     b.type='button';b.textContent=[x.name,x.admin1,x.country].filter(Boolean).join(' · ')
+     b.onclick=()=>set({name:x.name,lat,lon,id:lat+','+lon})
+     out.append(b)
+    }
+   }catch{if(seq===request)out.textContent='Поиск недоступен. Проверь интернет и повтори.'}
+  }
+  dlg.showModal()
+ }
+ const button=(action,html,pressed)=>'<button type="button" data-wx="'+action+'"'+(pressed==null?'':' aria-pressed="'+pressed+'"')+'>'+html+'</button>'
+ const source=data=>demo?'Пример · Условные данные':(data?.at?(data.failed?'Сохранено ':'Обновлено ')+new Date(data.at).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · ':'')+'<a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>'
+ const empty=data=>!data?.rows?'Погода недоступна. Проверь интернет.':'На этот час прогноза пока нет.'
+ function mount(rows){
+  const top=document.createElement('div')
+  top.className='wxBox'
+  main.querySelector('.md-nav').before(top)
+  const token=day+'-'+demo
+  if(current!==token){
+   const c=clock()
+   hour=c.d===day?hours.reduce((a,b)=>Math.abs(b*60-c.time)<Math.abs(a*60-c.time)?b:a):14
+   current=token
+  }
+  const stops=[...main.querySelectorAll('.md-stop')]
+  const fold=main.querySelector('.md-fold'),e=rows.find(x=>x.id===expanded)
+  const trip=document.createElement('div')
+  trip.className='wxBox wxTrip'
+  if(fold&&e)fold.querySelector('.md-route').after(trip)
+  if(opened!==e?.id){phase=1;opened=e?.id}
+  const local=new Map()
+  function getData(loc){
+   if(!loc)return null
+   if(demo)return {}
+   if(!local.has(loc.id)){
+    local.set(loc.id,null)
+    load(loc).then(data=>{local.set(loc.id,data);if(top.isConnected)render()})
+   }
+   return local.get(loc.id)
+  }
+  function compact(w){
+   return pic(w.type)+'<b>'+temp(w.t)+'</b>'
+  }
+  function panel(box,item){
+   const loc=city(item),data=getData(loc)
+   if(!loc){box.innerHTML=item?'':button('city',pic('Ясно')+'Выбрать город для погоды ›');return}
+   const n=item?[item.leave,item.at,item.end][phase]:day*1440+hour*60
+   const w=forecast(data,n)
+   const place=esc(loc.name)+(demo?'':' ⌄')
+   const name=(item?'Погода · ':'')+place
+   let html='<div class="wxName">'+(demo?name:button('city',name))+'<small>'+source(data)+'</small></div>'
+   if(!data){box.innerHTML=html+'<div class="wxMsg">Загружаю прогноз…</div>';return}
+   if(item){
+    const times=[item.leave,item.at,item.end]
+    html+='<div class="wxTabs">'+['Выезд','Начало','Обратно'].map((s,j)=>j===0&&item.leave===item.at||j===2&&item.end===item.home?'':button('t'+j,s+'<br>'+when(times[j],day),phase===j)).join('')+'</div>'
+   }
+   if(w){
+    html+='<div class="wxNow">'+pic(w.type)+'<div><b>'+w.type+'</b><small>Ощущается как '+temp(w.feel)+'</small></div><strong>'+temp(w.t)+'</strong></div>'
+    html+='<div class="wxMeta">Ветер '+val(w.wind,' м/с')+' · Осадки '+val(w.risk,'%')+'</div>'
+    if(item){
+     const tip=/снег|дождь/i.test(w.type)?'Сменные носки':w.feel<=-10?'Варежки':w.t<1?'Термос':'Вода'
+     const has=packDay.collect(rows).some(x=>x.name.toLowerCase()===tip.toLowerCase())
+     html+='<div class="wxTip">'+(has?'В списке сборов · '+tip:button('kit','＋ '+tip+' в сборы'))+'</div>'
+     box.dataset.tip=tip
+    }
+   }else html+='<div class="wxMsg">'+empty(data)+'</div>'
+   if(!item&&(data.rows||demo))html+='<div class="wxHours">'+hours.map(h=>{
+    const v=forecast(data,day*1440+h*60)
+    return button('h'+h,tm(h*60)+(v?compact(v):'—'),h===hour)
+   }).join('')+'</div>'
+   if(data.failed)html+=button('retry','Обновить прогноз')
+   box.innerHTML=html
+  }
+  function render(){
+   panel(top,null)
+   if(fold&&e)panel(trip,e)
+   rows.forEach((row,j)=>{
+    const loc=city(row),stop=stops[j]
+    if(!loc||!stop)return
+    const w=forecast(getData(loc),row.at)
+    let badge=stop.querySelector('.wxMini')
+    if(!badge){badge=document.createElement('span');badge.className='wxMini';stop.querySelector('.md-text').append(badge)}
+    badge.innerHTML=w?compact(w)+' '+esc(loc.name):''
+   })
+  }
+  for(const box of [top,trip])box.onclick=ev=>{
+   const action=ev.target.closest('[data-wx]')?.dataset.wx
+   if(!action)return
+   const item=box===top?null:e
+   if(action==='city')return choose(item)
+   if(action==='kit'){packDay.suggest(rows,box.dataset.tip);draw();return}
+   if(action==='retry'){memory.delete('data-'+city(item).id);draw();return}
+   if(action.startsWith('t'))phase=+action.slice(1)
+   else hour=+action.slice(1)
+   panel(box,item)
+   box.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  }
+  render()
+ }
+ return {mount}
+})()
+
 function pack(e,j){
  if(!e.kit.length)return ''
  const n=e.kit.filter((_,i)=>checked(e,i)).length,show=packing===e.id
@@ -15588,6 +15805,7 @@ function paint(){
  main.innerHTML='<div class="myDay"><div class="md-phone">'+heading+'<div class="md-inside">'+nav+(notice?'<div class="md-status">'+notice+'</div>':'')+(line?'<div class="md-box md-line">'+line+'</div>':'')+(demo?'<div class="md-end">Пример · 2 января 2027</div>':'')+'</div></div></div>'
  main.querySelector('.md-nav').insertAdjacentHTML('afterend',packDay.entry(rows))
  reminders.mount(rows)
+ weather.mount(rows)
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
