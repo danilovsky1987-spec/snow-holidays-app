@@ -387,6 +387,54 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .wxDialog [role=status]{margin:10px 0}
 #frost .wxDialog [role=status] button,#frost .wxDialog .wxClear{display:block;text-align:left;background:#fffefa;color:#15433e;margin:4px 0;width:100%}
 @media print{#frost .wxBox,#frost .wxMini,#frost .wxDialog{display:none!important}}
+#frost .myDay .md-phone .tkMain{padding:8px 12px;margin:8px 0;gap:8px;background:#fbe7c5;color:#65452b;font-weight:600;justify-content:center}
+#frost .myDay .md-phone .tkMain span{flex:1}
+#frost .tkMain small{font-size:12px}
+#frost dialog.tkDlg{width:min(440px,96vw);background:#f9f4e8;font:15px/1.32 -apple-system,system-ui,sans-serif;overflow-wrap:anywhere;overscroll-behavior:contain}
+#frost .tkDlg *{box-sizing:border-box}
+#frost .tkDlg button,#frost .tkDlg a{min-height:44px;border:0;background:none;color:#135747;display:flex;align-items:center;justify-content:center;font:600 15px/1.25 system-ui;text-align:center;gap:6px;padding:8px;border-radius:12px;width:100%;white-space:normal}
+#frost .tkDlg small{display:block;font:13px/1.35 system-ui;color:#526762}
+#frost .tkDlg .tkHead{display:flex;align-items:center;gap:11px;padding:11px 14px;background:#103b42;color:#fff8e5;font:23px Georgia;position:sticky;top:0;z-index:2}
+#frost .tkHead span{flex:1}
+#frost .tkHead small{color:#ffda8d}
+#frost .tkDlg .tkHead button{width:44px;color:#fff9e5;font-size:24px;background:#ffffff15}
+#frost .tkBody{padding:13px}
+#frost .tkTotal{display:flex;align-items:center;justify-content:space-between}
+#frost .tkTotal strong{font:26px Georgia}
+#frost .tkBar{height:6px;background:#e7dfcb;border-radius:8px;overflow:hidden;margin-top:9px}
+#frost .tkBar div{height:100%;background:#15614e}
+#frost .tkPaper{background:#fffefa;border:1px solid #e1dbcc;box-shadow:0 3px 0 #72592b14;margin:11px 0;border-radius:17px;overflow:hidden}
+#frost .tkDlg .tkRow{text-align:left;padding:12px;gap:10px;color:#17393d;border-radius:0}
+#frost .tkDlg .tkRow span{flex:1}
+#frost .tkRow .yi-art{width:44px;height:44px;border-radius:12px}
+#frost .tkRow+.tkRow,#frost .tkPaper .tkAdd{border-top:1px solid #ebe5d9}
+#frost .tkDlg .tkRow>small{background:#e4f2e7;color:#135747;font-weight:600;padding:6px 9px;border-radius:10px}
+#frost .tkDlg .tkRow>small.tkMissing{background:#ffebc6;color:#924616}
+#frost .tkDlg .tkGo,#frost .tkDlg .tkActive{background:#155746;color:white;text-decoration:none;margin:6px 0}
+#frost .tkDlg .tkActive small{color:#f8eac7}
+#frost .tkDlg .tkDel,#frost .tkDlg [role=alert]{color:#a4362b}
+#frost .tkDlg .tkState{font-size:13px;color:#496560}
+#frost .tkDlg h3{font:24px/1.2 Georgia;color:#143c40;margin:3px 0 6px}
+#frost .tkDlg .tkGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#frost .tkDlg label{display:block;min-width:0;font:14px system-ui}
+#frost .tkDlg :is(select,textarea){width:100%;min-height:46px;font:16px system-ui;background:white;border:1px solid #d5daca;border-radius:12px;padding:7px;color:#17393d}
+#frost .tkDlg form{margin:15px 0}
+#frost .tkDlg .tkSources label{position:relative;overflow:hidden;text-align:center;font-weight:600;background:#e0eee5;color:#104e42;border-radius:13px;padding:14px;margin:6px 0}
+#frost .tkSources input{position:absolute;opacity:0;inset:0;width:100%;height:100%}
+#frost .tkSources label:focus-within{outline:2px solid #12584a}
+#frost .tkSky{height:113px;position:relative;isolation:isolate;display:flex;align-items:center;color:#fff8e4;padding:14px}
+#frost .tkSky svg,#frost .tkSky:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#frost .tkSky:after{content:"";background:linear-gradient(90deg,#103640,#103640dd 33%,transparent 74%);z-index:-1}
+#frost .tkSky strong{display:block;font:32px Georgia}
+#frost .tkPad{padding:13px}
+#frost .tkTear{border-top:2px dashed #e3ddce;margin:0 7px}
+#frost .tkTabs{display:flex;gap:3px;padding:4px;flex-wrap:wrap}
+#frost .tkTabs button{flex:1 1 85px;flex-direction:column}
+#frost .tkFile button{display:block;padding:0;margin-top:9px}
+#frost .tkFile p{white-space:pre-wrap;user-select:text;padding:14px;background:#f6f2e5;border-radius:12px;font-size:18px}
+#frost .tkFile :is(img,svg){width:100%;max-height:240px;object-fit:contain;display:block;margin:auto}
+#frost .tkFile.tkLarge :is(img,svg){max-height:none}
+@media print{#frost .tkEntry,#frost .tkDlg{display:none!important}}
 
 #frost button.cloudMeter{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;position:relative;border:1px solid #c7d6cf;border-radius:14px;color:#16463f;background:#fffdf7;font-size:13px;font-weight:600;text-decoration:none;line-height:1.15}
 #frost .sample{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -14101,6 +14149,203 @@ return self.jsQR})();
   finally{busy=false;if(dialog.open)render()}
  }
 
+// Immutable attachments, one encrypted index and independent ciphertext chunks.
+// No attachment bytes or identifiers are added to the calendar snapshot.
+const tickets=(()=>{
+ const size=480000,limit=10*1024*1024
+ let db,session,busy=false,again=false,last=0
+ function database(){
+  if(!db)db=new Promise((ok,bad)=>{
+   const q=indexedDB.open('snow-wallet-v1',1)
+   q.onupgradeneeded=()=>q.result.createObjectStore('files')
+   q.onsuccess=()=>ok(q.result)
+   q.onerror=()=>bad(q.error)
+  }).catch(err=>{db=null;throw err})
+  return db
+ }
+ async function io(k,v){
+  const d=await database()
+  return new Promise((ok,bad)=>{
+   const tx=d.transaction('files',v===undefined?'readonly':'readwrite'),s=tx.objectStore('files')
+   const q=v===undefined?s.get(k):v===null?s.delete(k):s.put(v,k)
+   tx.oncomplete=()=>ok(q.result)
+   tx.onabort=()=>bad(tx.error)
+  })
+ }
+ function check(s){
+  if(s.r!==room||blocked||localStorage.getItem(ns)!==room.code)throw Error('changed')
+ }
+ async function node(s,name){
+  const a=await crypto.subtle.sign('HMAC',s.sign,utf.encode('wallet/'+name))
+  const id=Array.from(new Uint8Array(a),n=>n.toString(16).padStart(2,'0')).join('')
+  return {url:server+'/snow-holidays/snow27_'+id+'.json',aad:utf.encode('wallet/v1/'+id)}
+ }
+ async function seal(s,ref,bytes){
+  const iv=random(12)
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:ref.aad},s.key,bytes)
+  return {v:2,iv:encode(iv),data:encode(new Uint8Array(data))}
+ }
+ async function unseal(s,ref,box){
+  if(box?.v!==2||typeof box.data!=='string'||box.data.length>1200100)throw Error('invalid')
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv),additionalData:ref.aad},s.key,decode(box.data)))
+ }
+ const parse=bytes=>JSON.parse(text.decode(bytes))
+ const merge=(a,b)=>{
+  const out={...a}
+  for(const [id,x] of Object.entries(b)){
+   if(!/^[a-f0-9-]{36}$/.test(id)||!Number.isInteger(x.parts)||x.parts<0||x.parts>22)throw Error('invalid record')
+   if(!out[id]?.deleted||x.deleted&&x.parts===0)out[id]=x
+  }
+  return out
+ }
+ const emit=s=>{if(session===s&&room===s.r)window.dispatchEvent(new Event('snow-wallet'))}
+ async function read(s){
+  const box=await io(s.id)
+  return box?parse(await unseal(s,s.local,box)):{}
+ }
+ async function commit(s,edits){
+  const save=async()=>{
+   check(s)
+   const next=merge(await read(s),edits)
+   const box=await seal(s,s.local,utf.encode(json(next)))
+   check(s);await io(s.id,box);s.rows=next
+  }
+  if(navigator.locks)await navigator.locks.request(s.id,save)
+  else{const work=(s.queue||Promise.resolve()).then(save,save);s.queue=work;await work}
+ }
+ async function initialize(s){
+  const material=await crypto.subtle.importKey('raw',utf.encode(s.r.code),'HKDF',false,['deriveKey'])
+  const derive=(label,algo,uses)=>crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:utf.encode('snow-holidays-wallet/v1'),info:utf.encode(label)},material,algo,false,uses)
+  s.key=await derive('file',{name:'AES-GCM',length:256},['encrypt','decrypt'])
+  s.sign=await derive('address',{name:'HMAC',hash:'SHA-256'},['sign'])
+  s.index=await node(s,'index');s.local=await node(s,'local')
+  s.id=s.local.url.split('/').pop()
+  s.rows=await read(s)
+  for(const [id,x] of Object.entries(s.rows))if(!x.deleted&&(!x.parts||(await io(s.id+id))?.length===x.parts))s.ready.add(id)
+  check(s);s.status='На устройстве';emit(s)
+  return s
+ }
+ function active(){
+  if(!room)return null
+  if(!session||session.r!==room){
+   const s=session={r:room,rows:{},ready:new Set(),status:'Открываю…'}
+   s.init=initialize(s).catch(()=>{s.status='Не удалось открыть хранилище';emit(s);return null})
+   last=0
+  }
+  return session
+ }
+ function list(){
+  const s=active()
+  return !s?[]:Object.entries(s.rows).filter(([,x])=>!x.deleted).map(([id,x])=>({...x,id,ready:s.ready.has(id)}))
+ }
+ async function open(id){
+  const s=await active()?.init
+  check(s)
+  const x=s.rows[id],parts=await io(s.id+id)
+  if(!x||x.deleted||parts?.length!==x.parts)throw Error('not cached')
+  const bytes=[]
+  for(let j=0;j<x.parts;j++)bytes.push(await unseal(s,await node(s,id+'/'+j),parts[j]))
+  check(s)
+  return new Blob(bytes,{type:x.mime})
+ }
+ async function add(event,who,kind,file,note){
+  const s=await active()?.init
+  check(s)
+  if(!event||file?.size>limit)throw Error('invalid')
+  const id=crypto.randomUUID(),pieces=[]
+  if(file){
+   for(let i=0;i<file.size;i+=size){
+    const buffer=await file.slice(i,i+size).arrayBuffer()
+    pieces.push(await seal(s,await node(s,id+'/'+pieces.length),buffer))
+   }
+   check(s);await io(s.id+id,pieces)
+  }
+  const row={event,who,kind,note,parts:pieces.length,mime:file?.type||'',created:Date.now()}
+  try{await commit(s,{[id]:row})}catch(e){await io(s.id+id,null);throw e}
+  s.ready.add(id);changed(s)
+ }
+ async function remove(id){
+  const s=await active()?.init
+  check(s)
+  const x=s.rows[id];if(!x||x.deleted)return
+  await commit(s,{[id]:{deleted:true,parts:x.parts}})
+  s.ready.delete(id);await io(s.id+id,null);changed(s)
+ }
+ function changed(s){s.status='На устройстве · ждёт обмена';emit(s);sync(true)}
+ async function exchange(s){
+  check(s)
+  const {tag,box}=await request(s.index)
+  const remote=box===null?{}:parse(await unseal(s,s.index,box))
+  const local=await read(s),all=merge(local,remote)
+  const cleanup={}
+  for(const [id,x] of Object.entries(all)){
+   check(s)
+   if(x.deleted||!x.parts)continue
+   if(!remote[id]){
+    const pieces=await io(s.id+id)
+    if(pieces?.length!==x.parts)throw Error('missing file')
+    for(let j=0;j<x.parts;j++){
+     check(s)
+     const ref=await node(s,id+'/'+j),old=await request(ref)
+     if(old.box===null)await request(ref,old.tag,pieces[j])
+     else await unseal(s,ref,old.box)
+    }
+   }else if(!s.ready.has(id)){
+    const pieces=[]
+    for(let j=0;j<x.parts;j++){
+     check(s)
+     const ref=await node(s,id+'/'+j),part=(await request(ref)).box
+     await unseal(s,ref,part);pieces.push(part)
+    }
+    check(s);await io(s.id+id,pieces);s.ready.add(id)
+   }
+  }
+  check(s)
+  if(Object.keys(all).some(id=>!remote[id]||!!all[id].deleted!==!!remote[id].deleted||all[id].parts!==remote[id].parts)){
+   const bytes=utf.encode(json(all))
+   if(bytes.length>850000)throw Error('index full')
+   await request(s.index,tag,await seal(s,s.index,bytes))
+  }
+  await commit(s,all)
+  for(const [id,x] of Object.entries(s.rows)){
+   if(!x.deleted){if(!x.parts)s.ready.add(id);continue}
+   if(s.ready.delete(id))await io(s.id+id,null)
+   if(!all[id]?.deleted||!x.parts)continue
+   for(let j=0;j<x.parts;j++){
+    check(s)
+    const ref=await node(s,id+'/'+j),old=await request(ref)
+    if(old.box)await request(ref,old.tag,null)
+   }
+   cleanup[id]={deleted:true,parts:0}
+  }
+  if(Object.keys(cleanup).length){await commit(s,cleanup);again=true}
+ }
+ async function sync(force=false){
+  if(!room||blocked||demo||document.hidden)return
+  const s=await active().init
+  if(!s||room!==s.r)return
+  if(!navigator.onLine){s.status='Без сети · локальная копия';emit(s);return}
+  if(busy){if(force)again=true;return}
+  if(!force&&Date.now()-last<30000)return
+  busy=true;last=Date.now();s.status='Сверяю документы…';emit(s)
+  try{
+   await exchange(s)
+   s.status=again?'Завершаю обмен…':'Документы синхронизированы'
+  }catch(err){
+   if(err.retry)again=true
+   s.status='Обмен не завершён · повторить'
+  }finally{
+   busy=false;emit(s)
+   if(again){again=false;setTimeout(()=>sync(true),1500)}
+  }
+ }
+ window.addEventListener('online',()=>sync(true))
+ document.addEventListener('visibilitychange',()=>sync())
+ setInterval(()=>sync(),45000)
+ setTimeout(()=>sync(),2500)
+ return {list,open,add,remove,sync,get status(){return active()?.status||'Подключи календарь через облако'}}
+})()
+
 // Запланированная идея и событие используют один UUID. Дата берётся только из события.
 const ideaKey=ns+'-ideas';
 let ideas=[],ideaRaw=null,baseIdeas=[];
@@ -14499,7 +14744,7 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
+ return {tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -15768,6 +16013,205 @@ const weather=(()=>{
  return {mount}
 })()
 
+const wallet=(()=>{
+function illustration(e){
+ const c=e.pic===3
+return '<div class="tkSky"><svg aria-hidden="true" viewBox="0 0 360 114" preserveAspectRatio="none"><rect width="360" height="114" fill="'+(c?'#914439':'#426581')+'"/>'+snow(360,99)+moon(276,19,.74)+path('M0 91L102 28 161 72 236 31 300 92H360V114H0Z','#8baab5')+path('M204 49L236 31L263 57L238 42Z','#e8f6f6')+fir(331,90,1.13,true)+hut(185,89,.79,'#b24632')+fir(132,90,1.1,true)+path('M0 84Q146 110 360 83V114H0Z','#e4f2f1')+(e.pic===0||c?g(263,105,1,c?path('M21 -45C59 -56 43 -13 18 -16','none','#bb3b2d',7)+path('M-28 -46H26L19 -5Q-4 1 -22 -5Z','#be3b31')+star(-2,-26,1.4)+path('M-28 -46H26M-10 -52Q-17 -59 -10 -65M5 -52Q11 -58 6 -67','none','#fff2d7',4):path('M-22 -16v11M16 -16v11M-33 -6h56q10 0 10-8','none','#406378',3)+path('M-29 -60H1Q-2 -32 20 -30Q34 -29 30 -17H-29Z','#fffbea','#416176',2)+path('M-29 -60H1','none','#ca4832',7)+path('M-19 -49H3M-19 -40H8M-19 -31H18','none','#416176',2)):gift(258,105,1.65,'#c3412e'))+'</svg><div>'+label(e.t[0])+'<strong>'+tm(e.at)+'</strong>до '+when(e.end,e.t[0])+'</div></div>'
+}
+function sample(j){
+const finder=(x,y)=>g(x,y,1,'<rect width="7" height="7" rx=".6" fill="#103c3d"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3" fill="#103c3d"/>')
+return '<svg viewBox="-2 -2 29 29" role="img" aria-label="Декоративный образец, не билет"><rect x="-2" y="-2" width="29" height="29" fill="white"/>'+repeat(625,n=>{const x=n%25,y=Math.floor(n/25);return ((x<8||x>16)&&y<8||x<8&&y>16||Math.cos(n*53+j*133+x*y)<0)?'':'<rect x="'+x+'" y="'+y+'" width=".96" height=".96" rx=".2" fill="#103c3d"/>'})+finder(0,0)+finder(18,0)+finder(0,18)+'<rect x="2" y="10" width="21" height="5" rx="1" fill="#fff7dc"/><text x="12.5" y="13.6" text-anchor="middle" font-size="3" font-family="Arial" font-weight="bold" fill="#9d3326">ОБРАЗЕЦ</text></svg>'
+}
+
+ const api=cloud.tickets,people=['Я','Супруга','Сын','Все вместе']
+ const btn=(a,t,c='')=>'<button type="button" '+(a==='close'?'aria-label="Закрыть" ':a==='back'?'aria-label="Назад" ':'')+'data-tk="'+a+'" class="'+c+'">'+t+'</button>'
+ const pass='<svg aria-hidden="true" width="25" height="24" viewBox="0 0 28 24">'+path('M2 3H26V9Q20 12 26 15V21H2V15Q8 12 2 9Z','#ffda8b','#874431',1.4)+star(11,12,.8).replace('#ffdb85','#ac3529')+path('M18 4V7M18 10V14M18 17V20','none','#874431',1.5)+'</svg>'
+ let refresh=()=>{}
+ window.addEventListener('snow-wallet',()=>refresh())
+ function mount(rows){
+  const sampleMode=demo
+  const events=rows.map((e,j)=>({...e,uid:demo?'demo'+j:e.t[10]}))
+  const examples=events.flatMap(e=>e.pic===0?[0,1,2].map(who=>({who,kind:'Билет',event:e.uid,id:'x'+who,parts:who<2?1:0,ready:true})):e.pic===3?[{who:3,kind:'Бронь',event:e.uid,id:'c',note:'Столик на троих · ОБРАЗЕЦ',parts:0,ready:true}]:[])
+  let dlg,mode='list',item,record,large=false,url,viewId=0,working=false
+  const anchor=document.createElement('div')
+  anchor.className='tkEntry'
+  main.querySelector('.md-nav').after(anchor)
+  const fold=main.querySelector('.md-fold'),row=events.find(e=>e.id===expanded)
+  const inline=document.createElement('div')
+  inline.className='tkEntry'
+  if(row&&fold)fold.querySelector('.md-route').after(inline)
+  const docs=()=>sampleMode?examples:api.list()
+  const by=e=>docs().filter(x=>x.event===e.uid)
+  const ready=x=>x.ready&&(x.parts>0||!!x.note)
+  const count=a=>a.filter(ready).length+' из '+a.length
+  const owner=x=>x.kind+' · '+people[x.who]
+  const status=()=>sampleMode?'Пример · Только образцы':api.status
+  function renderEntry(){
+   if(!anchor.isConnected)return
+   const all=events.flatMap(by),a=row?by(row):[]
+   anchor.innerHTML=btn('list',pass+'<span>Билеты и брони</span><small>'+(all.length?count(all):'На день')+'</small>'+ico('right'),'tkMain')
+   if(row&&fold)inline.innerHTML=btn('direct',pass+(a.length?(a[0].kind==='Бронь'?'Открыть бронь':'Показать билеты'):'Добавить билет или бронь'),'tkMain')
+  }
+  function revoke(){if(url){URL.revokeObjectURL(url);url=null}}
+  function show(action){
+   if(dlg?.open)return
+   dlg=document.createElement('dialog')
+   dlg.className='navDialog tkDlg';dlg.setAttribute('aria-label','Билеты и бронирования')
+   host.append(dlg)
+   dlg.oncancel=ev=>{if(working)ev.preventDefault()}
+   dlg.onclose=()=>{viewId++;revoke();dlg.remove()}
+   dlg.onclick=click
+   dlg.onchange=onfile
+   dlg.onsubmit=ev=>{ev.preventDefault();store(null,dlg.querySelector('textarea').value.trim())}
+   if(action==='direct'&&row)choose(row)
+   else paint('list')
+   dlg.showModal()
+   if(!sampleMode)api.sync(true)
+  }
+  for(const el of [anchor,inline])el.onclick=ev=>{const b=ev.target.closest('[data-tk]');if(b)show(b.dataset.tk)}
+  function choose(e){
+   item=e
+   const a=by(e)
+   if(a.length)display(a.find(ready)||a[0])
+   else paint('add')
+  }
+  function display(x){record=x;large=false;paint('details')}
+  function list(){
+   const all=events.flatMap(by),n=all.filter(ready).length
+   let html='<div class="tkTotal"><b>Готово без сети</b><strong>'+count(all)+'</strong></div>'
+   if(!sampleMode)html+='<small>'+esc(status())+'</small>'
+   if(all.length)html+='<div class="tkBar"><div style="width:'+n*100/all.length+'%"></div></div>'
+   else html+='<small>Выбери мероприятие и добавь документы.</small>'
+   if(!events.length)html+='<p>На этот день нет мероприятий.</p>'
+   for(const [j,e] of events.entries()){
+    const a=by(e)
+    html+='<div class="tkPaper">'+btn('e'+j,(e.pic==null?pass:scene(e.pic,true))+'<span>'+esc(e.t[5])+'<small>'+tm(e.at)+(a.length?' · '+count(a):'')+'</small></span>'+ico('right'),'tkRow')
+    for(const x of a)html+=btn('v'+x.id,'<span>'+owner(x)+'</span><small class="'+(ready(x)?'':'tkMissing')+'">'+(ready(x)?'Открыть ›':x.parts?'Скачать':'＋ Добавить')+'</small>','tkRow')
+    html+=btn('a'+j,'＋ Билет или бронь','tkAdd')+'</div>'
+   }
+   if(!sampleMode){
+    const unused=docs().filter(x=>!plans.some(t=>t[10]===x.event))
+    if(unused.length)html+='<details><summary>Без мероприятия · '+unused.length+'</summary>'+unused.map(x=>btn('v'+x.id,owner(x)+' ›','tkRow')).join('')+'</details>'
+   }
+   return html
+  }
+  function form(fill){
+   if(sampleMode)return '<p>Это пример. Для своих файлов выйди из режима «Пример».</p>'+(fill?btn('example','Добавить образец','tkGo'):'')
+   if(!cloud.connected)return '<p>Сначала подключи семейный календарь через значок облака. Для шифрования нужен его код.</p>'
+   if(!item?.uid)return '<p>Сначала сохрани мероприятие в подключённом календаре.</p>'
+   return '<h3>'+esc(item.t[5])+'</h3>'+(fill?'<p>'+owner(record)+'</p>':'<div class="tkGrid"><label>Документ<select name="kind"><option>Билет</option><option>Бронь</option></select></label><label>Для кого<select name="person">'+people.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select></label></div>')+
+   '<div class="tkSources">'+[['Из фотографий','image/*'],['Файл PDF','application/pdf'],['Снять на камеру','image/*']].map(([name,m],i)=>'<label>'+name+'<input aria-label="'+name+'" type="file" accept="'+m+'" '+(i===2?'capture="environment"':'')+'></label>').join('')+'</div><small>До 10 МБ · Документ увидят все с кодом календаря.</small>'+
+   '<form><label>Или введи подтверждение<textarea required maxlength="600" placeholder="Номер брони, места или условия"></textarea></label><button class="tkGo" type="submit">Сохранить подтверждение</button></form>'+
+   (fill?'':btn('need','Добавить в список ожидания','tkAdd')+'<small>Отметь, чей документ ещё нужно получить.</small>')
+  }
+  function details(){
+   const x=record
+   const a=item?by(item):[x]
+   return '<div class="tkPaper">'+(!large&&item?illustration(item):'')+'<div class="tkPad"><h3>'+esc(item?.t[5]||'Без мероприятия')+'</h3><small>'+esc(item?.t[6]||'')+'</small></div><div class="tkTear"></div>'+
+    (a.length>1?'<div class="tkTabs">'+a.map((t,j)=>btn('v'+t.id,people[t.who]+'<small>'+t.kind+' '+(j+1)+'</small>',t.id===x.id?'tkActive':'')).join('')+'</div>':'')+
+    '<div class="tkPad"><b>'+owner(x)+'</b><div class="tkFile'+(large?' tkLarge':'')+'">'+(x.note?'<p>'+esc(x.note)+'</p>':!x.parts?btn('fill','＋ Добавить документ','tkGo'):!x.ready?btn('sync','Скачать для работы без сети','tkGo'):sampleMode?btn('zoom',sample(x.who)+'<small>Образец · Изменить размер</small>'):'Открываю…')+'</div></div></div>'+
+    (item?btn('more','＋ Ещё билет или бронь','tkAdd'):'')+(!sampleMode?btn('ask','Удалить документ','tkDel'):'')
+  }
+  async function preview(id){
+   try{
+    const blob=await api.open(record.id)
+    if(id!==viewId||!dlg.open)return
+    url=URL.createObjectURL(blob)
+    const box=dlg.querySelector('.tkFile')
+    if(blob.type==='application/pdf')box.innerHTML='<a class="tkGo" href="'+url+'" target="_blank" rel="noopener">Открыть PDF ↗</a><a href="'+url+'" download="ticket.pdf">Сохранить PDF на устройство</a>'
+    else{
+     box.innerHTML=btn('zoom','<img alt="Билет или подтверждение" src="'+url+'"><small>'+(large?'Уменьшить':'Увеличить фото')+'</small>')+'<a href="'+url+'" target="_blank" rel="noopener">Открыть оригинал ↗</a>'
+    }
+   }catch{if(id===viewId)dlg.querySelector('.tkFile').textContent='Не удалось прочитать документ. Проверь синхронизацию.'}
+  }
+  function paint(next){
+   revoke();mode=next;const id=++viewId
+   dlg.innerHTML='<div class="tkHead">'+(mode==='list'?pass:btn('back','←'))+'<span>'+(mode==='list'?'Билеты и брони':mode==='details'?'Кошелёк':'Документ')+'<small>'+label(day)+'</small></span>'+btn('close','×')+'</div><div class="tkBody">'+
+   (mode==='list'?list():mode==='details'?details():mode==='ask'?'<p>Удалить '+esc(owner(record))+' с этого устройства и из семейного календаря после синхронизации?</p>'+btn('delete','Да, удалить','tkDel')+btn('cancel','Отмена','tkGo'):form(mode==='fill'))+
+   '<div role="alert"></div>'+btn('sync',mode==='list'&&!sampleMode?'Обновить документы':esc(status()),'tkState')+'</div>'
+   dlg.scrollTop=0
+   if(mode==='details'&&!sampleMode&&record.parts&&record.ready)preview(id)
+  }
+  function fail(m){if(dlg.open)dlg.querySelector('[role=alert]').textContent=m}
+  async function store(file,note='',missing=false){
+   if(working||sampleMode||!item?.uid)return
+   if(!missing&&!file&&!note)return fail('Добавь файл или текст подтверждения.')
+   const old=mode==='fill'?record:null
+   const who=old?old.who:+dlg.querySelector('[name=person]').value
+   const kind=old?old.kind:dlg.querySelector('[name=kind]').value
+   working=true;fail('Сохраняю…')
+   try{
+    if(file){
+     if(!file.size||file.size>10485760)return fail('Нужен непустой файл до 10 МБ.')
+     const head=new Uint8Array(await file.slice(0,12).arrayBuffer())
+     if(String.fromCharCode(...head.slice(0,5))==='%PDF-')file=file.slice(0,file.size,'application/pdf')
+     else{
+      if(!/^image\/(png|jpeg|webp|gif|heic|heif|avif)$/i.test(file.type))return fail('Выбери фото или PDF.')
+      const img=new Image(),tmp=URL.createObjectURL(file)
+      try{img.src=tmp;await img.decode()}catch{return fail('Фото не читается. Выбери JPEG или PNG.')}finally{URL.revokeObjectURL(tmp)}
+     }
+    }
+    await api.add(item.uid,who,kind,file,note)
+    if(old)await api.remove(old.id)
+    if(dlg.open)paint('list')
+   }catch{fail('Не удалось сохранить. Проверь подключение календаря и память устройства.')}
+   finally{working=false}
+  }
+  function onfile(ev){const file=ev.target.files?.[0];if(file)store(file)}
+  async function click(ev){
+   const a=ev.target.closest('[data-tk]')?.dataset.tk
+   if(!a||working)return
+   if(a==='close')return dlg.close()
+   if(a==='back')return paint('list')
+   if(a==='cancel')return display(record)
+   if(a==='more')return paint('add')
+   if(a==='need')return store(null,'',true)
+   if(a==='fill'||a==='ask')return paint(a)
+   if(a==='zoom'){
+    large=!large
+    const box=dlg.querySelector('.tkFile')
+    box.classList.toggle('tkLarge',large)
+    if(!sampleMode)box.querySelector('small').textContent=large?'Уменьшить':'Увеличить фото'
+    box.scrollIntoView({block:'nearest'})
+    return
+   }
+   if(a==='sync'){if(!sampleMode)api.sync(true);return}
+   if(a==='example'){record.parts=1;renderEntry();display(record);return}
+   if(a==='delete'){
+    working=true
+    try{await api.remove(record.id);paint('list')}catch{fail('Не удалось удалить документ.')}finally{working=false}
+    return
+   }
+   if(a[0]==='v'){
+    const x=docs().find(t=>t.id===a.slice(1));if(!x)return paint('list')
+    item=events.find(e=>e.uid===x.event)
+    if(!x.parts&&!x.note&&item&&mode==='list'){record=x;return paint('fill')}
+    return display(x)
+   }
+   if(a[0]==='e')return choose(events[+a.slice(1)])
+   if(a[0]==='a'){item=events[+a.slice(1)];paint('add')}
+  }
+  refresh=()=>{
+   if(sampleMode||!anchor.isConnected)return
+   renderEntry()
+   if(!dlg?.open||working)return
+   if(mode==='list'){
+    const y=dlg.scrollTop;paint('list');dlg.scrollTop=y
+   }else{
+    dlg.querySelector('.tkState').textContent=status()
+    if(mode==='details'){
+     const x=docs().find(t=>t.id===record.id)
+     if(!x)paint('list')
+     else if(!record.ready&&x.ready)display(x)
+    }
+   }
+  }
+  renderEntry()
+  if(!demo)api.sync()
+ }
+ return {mount}
+})()
+
 function pack(e,j){
  if(!e.kit.length)return ''
  const n=e.kit.filter((_,i)=>checked(e,i)).length,show=packing===e.id
@@ -15806,6 +16250,7 @@ function paint(){
  main.querySelector('.md-nav').insertAdjacentHTML('afterend',packDay.entry(rows))
  reminders.mount(rows)
  weather.mount(rows)
+ wallet.mount(rows)
  const el=main.querySelector('.md-line')
  if(!el)return
  el.onclick=ev=>{
