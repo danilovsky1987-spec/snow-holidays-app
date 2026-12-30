@@ -1764,6 +1764,60 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .journal .jSend{background:#17574d;color:white}
 #frost .journal .jPic{display:grid;gap:8px;width:100%;height:auto;max-height:none;white-space:normal}
 
+#frost .fg{width:min(520px,96vw);max-height:94dvh;overscroll-behavior:contain;font:15px/1.38 system-ui;color:#143a3e;background:#faf6ec;--ivory:#faf6ec;overflow-wrap:anywhere}
+#frost .fg *{box-sizing:border-box}
+#frost .fg h2,#frost .fg h3{font:normal 23px/1.16 Georgia;margin:0;color:inherit}
+#frost .fg button{color:inherit;background:none;border:none;min-height:44px;font:inherit;padding:0;min-width:0;width:auto;display:block;cursor:pointer;border-radius:13px}
+#frost .fg .fgTop{position:relative;isolation:isolate;height:144px;background:linear-gradient(120deg,#0d343d,#1c5964);color:#fff7de;padding:15px;overflow:hidden}
+#frost .fg .fgTop svg{position:absolute;width:100%;height:72px;bottom:0;left:0;z-index:-1}
+#frost .fg .fgTop h2{font-size:clamp(23px,7vw,30px);margin:6px 0}
+#frost .fg .fgTop small{font-size:11px;color:#ffda90;letter-spacing:1.6px;font-weight:650}
+#frost .fg .fgTop span{font-size:13px;background:#103840c9;border-radius:9px;padding:3px 7px}
+#frost .fg button.fgClose{position:absolute;top:8px;right:8px;width:44px;font-size:24px;background:#ffffff22}
+#frost .fg .fgBody{padding:6px 14px 16px}
+#frost .fg .fgTabs,#frost .fg .fgRow,#frost .fg .fgTrip{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#frost .fg .fgTabs{background:#edeadd;border-radius:16px;padding:3px;gap:2px}
+#frost .fg .fgTabs button{flex:1;font-weight:600;font-size:14px}
+#frost .fg .fgTabs button[aria-pressed=true],#frost .fg .fgDates button[aria-pressed=true],#frost .fg button.fgArrow,#frost .fg button.fgLink{background:#14594e;color:#fffef6}
+#frost .fg button:is(.fgSwitch,.fgFav){font-size:14px;color:#205c53;font-weight:600}
+#frost .fg button.fgFav[aria-pressed=true]{color:#a6352b;background:#f9e2d7;padding:0 8px}
+#frost .fg .fgDates,#frost .fg .fgStrip{display:flex;position:relative;overflow-x:auto;gap:6px;padding:4px 1px;margin:0 0 10px}
+#frost .fg .fgDates button{flex:0 0 54px;background:#fffdf7;border:1px solid #e3dfce;font-size:13px;line-height:1.1;padding:4px 0 6px}
+#frost .fg .fgDates b{display:block;font:normal 22px Georgia}
+#frost .fg .fgTrip{width:100%;text-align:left}
+#frost .fg .fgTrip span,#frost .fg small{font-size:13px;color:#506966;flex:none}
+#frost .fg .fgTiles{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:90px 90px;gap:5px;margin-bottom:9px}
+#frost .fg .fgN1{grid-template-columns:1fr;grid-template-rows:195px}
+#frost .fg .fgN2{grid-template-columns:1fr 1fr;grid-template-rows:140px}
+#frost .fg .fgN3 button:first-child{grid-row:span 2}
+#frost .fg button:is(.fgShot,.fgCover),#frost .fg .fgStrip button{position:relative;overflow:hidden;background:#163e48;width:100%}
+#frost .fg button :is(img,svg){display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#frost .fg .fgShot i,#frost .fg .fgShot em{position:absolute;right:8px;top:7px;padding:3px 7px;background:#133339b3;color:#fff4da;border-radius:12px;font:600 16px system-ui}
+#frost .fg .fgShot em{inset:0;display:grid;place-items:center;font-size:22px;background:#0d293b73}
+#frost .fg button.fgCover{margin:12px 0;height:176px;border-radius:18px;box-shadow:0 3px #e3dfd1}
+#frost .fg .fgCover span{display:flex;flex-direction:column;justify-content:end;position:absolute;inset:0;text-align:left;padding:16px;color:#fffdf3;background:linear-gradient(transparent 10%,#092534ec)}
+#frost .fg .fgCover strong{font:normal 24px Georgia;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#frost .fg .fgCover small{color:#fff4c8;margin-top:4px}
+#frost .fg article{padding:9px;border-radius:18px;background:#fffefa;box-shadow:0 2px #dfdfd4;margin:10px 0}
+#frost .fg button.fgHero{height:clamp(180px,31dvh,320px)}
+#frost .fg button.fgHero img{object-fit:contain}
+#frost .fg button.fgHeart{color:#bf4435;flex:none;width:44px;font-size:28px}
+#frost .fg p{margin:5px;font:italic 17px/1.4 Georgia;white-space:pre-line}
+#frost .fg .fgStrip button{flex:0 0 55px;height:55px}
+#frost .fg .fgStrip button[aria-pressed=true]{outline:3px solid #125949;outline-offset:-3px;border:3px solid #fff}
+#frost .fg button.fgArrow{width:44px;border-radius:50%;font-size:24px}
+#frost .fg .fgFoot{display:block;margin-top:12px;text-align:center;font-size:12px}
+#frost .fg .fgEmpty{text-align:center;padding:12px}
+#frost .fg .fgEmpty svg{width:100%;border-radius:15px;margin-bottom:10px}
+#frost .fg button.fgLink{margin:14px auto;padding:8px 16px}
+#frost .fg.fgFull{width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;background:#10252e;color:#fff8e6;border-radius:0;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#frost .fgFull .fgStage{flex:1;min-height:130px;position:relative;touch-action:pan-y pinch-zoom}
+#frost .fgFull .fgStage :is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#frost .fgFull .fgCaption{max-height:25dvh;overflow:auto;text-align:center}
+#frost .fgFull button.fgHeart{color:#ffad90}
+#frost .fgFull .fgRow{width:min(100%,620px);margin:auto}
+#frost .fg .fgHero{touch-action:pan-y pinch-zoom}
+@media print{#frost .fg.fgFull{display:none}}
 #frost .trBin{background:#fbf7ed;max-height:92dvh;overflow:auto}
 #frost .trBin .jBody{padding-top:10px}
 #frost .trBin .jBody h3{margin:14px 0 7px}
@@ -17446,7 +17500,7 @@ const shopping=(()=>{
  const sample=[['Мандарины','2 кг',0,3],['Попкорн','2 пачки',0,3],['Какао','1 пачка',1,2],['Вода','3 бутылки',1,0],['Салфетки','1 уп.',2,0]]
  let example,mode=0,fold=false
  function entry(){return '<button type="button" class="shopOpen">🛒 Покупки</button>'}
- main.addEventListener('click',ev=>{if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen):not(.trashOpen)'))open()})
+ main.addEventListener('click',ev=>{if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen):not(.trashOpen):not(.familyOpen)'))open()})
  function open(){
   if(host.querySelector('.shopDlg'))return
   const mock=demo,events=[...items].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
@@ -17614,7 +17668,7 @@ const shopping=(()=>{
 
 const diary=(()=>{
  const sampleFacts=new Map()
- const entry=()=>'<button type="button" class="shopOpen diaryOpen">Дневник каникул</button><button type="button" class="shopOpen recapOpen">Итоги каникул</button>'+(demo?'':'<button type="button" class="shopOpen trashOpen">Корзина</button>')
+ const entry=()=>'<button type="button" class="shopOpen diaryOpen">Дневник каникул</button><button type="button" class="shopOpen familyOpen">Фотогалерея</button><button type="button" class="shopOpen recapOpen">Итоги каникул</button>'+(demo?'':'<button type="button" class="shopOpen trashOpen">Корзина</button>')
  let examples=[{id:'a',d:0,title:'Ёлка на площади',memo:'Загадали желания под бой курантов.',score:5,fav:true},{id:'b',d:2,title:'Семейный каток',memo:'Сын впервые проехал целый круг без моей руки. А потом позвал меня догонять!',score:5,fav:true},{id:'c',d:4,title:'Зимний лес',memo:'На тропинке нашли следы зайца.',score:4}]
  async function database(){
   return new Promise((ok,no)=>{
@@ -17779,6 +17833,7 @@ const diary=(()=>{
   finally{
    db?.close();syncing=false
    window.dispatchEvent(new Event('snow-diary-state'))
+   if(changed)window.dispatchEvent(new Event('snow-gallery-refresh'))
    await update(changed)
    if(changed&&view===8&&!host.querySelector('dialog[open]'))draw()
    if(retry){retry=false;schedule()}
@@ -18000,6 +18055,163 @@ const trash=(()=>{
  return {removeEvent,forget,capture}
 })()
 
+
+ // Read-only view of diary images. Individual hearts stay in this browser.
+main.addEventListener('click',e=>{if(e.target.closest('.familyOpen'))openFamily()})
+function openFamily(){
+ if(host.querySelector('.fg'))return
+ const dlg=document.createElement('dialog'),mock=demo,scope=net.scope
+ dlg.className='navDialog fg';dlg.setAttribute('aria-label','Фотогалерея каникул')
+ host.append(dlg);dlg.showModal()
+ const normal=s=>s.toLowerCase().trim().replaceAll('ё','е').replace(/\s+/g,' ')
+ const b=(id,html,cls='',pressed=null,alt='')=>'<button type="button" data-fg="'+id+'" class="'+cls+'"'+(pressed===null?'':' aria-pressed="'+pressed+'"')+(alt?' aria-label="'+esc(alt)+'"':'')+'>'+html+'</button>'
+ const close=b('close','×','fgClose',null,'Закрыть')
+ let mode=0,d=day,frames=[],groups=[],current=null,viewer=false,liked=false,personal=!scope&&!mock,waiting=0
+ let version=0,urls=[],message='',savedY=0,touch=null
+ const sourceKey=()=>key+'-photo-hearts-'+(personal?'private':scope)
+ const hearts=new Set()
+ const release=list=>list.forEach(u=>URL.revokeObjectURL(u))
+ function readHearts(){
+  if(mock)return
+  hearts.clear()
+  try{for(const id of JSON.parse(localStorage.getItem(sourceKey())||'[]'))hearts.add(id)}catch{}
+ }
+ async function load(){
+  const stamp=++version,created=[]
+  try{
+   let rows
+   if(mock)rows=examples
+   else{
+    const db=await database()
+    try{rows=visible(await run(db,'getAll')).filter(x=>personal?!x.scope:!!scope&&x.scope===scope)}finally{db.close()}
+   }
+   if(scope!==net.scope&&!mock){dlg.close();return}
+   const map=new Map(),all=[]
+   let pending=0
+   for(const x of rows.slice().sort((a,b)=>a.d-b.d||(a.created||0)-(b.created||0))){
+    if(!days[x.d])continue
+    const pics=photos(x)
+    if(!pics.length&&x.refs?.length)pending+=x.refs.length
+    if(mock&&!pics.length)pics.push('')
+    const name=normal(x.title),id=x.d+'|'+name
+    const event=items.find(t=>t[0]===x.d&&normal(t[5])===name)
+    for(const [i,src] of pics.entries()){
+     if(!dlg.open||stamp!==version)return
+     let url='',hash='demo'
+     if(src){
+      if(!jpeg(src))continue
+      const data=Uint8Array.from(atob(src.slice(src.indexOf(',')+1)),c=>c.charCodeAt(0))
+      hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('')
+      url=URL.createObjectURL(new Blob([data],{type:'image/jpeg'}));created.push(url)
+     }
+     if(!map.has(id))map.set(id,{id,d:x.d,title:x.title,time:event?.[1],frames:[]})
+     const g=map.get(id),frame={g,url,id:x.id+'-'+hash+'-'+pics.slice(0,i).filter(p=>p===src).length,memo:x.memo,idx:all.length}
+     all.push(frame);g.frames.push(frame)
+    }
+   }
+   if(!dlg.open||stamp!==version)return
+   release(urls);urls=created.splice(0);frames=all;waiting=pending
+   groups=[...map.values()].sort((a,b)=>a.d-b.d||(a.time??1500)-(b.time??1500))
+   current=frames.find(f=>f.id===current?.id)||null
+   if(!current)viewer=false
+   readHearts();render()
+  }catch{
+   if(dlg.open&&stamp===version)dlg.innerHTML=close+'<p>Не удалось открыть снимки. Проверь доступ к дневнику.</p>'
+  }finally{release(created)}
+ }
+ const likedFrames=g=>g.frames.filter(f=>!liked||hearts.has(f.id))
+ const groupsNow=()=>groups.filter(g=>likedFrames(g).length)
+ const media=f=>f.url?'<img src="'+f.url+'" alt="'+esc(f.g.title)+'" decoding="async">':art(f.g)
+ const shot=(f,cls='')=>b('image'+f.idx,media(f)+(hearts.has(f.id)?'<i>♥</i>':''),'fgShot '+cls,null,'Открыть фото · '+f.g.title)
+ const heart=f=>b('heart'+f.idx,hearts.has(f.id)?'♥':'♡','fgHeart',hearts.has(f.id),'Любимый кадр на этом устройстве')
+ const line=g=>label(g.d)+(g.time!=null?' · '+tm(g.time):'')
+ const row=html=>'<div class="fgRow">'+html+'</div>'
+ const arrows=(i,n)=>row(b('prev','‹','fgArrow',null,'Предыдущий снимок')+'<span>'+(i+1)+' из '+n+'</span>'+b('next','›','fgArrow',null,'Следующий снимок'))
+ function render(){
+  const active=groupsNow(),dates=[...new Set(active.map(g=>g.d))]
+  if(!dates.includes(d))d=dates[0]??day
+  const trips=active.filter(g=>g.d===d),a=trips.flatMap(likedFrames)
+  if(!a.includes(current))current=a[0]
+  if(!current)viewer=false
+  dlg.classList.toggle('fgFull',viewer)
+  const msg='<div role="status">'+esc(message)+'</div>'
+  if(viewer){
+   const f=current,album=likedFrames(f.g)
+   dlg.innerHTML=row(b('back','‹ Назад','fgBack')+'<span>'+line(f.g)+'</span>'+heart(f))+'<div class="fgStage">'+media(f)+'</div><div class="fgCaption"><h3>'+esc(f.g.title)+'</h3><p>'+esc(f.memo)+'</p></div>'+arrows(album.indexOf(f),album.length)+msg
+   return
+  }
+  let html='<div class="fgTop">'+sky+'<small>✦　СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Наши каникулы</h2><span>'+(mock?'Пример':personal?'Личные фото':'Семейные фото')+' · '+frames.length+'</span>'+close+'</div><div class="fgBody">'
+  html+='<div class="fgTabs">'+['По дням','Поездки','Истории'].map((s,i)=>b('mode'+i,s,'',mode===i)).join('')+'</div>'
+  html+=row(b('favs',(liked?'♥':'♡')+' Избранное · '+frames.filter(f=>hearts.has(f.id)).length,'fgFav',liked)+(scope&&!mock?b('source',personal?'К семейным':'Личные фото','fgSwitch'):''))
+  if(waiting)html+='<small>Ждём фото из дневника · '+waiting+'</small>'
+  if(dates.length){
+   html+='<div class="fgDates">'+dates.map(i=>b('day'+i,'<b>'+days[i].getUTCDate()+'</b>'+(i?'янв':'дек'),'',i===d)).join('')+'</div>'
+   html+=row('<h3>'+label(d)+'</h3><small>'+a.length+' фото</small>')
+   if(mode===0)for(const g of trips){
+    const photos=likedFrames(g)
+    html+=b('trip'+photos[0].idx,'<strong>'+esc(g.title)+'</strong><span>'+(g.time!=null?tm(g.time)+' · ':'')+photos.length+' фото　›</span>','fgTrip')
+    html+='<div class="fgTiles fgN'+Math.min(3,photos.length)+'">'+photos.slice(0,3).map((f,i)=>i===2&&photos.length>3?b('image'+f.idx,media(f)+'<em>+'+(photos.length-3)+'</em>','fgShot'):shot(f)).join('')+'</div>'
+   }
+   if(mode===1)for(const g of trips){
+    const photos=likedFrames(g)
+    html+=b('trip'+photos[0].idx,media(photos[0])+'<span><strong>'+esc(g.title)+'</strong><small>'+line(g)+' · '+photos.length+' фото　→</small></span>','fgCover')
+   }
+   if(mode===2){
+    const f=current
+    html+='<article>'+shot(f,'fgHero')+row('<h3>'+esc(f.g.title)+'</h3>'+heart(f))+(f.memo?'<p>'+esc(f.memo)+'</p>':'')+'</article>'
+    html+='<div class="fgStrip">'+a.map(x=>b('focus'+x.idx,media(x),'',x===f,'Выбрать фото · '+x.g.title)).join('')+'</div>'+arrows(a.indexOf(f),a.length)
+   }
+  }else html+='<div class="fgEmpty">'+scene(0)+'<h3>'+(liked?'Нет любимых кадров':'Пока нет снимков')+'</h3><p>'+(liked?'Отметь сердечком отдельное фото.':'Снимки из дневника появятся здесь автоматически.')+'</p>'+b( liked?'favs':'diary',liked?'Все фото':'Открыть дневник','fgLink')+'</div>'
+  dlg.innerHTML=html+msg+'<small class="fgFoot">'+(mock?'Пример · зимние иллюстрации':'Сердечки сохраняются на этом устройстве')+'</small></div>'
+  for(const el of dlg.querySelectorAll('.fgDates,.fgStrip')){
+   const focus=el.querySelector('[aria-pressed=true]')
+   if(focus)el.scrollLeft=focus.offsetLeft-(el.clientWidth-focus.clientWidth)/2
+  }
+ }
+ function move(step){
+  if(!current||(!viewer&&mode!==2))return
+  const seq=viewer?likedFrames(current.g):groupsNow().filter(g=>g.d===d).flatMap(likedFrames)
+  current=seq[(seq.indexOf(current)+step+seq.length)%seq.length];render()
+ }
+ function back(){viewer=false;render();dlg.scrollTop=savedY}
+ dlg.onclick=e=>{
+  const id=e.target.closest('[data-fg]')?.dataset.fg
+  if(!id)return
+  const i=Number(id.replace(/^\D+/,''));message=''
+  if(id==='close')return dlg.close()
+  if(id==='diary'){dlg.close();open();return}
+  if(id==='back')return back()
+  if(id==='next'||id==='prev')return move(id==='next'?1:-1)
+  if(id==='source'){personal=!personal;liked=false;current=null;dlg.innerHTML=close+'<p>Открываем альбом…</p>';load();return}
+  if(id.startsWith('day')){d=i;current=null}
+  if(id.startsWith('mode'))mode=i
+  if(id==='favs')liked=!liked
+  if(id.startsWith('trip')){mode=2;current=frames[i]}
+  if(id.startsWith('focus'))current=frames[i]
+  if(id.startsWith('image')){savedY=dlg.scrollTop;viewer=true;current=frames[i];dlg.scrollTop=0}
+  if(id.startsWith('heart')){
+   const f=frames[i],was=hearts.has(f.id)
+   if(was)hearts.delete(f.id);else hearts.add(f.id)
+   try{if(!mock)localStorage.setItem(sourceKey(),JSON.stringify([...hearts]))}
+   catch{message='Не удалось сохранить сердечко.';if(was)hearts.add(f.id);else hearts.delete(f.id)}
+  }
+  render()
+  if(id.startsWith('trip'))dlg.scrollTop=0
+ }
+ const keydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)&&(viewer||mode===2)){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}}
+ window.addEventListener('keydown',keydown)
+ dlg.oncancel=e=>{if(viewer){e.preventDefault();back()}}
+ dlg.ontouchstart=e=>{touch=e.touches.length===1&&e.target.closest('.fgStage,.fgHero')?e.touches[0]:null}
+ dlg.addEventListener('touchend',e=>{
+  if(!touch)return
+  const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY
+  touch=null
+  if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4){if(e.cancelable)e.preventDefault();move(x<0?1:-1)}
+ },{passive:false})
+ dlg.onclose=()=>{window.removeEventListener('keydown',keydown);version++;release(urls);window.removeEventListener('snow-gallery-refresh',load);dlg.remove()}
+ if(!mock)window.addEventListener('snow-gallery-refresh',load)
+ dlg.innerHTML=close+'<p>Открываем альбом…</p>';load()
+}
 
  const gallery=x=>photos(x).length?photos(x).map(photo=>art({...x,photo})).join(''):art(x)
  const art=x=>x.photo?'<img alt="Фото · '+esc(x.title)+'" src="'+esc(x.photo)+'">':scene(/каток|коньк|льд/i.test(x.title)?0:/санк|тюбинг|горк/i.test(x.title)?2:/какао|кофе|чай/i.test(x.title)?3:1)
