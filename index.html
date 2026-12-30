@@ -1728,6 +1728,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
  #snowBook .jPage>:is(img,svg){height:119mm}
  #snowBook .jCover div{background:#103840!important}
 }
+#frost .journal .jShare{display:flex;align-items:center;gap:10px;background:#e2f1e9;border-radius:14px;padding:12px;color:#144c43}
+#frost .journal .jShare input{width:22px;height:22px;min-height:0;accent-color:#16604e}
+#frost .journal .jState{display:grid;gap:7px;margin:10px 0}
+#frost .journal .jStatus{color:#13654d;font-weight:700}
+#frost .journal .jSend{background:#17574d;color:white}
+#frost .journal .jPic{display:grid;gap:8px;width:100%;height:auto;max-height:none;white-space:normal}
+
 #frost .snowArc{width:min(460px,95vw);font:15px/1.45 system-ui}
 #frost .snowArc header{padding:19px;background:linear-gradient(125deg,#103940,#1d6159);color:#ffdf99}
 #frost .snowArc h2{color:#fff8e5;font:26px Georgia;margin:6px 0}
@@ -16073,7 +16080,28 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {archivePlan:()=>snapshot(plans),unpack,snapshot,verify,shopSync,kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
+ const diaryNet={
+ get scope(){return room?.baseKey||''},
+ async node(scope,name,value,etag){
+  const guard=()=>{if(!room||!scope||room.baseKey!==scope||blocked||demo||localStorage.getItem(ns)!==room.code)throw Error()}
+  guard()
+  const r=await keys(room.code,'diary-v1/'+name+'/')
+  guard()
+  if(value!==undefined){
+   const raw=utf.encode(json(value)),iv=random(12)
+   if(!etag||raw.length>890000)throw Error()
+   const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:r.aad},r.aes,raw)
+   guard();return request(r,etag,{v:2,iv:encode(iv),data:encode(new Uint8Array(data))})
+  }
+  const {box,tag}=await request(r)
+  guard()
+  if(box===null)return {tag,value:null}
+  if(box.v!==2||box.data.length>1200100)throw Error()
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv),additionalData:r.aad},r.aes,decode(box.data))
+  return {tag,value:JSON.parse(text.decode(raw))}
+ }
+}
+return {diaryNet,archivePlan:()=>snapshot(plans),unpack,snapshot,verify,shopSync,kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -16929,6 +16957,7 @@ function albumHome(){
  diary.notes().then(rows=>{
   if(!box.isConnected)return
   rows.sort((a,b)=>Number(!!b.fav)-Number(!!a.fav)||Number(!!b.photo)-Number(!!a.photo)||a.d-b.d)
+  rows=rows.flatMap(x=>[x,...(x.more||[]).map(photo=>({...x,photo}))])
   let pos=0
   function show(){
    const x=rows[pos]
@@ -17443,7 +17472,137 @@ const diary=(()=>{
   })
  }
  const btn=(k,s,c='',attrs='')=>'<button type="button" data-j="'+k+'" class="'+c+'" '+attrs+'>'+s+'</button>'
- const art=x=>x.photo?'<img alt="Фото · '+esc(x.title)+'" src="'+x.photo+'">':scene(/каток|коньк|льд/i.test(x.title)?0:/санк|тюбинг|горк/i.test(x.title)?2:/какао|кофе|чай/i.test(x.title)?3:1)
+  const net=cloud.diaryNet
+ const photos=x=>[x.photo,...(x.more||[])].filter(Boolean)
+ const visible=rows=>rows.filter(x=>!x.deleted&&(!x.scope||x.scope===net.scope))
+ const jpeg=s=>typeof s==='string'&&/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(s)
+ const wifi=()=>navigator.connection?.type==='wifi'&&!navigator.connection.saveData
+ const uuid=()=>crypto.randomUUID()
+ let syncing=false,retry=false,alarm,info='',update=()=>{}
+ function schedule(){clearTimeout(alarm);alarm=setTimeout(sync,450)}
+ function modified(x,remove){
+  if(!x.scope)return x
+  if(x.scope!==net.scope)throw Error()
+  const rev=uuid()
+  if(remove)return {id:x.id,scope:x.scope,deleted:true,rev,base:x.base||'',pending:true}
+  return {...x,rev,pending:true}
+ }
+ function verifyRemote(a){
+  if(!Array.isArray(a)||new Set(a.map(x=>x.id)).size!==a.length)throw Error()
+  for(const x of a){
+   if(!/^[a-f0-9-]{36}$/.test(x.id)||!/^[a-f0-9-]{36}$/.test(x.rev))throw Error()
+   if(x.deleted)continue
+   if(!Number.isInteger(x.d)||!days[x.d]||typeof x.title!=='string'||typeof x.memo!=='string'||!Number.isInteger(x.score)||x.score<0||x.score>5||!Array.isArray(x.refs)||x.refs.length>12)throw Error()
+   for(const v of x.refs)if(!/^[a-f0-9-]{36}$/.test(v.id)||!Number.isInteger(v.n)||v.n<1||v.n>32)throw Error()
+  }
+ }
+ const meta=x=>x.deleted?{id:x.id,rev:x.rev,deleted:true}:{id:x.id,rev:x.rev,d:x.d,title:x.title,memo:x.memo,score:x.score,created:x.created,fav:!!x.fav,refs:x.refs||[]}
+ async function transfer(scope,x,send){
+  const imgs=photos(x),refs=x.refs.map(v=>({...v}))
+  for(const [i,v] of refs.entries()){
+   if(send&&v.ready||!send&&(!v.ready||imgs[i]))continue
+   let img=''
+   for(let k=0;k<v.n;k++){
+    const path=v.id+'/'+k
+    const {tag,value}=await net.node(scope,path)
+    if(send){
+     const piece=imgs[i].slice(k*540000,(k+1)*540000)
+     if(value===null)await net.node(scope,path,piece,tag)
+     else if(value!==piece)throw Error()
+    }else{
+     if(typeof value!=='string')throw Error()
+     img+=value
+    }
+   }
+   if(send)v.ready=true
+   else{if(!jpeg(img))throw Error();imgs[i]=img}
+  }
+  return {...x,refs,photo:imgs[0]||'',more:imgs.slice(1)}
+ }
+ async function sync(){
+  const scope=net.scope
+  if(!scope||demo||document.hidden||!navigator.onLine)return
+  if(syncing){retry=true;return}
+  syncing=true
+  let db,changed=false
+  try{
+   db=await database()
+   const {tag,value}=await net.node(scope,'index')
+   const remote=value===null?[]:value
+   verifyRemote(remote)
+   const map=new Map(remote.map(x=>[x.id,x]))
+   const all=await run(db,'getAll'),local=new Map(all.map(x=>[x.id,x]))
+   const updates=[]
+   async function put(x,prev){
+    if(net.scope!==scope)throw Error()
+    await new Promise((ok,no)=>{
+     const tx=db.transaction('notes','readwrite'),os=tx.objectStore('notes'),q=os.get(x.id)
+     q.onsuccess=()=>{
+      if(q.result?.rev!==prev?.rev||!!q.result?.pending!==!!prev?.pending||q.result?.scope!==prev?.scope){retry=true;return}
+      os.put(x);changed=true
+     }
+     tx.oncomplete=ok;tx.onabort=()=>no(tx.error)
+    })
+   }
+   for(const x of all){
+    if(x.scope!==scope)continue
+    const r=map.get(x.id)
+    if(x.pending){
+     if(r&&r.rev!==x.rev&&r.rev!==x.base){
+      if(!x.deleted&&!local.has(x.rev))await run(db,'put',{...x,id:x.rev,scope:'',pending:false,conflict:true})
+      continue
+     }
+     map.set(x.id,meta(x));updates.push(x)
+    }
+   }
+   if(updates.length){
+    const arr=[...map.values()];verifyRemote(arr)
+    await net.node(scope,'index',arr,tag)
+    for(const x of updates)await put({...x,pending:false,base:x.rev},x)
+    retry=true
+   }else{
+    for(const r of remote){
+     const x=local.get(r.id)
+     if(x&&x.scope!==scope)continue
+     if(!x||r.rev!==x.rev){
+      const next={...meta(r),base:r.rev,scope}
+      if(!r.deleted&&x?.photo&&r.refs.length&&r.refs.every((v,i)=>v.id===x.refs?.[i]?.id)){
+       next.photo=x.photo;next.more=(x.more||[]).slice(0,r.refs.length-1)
+      }
+      await put(next,x);retry=true;continue
+     }
+     if(r.deleted||!r.refs.length)continue
+     if(!x.photo&&r.refs.every(v=>v.ready))await put(await transfer(scope,x,false),x)
+     else if(x.photo&&r.refs.some(v=>!v.ready)&&(x.send||wifi())){
+      const sent=await transfer(scope,x,true)
+      await put({...sent,rev:uuid(),pending:true,send:false},x);retry=true
+     }
+    }
+   }
+   info=''
+  }catch(e){info='Не удалось завершить обмен. Повторю автоматически.';if(e.retry)retry=true}
+  finally{
+   db?.close();syncing=false
+   await update(changed)
+   if(changed&&view===8&&!host.querySelector('dialog[open]'))draw()
+   if(retry){retry=false;schedule()}
+  }
+ }
+ window.addEventListener('online',schedule)
+ window.addEventListener('offline',()=>update(false))
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()})
+ setTimeout(schedule,1800)
+ setInterval(()=>{if(net.scope&&!document.hidden)sync()},12000)
+ function refsFor(x){return photos(x).map(img=>({id:uuid(),n:Math.ceil(img.length/540000),ready:false}))}
+ function statusLine(x){
+  if(!x.scope)return '<small>'+(x.conflict?'Сохранена личная копия одновременной правки':'Только на этом устройстве')+'</small>'
+  const wait=x.refs?.some(v=>!v.ready)
+  const status=!navigator.onLine?'Без сети · сохранено здесь':info|| (x.pending?'Ожидает обмена':wait?x.photo?(x.send||wifi()?'Отправляю фото…':'Текст в семье · фото ждут отправки'):'Ждём фото с другого устройства':x.refs?.length&&!x.photo?'Получаю фото…':'✓ Синхронизировано')
+  return '<small class="jStatus">'+status+'</small>'+(wait&&x.photo&&!x.pending&&!x.send&&!wifi()?btn('sendPics','Отправить фото по текущей сети','jSend'):'')
+ }
+
+ const gallery=x=>photos(x).length?photos(x).map(photo=>art({...x,photo})).join(''):art(x)
+ const art=x=>x.photo?'<img alt="Фото · '+esc(x.title)+'" src="'+esc(x.photo)+'">':scene(/каток|коньк|льд/i.test(x.title)?0:/санк|тюбинг|горк/i.test(x.title)?2:/какао|кофе|чай/i.test(x.title)?3:1)
  const stars=x=>x.score?'★'.repeat(x.score)+'☆'.repeat(5-x.score):''
  const date=x=>label(x.d)+' '+(x.d?'2027':'2026')
  main.addEventListener('click',ev=>{if(ev.target.closest('.diaryOpen'))open();else if(ev.target.closest(".recapOpen"))open(true)})
@@ -17454,7 +17613,7 @@ const diary=(()=>{
   host.append(dlg);dlg.showModal()
   let db,rows=[],idx=0,mode=0,favs=false,draft=null,busy=false
   const close=btn('close','×','jClose','aria-label="Закрыть"')
-  dlg.onclose=()=>{db?.close();dlg.remove();if(view===8)draw()}
+  dlg.onclose=()=>{update=()=>{};db?.close();dlg.remove();if(view===8)draw()}
   dlg.oncancel=e=>{if(busy)e.preventDefault()}
   const selected=()=>rows.filter(x=>!favs||x.fav)
   const heart=(x,i)=>btn('heart'+i,x.fav?'♥':'♡','jHeart','aria-label="В избранное" aria-pressed="'+!!x.fav+'"')
@@ -17486,7 +17645,7 @@ const diary=(()=>{
    if(tab===0){
     s+='<div class="jTabs">'+btn('all','Все · '+rows.length,'','aria-pressed="'+!favs+'"')+btn('fav','♥ Любимые','' ,'aria-pressed="'+favs+'"')+'</div>'
     const x=photos[idx%photos.length]
-    if(x)s+='<article><div class="jNav">'+btn('prev','‹')+label(x.d)+btn('next','›')+'</div><div class="jPic">'+art(x)+'</div><h3>'+esc(x.title)+'</h3><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p></article>'
+    if(x)s+='<article><div class="jNav">'+btn('prev','‹')+label(x.d)+btn('next','›')+'</div><div class="jPic">'+gallery(x)+'</div><h3>'+esc(x.title)+'</h3><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p></article>'
     else s+='<p>'+(favs?'Выбери сердечком записи в дневнике.':'Добавь в дневник первое фото или историю.')+'</p>'
     s+=btn('add','＋ Добавить воспоминание')
    }
@@ -17501,7 +17660,7 @@ const diary=(()=>{
      const part=a.slice(offset,offset+5)
      s+='<div class="rcMap"><svg viewBox="0 0 330 175" aria-hidden="true"><path d="M0 64Q40 100 145 39T330 55V0H0Z" fill="#afd8e1"/><path d="M0 137Q150 177 330 100V175H0Z" fill="#fffdf3"/>'+[16,115,144,308,23,191,263].map((x,i)=>'<path transform="translate('+x+' '+[92,20,29,105,115,150,87][i]+')" d="M0 -17L-9 0H-5L-13 12H13L5 0H9Z" fill="#458172"/>').join('')+'<polyline fill="none" stroke="#44796d" stroke-width="3" stroke-dasharray="5 5" points="'+points.slice(0,part.length).join(' ')+'"/></svg>'+part.map((v,i)=>btn('stop'+(offset+i),offset+i+1,'','style="left:'+points[i][0]/3.3+'%;top:'+points[i][1]/1.75+'%" aria-label="'+esc(v[5])+'" aria-pressed="'+(v===t)+'"')).join('')+'</div><small>Схема поездок · по порядку</small>'
      const photo=rows.find(x=>x.d===t[0]&&x.title===t[5]&&x.photo)
-     s+='<article><div class="jPic">'+(photo?art(photo):scene(t[0]%3))+'</div><h3>'+esc(t[5])+'</h3>'+esc(t[6])+' · '+label(t[0])+'<p>'+esc(photo?.memo||'')+'</p></article><div class="rcTrail">'+a.map((v,i)=>btn('stop'+i,'<b>'+(i+1)+'</b><span>'+label(v[0])+' · '+esc(v[5])+'</span>','','aria-pressed="'+(v===t)+'"')).join('')+'</div>'
+     s+='<article><div class="jPic">'+(photo?gallery(photo):scene(t[0]%3))+'</div><h3>'+esc(t[5])+'</h3>'+esc(t[6])+' · '+label(t[0])+'<p>'+esc(photo?.memo||'')+'</p></article><div class="rcTrail">'+a.map((v,i)=>btn('stop'+i,'<b>'+(i+1)+'</b><span>'+label(v[0])+' · '+esc(v[5])+'</span>','','aria-pressed="'+(v===t)+'"')).join('')+'</div>'
     }
    }
    return s+(photos.length||events.length?btn('book','Фотокнига А4 · Предпросмотр','jMain'):'')
@@ -17515,7 +17674,7 @@ const diary=(()=>{
   }
   function pages(){
    if(mode===4&&!selected().length)return events.length?extra():''
-   const a=selected()
+   const a=selected().flatMap(x=>photos(x).length?photos(x).map((photo,i)=>({...x,photo,memo:i?'':x.memo})):x)
    return '<article class="jPage jCover"><div>'+sky+'<small>✦　СЕМЕЙНЫЙ АЛЬБОМ</small><h1>Снежные каникулы</h1><p>31 декабря 2026 — 11 января 2027</p></div>'+art(a.find(x=>x.photo)||a[0])+'<h2>'+(mock?'Пример':favs?'Любимые моменты':'Наши воспоминания')+'</h2></article>'+
     a.map((x,i)=>'<article class="jPage"><header>'+date(x)+'　✦　'+(i+1)+' / '+a.length+'</header>'+art(x)+'<h2>'+esc(x.title)+'</h2><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p></article>').join('')+(mode===4?extra():'')
   }
@@ -17523,38 +17682,50 @@ const diary=(()=>{
    const x=rows[idx],a=selected()
    let html=''
    if(draft){
-    html='<form><label>Дата<select name="d">'+days.map((_,j)=>'<option value="'+j+'" '+(j===draft.d?'selected':'')+'>'+label(j)+'</option>').join('')+'</select></label><label>Название<input name="title" maxlength="60" required list="journalEvents" placeholder="Например, семейный каток" value="'+esc(draft.title)+'"></label><datalist id="journalEvents"></datalist><div class="jPic">'+art(draft)+'</div><label class="jFile">＋ Выбрать фото<input type="file" accept="image/*"></label>'+btn('clear','Убрать фото','jClear')+'<div class="jStars">'+repeat(5,j=>btn('rate'+(j+1),'☆','','aria-label="'+(j+1)+' из 5"'))+'</div><label>Что запомнилось?<textarea name="memo" maxlength="350" rows="4">'+esc(draft.memo)+'</textarea></label><button type="submit" class="jMain">Сохранить</button>'+btn('cancel','Отмена')+(rows.some(y=>y.id===draft.id)?btn('delete','Удалить запись','jDelete'):'')+'</form>'
+    html='<form><label>Дата<select name="d">'+days.map((_,j)=>'<option value="'+j+'" '+(j===draft.d?'selected':'')+'>'+label(j)+'</option>').join('')+'</select></label><label>Название<input name="title" maxlength="60" required list="journalEvents" placeholder="Например, семейный каток" value="'+esc(draft.title)+'"></label><datalist id="journalEvents"></datalist><div class="jPic">'+art(draft)+'</div><label class="jFile">＋ Добавить фото · до 12<input type="file" multiple accept="image/*"></label>'+btn('clear','Убрать все фото','jClear')+(!mock&&net.scope?'<label class="jShare"><input type="checkbox" name="family" '+(draft.scope?'checked disabled':rows.some(y=>y.id===draft.id)?'':'checked')+'> Семейная запись</label><small>Видна всем с кодом календаря. Фото отправятся по Wi-Fi или по кнопке в открытке.</small>':'')+'<div class="jStars">'+repeat(5,j=>btn('rate'+(j+1),'☆','','aria-label="'+(j+1)+' из 5"'))+'</div><label>Что запомнилось?<textarea name="memo" maxlength="350" rows="4">'+esc(draft.memo)+'</textarea></label><button type="submit" class="jMain">Сохранить</button>'+btn('cancel','Отмена')+(rows.some(y=>y.id===draft.id)?btn('delete','Удалить запись','jDelete'):'')+'</form>'
    }else{
     html='<div class="jTabs">'+(summary?['Итоги','Фотокнига']:['Открытки','Лента','Альбом','Печать']).map((s,i)=>btn(summary?'rec'+i:'mode'+i,s,'','aria-pressed="'+(summary?mode===i+3:mode===i)+'"')).join('')+'</div>'
     if(summary){html+=mode===4?(selected().length||events.length?btn('print','Печатать А4 / PDF','jMain'):'<p>Добавь воспоминание или выбери все записи.</p>')+'<div class="jPreview">'+pages()+'</div>':recap()}else{
     if(mode>=2)html+='<div class="jTabs">'+btn('all','Все · '+rows.length,'','aria-pressed="'+!favs+'"')+btn('fav','♥ Любимые · '+rows.filter(y=>y.fav).length,'','aria-pressed="'+favs+'"')+'</div>'
     if(!rows.length)html+='<p>Сохрани первое воспоминание о каникулах.</p>'
-    else if(!mode)html+='<div class="jNav">'+btn('prev','‹','','aria-label="Предыдущая запись"')+'<b>'+label(x.d)+' · '+(idx+1)+' из '+rows.length+'</b>'+btn('next','›','','aria-label="Следующая запись"')+'</div><article>'+btn('edit'+idx,art(x),'jPic')+'<div class="jNav"><h3>'+esc(x.title)+'</h3>'+heart(x,idx)+'</div><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p>'+btn('edit'+idx,'Изменить запись')+'</article>'
+    else if(!mode)html+='<div class="jNav">'+btn('prev','‹','','aria-label="Предыдущая запись"')+'<b>'+label(x.d)+' · '+(idx+1)+' из '+rows.length+'</b>'+btn('next','›','','aria-label="Следующая запись"')+'</div><article>'+btn('edit'+idx,gallery(x),'jPic')+'<div class="jNav"><h3>'+esc(x.title)+'</h3>'+heart(x,idx)+'</div><strong>'+stars(x)+'</strong><p>'+esc(x.memo)+'</p><div class="jState">'+(mock?'':statusLine(x))+'</div>'+btn('edit'+idx,'Изменить запись')+'</article>'
     else if(mode===1)html+=rows.map((y,i)=>(y.d!==rows[i-1]?.d?'<h3>'+label(y.d)+'</h3>':'')+btn('view'+i,art(y)+'<span><b>'+esc(y.title)+'</b><strong>'+stars(y)+'</strong>'+esc(y.memo)+'</span>','jStory')).join('')
     else if(!a.length)html+='<p>Отметь любимые записи сердечком.</p>'
     else if(mode===2)html+='<div class="jGrid">'+a.map(y=>{const i=rows.indexOf(y);return '<article>'+btn('view'+i,art(y)+'<b>'+esc(y.title)+'</b>','jThumb')+'<div class="jNav">'+label(y.d)+heart(y,i)+'</div></article>'}).join('')+'</div>'
-    else html+=btn('print','Печатать А4 / PDF · стр. '+(a.length+1),'jMain')+'<div class="jPreview">'+pages()+'</div>'
+    else html+=btn('print','Печатать А4 / PDF · стр. '+(a.reduce((n,x)=>n+Math.max(1,photos(x).length),1)),'jMain')+'<div class="jPreview">'+pages()+'</div>'
     if(mode!==3||!rows.length)html+=btn('add','＋ Добавить воспоминание','jMain')
     }
    }
-   dlg.innerHTML='<div class="jHead">'+sky+'<small>✦ СНЕЖНЫЕ КАНИКУЛЫ</small><h2>'+(summary?'Итоги каникул':'Дневник каникул')+'</h2>'+close+'</div><div class="jBody">'+html+'<small>'+(mock?'Пример · до перезагрузки':'Только в этом браузере на ПК')+'</small><div role="alert"></div></div>'
+   dlg.innerHTML='<div class="jHead">'+sky+'<small>✦ СНЕЖНЫЕ КАНИКУЛЫ</small><h2>'+(summary?'Итоги каникул':'Дневник каникул')+'</h2>'+close+'</div><div class="jBody">'+html+'<small>'+(mock?'Пример · до перезагрузки':'Личные записи хранятся на этом устройстве')+'</small><div role="alert"></div></div>'
    if(draft){suggestions();rating();picture()}
   }
   function suggestions(){dlg.querySelector('datalist').innerHTML=items.filter(t=>t[0]===draft.d).map(t=>'<option value="'+esc(t[5])+'"></option>').join('')}
   function rating(){dlg.querySelectorAll('.jStars button').forEach((b,i)=>b.textContent=i<draft.score?'★':'☆')}
-  function picture(){dlg.querySelector('.jPic').innerHTML=art(draft);dlg.querySelector('.jClear').hidden=!draft.photo}
+  function picture(){dlg.querySelector('.jPic').innerHTML=draft.photo?photos(draft).map((photo,i)=>art({...draft,photo})+btn('drop'+i,'Убрать фото '+(i+1))).join(''):art(draft);dlg.querySelector('.jClear').hidden=!draft.photo}
   const error=s=>dlg.querySelector('[role=alert]').textContent=s
   async function change(x,remove=false){
    busy=true
    try{
-    if(!mock)await run(db,remove?'delete':'put',remove?x.id:x)
+    if(!mock){
+     const old=rows.find(y=>y.id===x.id)
+     x=modified(x,remove)
+     await new Promise((ok,no)=>{
+      const tx=db.transaction('notes','readwrite'),os=tx.objectStore('notes'),q=os.get(x.id)
+      q.onsuccess=()=>{
+       if(q.result?.rev!==old?.rev||!!q.result!==!!old){tx.abort();return}
+       if(remove&&!x.scope)os.delete(x.id);else os.put(x)
+      }
+      tx.oncomplete=ok;tx.onabort=()=>no(tx.error)
+     })
+     schedule()
+    }
     rows=rows.filter(y=>y.id!==x.id)
     if(!remove)rows.push(x)
     rows.sort((a,b)=>a.d-b.d||(a.created||0)-(b.created||0))
     if(mock)examples=rows
     idx=Math.max(0,rows.indexOf(x));if(draft)mode=summary?3:0
     draft=null;paint()
-   }catch{error('Не удалось сохранить. Проверь свободное место в браузере.')}
+   }catch{error('Запись изменилась или нет места. Открой дневник заново и проверь запись.')}
    finally{busy=false}
   }
   dlg.onchange=async ev=>{
@@ -17564,11 +17735,18 @@ const diary=(()=>{
    if(!f.files?.length||busy)return
    busy=true;error('Подготавливаю фото…')
    try{
-    const img=await createImageBitmap(f.files[0])
+    const pics=photos(draft)
+    if(pics.length+f.files.length>12)return error('В одной записи помещается до 12 фото.')
+    for(const file of Array.from(f.files)){
+    const img=await createImageBitmap(file)
     const c=document.createElement('canvas'),scale=Math.min(1,2400/Math.max(img.width,img.height))
     c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale))
     const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()
-    draft.photo=c.toDataURL('image/jpeg',.93);picture();error('')
+    const src=c.toDataURL('image/jpeg',.93);c.width=c.height=0
+    if(!jpeg(src)||src.length>32*540000)throw Error()
+    pics.push(src)
+    }
+    draft.photo=pics[0];draft.more=pics.slice(1);draft.dirtyPics=true;picture();error('')
    }catch{error('Не удалось прочитать фото. Попробуй JPEG или PNG.')}
    finally{busy=false;f.value=''}
   }
@@ -17576,12 +17754,28 @@ const diary=(()=>{
    ev.preventDefault();if(busy)return
    const f=new FormData(ev.target),title=f.get('title').trim()
    if(!title)return error('Добавь название.')
-   change({...draft,title,memo:f.get('memo').trim()})
+   const {dirtyPics,...x}=draft
+   if(!mock&&(x.scope||f.has('family'))){
+    if(!/^[a-f0-9-]{36}$/.test(x.id))return error('Для обмена создай новую запись.')
+    if(!net.scope||x.scope&&x.scope!==net.scope)return error('Проверь подключение календаря.')
+    if(dirtyPics||!x.scope){
+     if(x.scope&&x.refs.length&&!rows.find(y=>y.id===x.id)?.photo)return error('Дождись получения фото и открой запись заново.')
+     x.refs=refsFor(x);x.send=false
+    }
+    x.scope=net.scope
+   }
+   change({...x,title,memo:f.get('memo').trim()})
   }
   dlg.onclick=async ev=>{
    const k=ev.target.closest('[data-j]')?.dataset.j
    if(!k||busy)return
    const i=+k.replace(/^\D+/,'')
+   if(k==='sendPics'){
+    const x=rows[idx]
+    if(!navigator.onLine)return error('Сначала подключись к сети.')
+    if(!x.pending)return change({...x,send:true})
+    return
+   }
    if(k==='close')return dlg.close()
    if(summary&&!draft&&k!=='print'&&k!=='add'){
     if(k.startsWith('mark')){const t=events[Math.floor(i/2)],v=i%2+1;return record(t,{status:facts(t).status===v?0:v})}
@@ -17601,13 +17795,13 @@ const diary=(()=>{
     finally{book.remove();busy=false}
     return
    }
-   if(k==='delete'){if(confirm('Удалить запись вместе с фотографией?'))await change(draft,true);return}
-   if(k==='clear'){draft.photo='';picture();return}
+   if(k==='delete'){if(confirm(draft.scope?'Удалить запись и фото у всей семьи?':'Удалить запись вместе с фотографиями?'))await change(draft,true);return}
+   if(k==='clear'||k.startsWith('drop')){const a=k==='clear'?[]:photos(draft).filter((_,j)=>j!==i);draft.photo=a[0]||'';draft.more=a.slice(1);draft.dirtyPics=true;picture();return}
    if(k.startsWith('rate')){draft.score=draft.score===i?0:i;rating();return}
    if(k.startsWith('heart'))return change({...rows[i],fav:!rows[i].fav})
    if(k==='add')draft={id:crypto.randomUUID(),created:Date.now(),d:day,title:'',memo:'',score:0,fav:false}
    if(k.startsWith('edit'))draft={...rows[i]}
-   if(k==='cancel')draft=null
+   if(k==='cancel'){draft=null;schedule()}
    if(k.startsWith('mode'))mode=i
    if(k.startsWith('view')){idx=i;mode=0}
    if(k==='next'||k==='prev')idx=(idx+rows.length+(k==='next'?1:-1))%rows.length
@@ -17616,11 +17810,29 @@ const diary=(()=>{
   }
   try{
    if(mock)rows=examples
-   else{db=await database();rows=await run(db,'getAll');rows.sort((a,b)=>a.d-b.d||a.created-b.created)}
+   else{
+    db=await database()
+    const read=async()=>visible(await run(db,'getAll')).sort((a,b)=>a.d-b.d||a.created-b.created)
+    rows=await read()
+    let refresh=false
+    update=async changed=>{
+     refresh=refresh||changed
+     if(draft||busy||!dlg.open)return
+     if(refresh){
+      const next=await read()
+      if(draft||busy||!dlg.open)return
+      const id=rows[idx]?.id
+      rows=next;idx=Math.max(0,rows.findIndex(x=>x.id===id))
+      refresh=false
+      const top=dlg.scrollTop;paint();dlg.scrollTop=top
+     }else if(rows[idx]&&dlg.querySelector('.jState'))dlg.querySelector('.jState').innerHTML=statusLine(rows[idx])
+    }
+    schedule()
+   }
    idx=Math.max(0,rows.findIndex(x=>x.d===day));if(summary){mode=book?4:3;idx=0;dlg.setAttribute('aria-label','Итоги каникул')}paint()
   }catch{dlg.innerHTML=close+'Дневник недоступен. Проверь разрешение на хранение данных в браузере.'}
  }
- return {entry,book:()=>open(true,true),async notes(){const db=await database();try{return await run(db,'getAll')}finally{db.close()}}}
+ return {entry,book:()=>open(true,true),async notes(){const db=await database();try{return visible(await run(db,'getAll')).map(({id,d,title,memo,score,fav,created,photo,more})=>({id,d,title,memo,score,fav,created,photo,more}))}finally{db.close()}}}
 })()
 
 const archive=(()=>{
@@ -17757,7 +17969,10 @@ const archive=(()=>{
   if(x.format!==1||!Array.isArray(x.kit)||x.kit.length!==12||!x.kit.every(Array.isArray)||![x.notes,x.docs,x.shopping].every(Array.isArray))throw Error()
   cloud.unpack(x.plan)
   checkExtras(x)
-  for(const y of x.notes)if(y.photo&&!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(y.photo))throw Error()
+  for(const y of x.notes){
+   if('scope' in y||'pending' in y||'refs' in y||y.more!==undefined&&(!Array.isArray(y.more)||y.more.length>11))throw Error()
+   for(const photo of [y.photo,...(y.more||[])])if(photo&&(typeof photo!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(photo)))throw Error()
+  }
   for(const y of x.docs)if(y.file&&!/^data:(application\/pdf|image\/(png|jpeg|webp|gif|avif|heic|heif));base64,[A-Za-z0-9+/]+=*$/.test(y.file))throw Error()
   return x
  }
@@ -17805,7 +18020,7 @@ const archive=(()=>{
   dlg.oncancel=e=>{if(locked)e.preventDefault()}
   function paint(){
    const missing=data.docs.filter(x=>x.parts&&!x.file||!x.parts&&!x.note).length
-   const counts=[['Мероприятия',data.plan.events.length],['Идеи',data.plan.ideas?.length||0],['Бюджет',data.plan.limit?data.plan.limit+' ₽':'без лимита'],['Вещи на все дни',data.kit.flat().length],['Билеты и брони',data.docs.length],['Покупки',data.shopping.length],['Дневник · фото',data.notes.length+' · '+data.notes.filter(x=>x.photo).length]]
+   const counts=[['Мероприятия',data.plan.events.length],['Идеи',data.plan.ideas?.length||0],['Бюджет',data.plan.limit?data.plan.limit+' ₽':'без лимита'],['Вещи на все дни',data.kit.flat().length],['Билеты и брони',data.docs.length],['Покупки',data.shopping.length],['Дневник · фото',data.notes.length+' · '+data.notes.reduce((n,x)=>n+Number(!!x.photo)+(x.more||[]).length,0)]]
    counts.push(['Картинки дней',data.cards?.filter(n=>n>=0).length??'нет в архиве'],['Итоги · отметки и расходы',data.facts?.length??'нет в архиве'])
    q('.arcContent').innerHTML=versionsUI()+'<b>'+(preview?'Проверка архива · без замены данных':phone?'ПК + файл iPhone':'Данные этого браузера')+'</b><section>'+counts.map(([s,n])=>'<div>'+s+'<b>'+n+'</b></div>').join('')+'</section>'+
     (missing?'<p>Нет файла или текста брони у записей — '+missing+'. Открой их на ПК и создай копию заново.</p>':'')+
@@ -17847,7 +18062,7 @@ const archive=(()=>{
    const section=(s,h)=>'<details><summary>'+s+'</summary>'+h+'</details>'
    return Object.entries(names).map(([k,v])=>button(k,v)).join('')+section('Планы и идеи',data.plan.events.map(t=>line(label(t[0])+' · '+tm(t[1])+' '+t[5])).join('')+button('plans','Извлечь планы для календаря (.json)')+'<small>Без шифрования. Загрузка в пустой календарь через меню облака.</small>')+
     section('Сборы и покупки',data.kit.map((a,d)=>a.map(x=>line(label(d)+' · '+(x.done?'✓ ':'○ ')+x.name+' '+x.owner)).join('')).join('')+data.shopping.map(x=>line((x.done?'✓ ':'○ ')+x.name+' '+x.qty)).join(''))+
-    section('Дневник',data.notes.map((x,i)=>line(label(x.d)+' · '+x.title+' · '+x.memo)+(x.photo?button('photo'+i,'Извлечь снимок '+(i+1)):'')).join(''))+
+    section('Дневник',data.notes.map((x,i)=>line(label(x.d)+' · '+x.title+' · '+x.memo)+[x.photo,...(x.more||[])].map((v,j)=>v?button('photo'+i+(j?'_'+j:''),'Извлечь снимок '+(j+1)):'').join('')).join(''))+
     section('Билеты и брони',data.docs.map((x,i)=>line(x.kind+' '+(x.note||''))+(x.file?button('doc'+i,'Извлечь файл '+(i+1)):'')).join(''))+
     button('extract','Извлечь все данные в открытый JSON')
   }
@@ -17890,8 +18105,8 @@ const archive=(()=>{
     return
    }
    if(/^(doc|photo)/.test(a)){
-    const i=+a.replace(/^\D+/,'')
-    const u=a.startsWith('doc')?data.docs[i].file:data.notes[i].photo
+    const [i,j=0]=a.replace(/^\D+/,'').split('_').map(Number)
+    const u=a.startsWith('doc')?data.docs[i].file:[data.notes[i].photo,...(data.notes[i].more||[])][j]
     const link=document.createElement('a');link.href=u;link.download='Каникулы-'+a+'.'+u.split('/')[1].split(';')[0];link.click();return
    }
    const password=q('[name=pw]')?.value
