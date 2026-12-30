@@ -1764,6 +1764,33 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .journal .jSend{background:#17574d;color:white}
 #frost .journal .jPic{display:grid;gap:8px;width:100%;height:auto;max-height:none;white-space:normal}
 
+#frost .trBin{background:#fbf7ed;max-height:92dvh;overflow:auto}
+#frost .trBin .jBody{padding-top:10px}
+#frost .trBin .jBody h3{margin:14px 0 7px}
+#frost .trBin .jBody article{padding:3px 10px}
+#frost .trBin .trPick{display:flex;align-items:center;gap:9px;text-align:left;padding:9px 0;border-radius:0}
+#frost .trBin .trPick+.trPick{border-top:1px solid #e4dfd3}
+#frost .trBin .jBody button.trPick[aria-pressed=true]:not(.jHeart){background:#e2f3ea;color:#154f44;border-radius:12px}
+#frost .trBin .jBody article:not(.trGrid) .trPick{padding:10px 7px;margin:5px 0}
+#frost .trBin .jBody .trPick b{font-weight:600;font-size:15px}
+#frost .trBin .jBody .trPick small{font-size:13px;margin-top:3px}
+#frost .trBin .jHead h2{font-size:28px}
+#frost .trBin .trPick :is(img,svg){height:58px;width:60px;object-fit:cover;flex:none;border-radius:11px}
+#frost .trBin .trPick span{flex:1;min-width:0}
+#frost .trBin .trPick small{display:block;font-size:12px;font-weight:400}
+#frost .trBin .trPick i{display:grid;place-items:center;flex:none;width:25px;height:25px;background:#fffdf6;border-radius:50%;border:1px solid #9daea1;color:#fff;font:700 16px system-ui}
+#frost .trBin .trPick[aria-pressed=true] i{background:#17654f}
+#frost .trBin .jBody .trGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:8px}
+#frost .trBin .trGrid .trPick{display:block;position:relative;border:none;padding:0;border-radius:12px;overflow:hidden}
+#frost .trBin .trGrid img{width:100%;height:116px}
+#frost .trBin .trGrid i{position:absolute;right:6px;top:6px}
+#frost .trBin .trGrid span{display:block;padding:6px;font-size:14px}
+#frost .trBin .trAll{text-align:right;color:#12604e;font-weight:600}
+#frost .trBin .trSuccess{background:#ddf0e6;padding:13px;border-radius:13px;color:#155c46}
+#frost .trBin .trFoot{position:sticky;bottom:0;background:#fbf7ed;padding:6px 0;z-index:1}
+#frost .trBin .trWarn,#frost .trBin [role=alert]{color:#993d20}
+#frost .trBin button:disabled{opacity:.5}
+#frost .trBin select{width:100%;min-height:46px;padding:7px;font-size:16px;background:#fffef9;border:1px solid #cad8cf;border-radius:12px;color:inherit}
 #frost .snowArc{width:min(460px,95vw);font:15px/1.45 system-ui}
 #frost .snowArc header{padding:19px;background:linear-gradient(125deg,#103940,#1d6159);color:#ffdf99}
 #frost .snowArc h2{color:#fff8e5;font:26px Georgia;margin:6px 0}
@@ -17419,7 +17446,7 @@ const shopping=(()=>{
  const sample=[['Мандарины','2 кг',0,3],['Попкорн','2 пачки',0,3],['Какао','1 пачка',1,2],['Вода','3 бутылки',1,0],['Салфетки','1 уп.',2,0]]
  let example,mode=0,fold=false
  function entry(){return '<button type="button" class="shopOpen">🛒 Покупки</button>'}
- main.addEventListener('click',ev=>{if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen)'))open()})
+ main.addEventListener('click',ev=>{if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen):not(.trashOpen)'))open()})
  function open(){
   if(host.querySelector('.shopDlg'))return
   const mock=demo,events=[...items].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
@@ -17587,7 +17614,7 @@ const shopping=(()=>{
 
 const diary=(()=>{
  const sampleFacts=new Map()
- const entry=()=>'<button type="button" class="shopOpen diaryOpen">Дневник каникул</button><button type="button" class="shopOpen recapOpen">Итоги каникул</button>'
+ const entry=()=>'<button type="button" class="shopOpen diaryOpen">Дневник каникул</button><button type="button" class="shopOpen recapOpen">Итоги каникул</button>'+(demo?'':'<button type="button" class="shopOpen trashOpen">Корзина</button>')
  let examples=[{id:'a',d:0,title:'Ёлка на площади',memo:'Загадали желания под бой курантов.',score:5,fav:true},{id:'b',d:2,title:'Семейный каток',memo:'Сын впервые проехал целый круг без моей руки. А потом позвал меня догонять!',score:5,fav:true},{id:'c',d:4,title:'Зимний лес',memo:'На тропинке нашли следы зайца.',score:4}]
  async function database(){
   return new Promise((ok,no)=>{
@@ -17770,6 +17797,210 @@ const diary=(()=>{
   return '<small class="jStatus">'+status+'</small>'+(wait&&x.photo&&!x.pending&&!x.send&&!wifi()?btn('sendPics','Отправить фото по текущей сети','jSend'):'')
  }
 
+ // Only this browser keeps the recycle bin. Diary snapshots have no sync scope.
+const trash=(()=>{
+ const life=30*86400000,slot=key+'-trash-events-v1'
+ const fresh=x=>Number.isFinite(x.at)&&x.at+life>Date.now()
+ const store=a=>localStorage.setItem(slot,JSON.stringify(a))
+ function events(){
+  const all=JSON.parse(localStorage.getItem(slot)||'[]')
+  const a=all.filter(fresh)
+  if(a.length!==all.length)store(a)
+  return a
+ }
+ function forget(t){
+  if(!demo)try{store(events().filter(x=>x.scope!==net.scope||x.t[10]!==t[10]))}catch{}
+ }
+ function removeEvent(i){
+  const next=items.filter((_,j)=>j!==i)
+  if(demo)return commit(next)
+  try{
+   const t=items[i],a=events()
+   if(blocked||localStorage.getItem(key)!==stored)throw Error()
+   store([...a.filter(x=>x.scope!==net.scope||x.t[10]!==t[10]),{id:uuid(),scope:net.scope,t,at:Date.now()}])
+   if(commit(next))return true
+   store(a)
+  }catch{msg='Не удалось сохранить в корзине. Событие осталось в расписании.'}
+  return false
+ }
+ function capture(os,old,next,remove){
+  if(!old||old.deleted)return
+  const keep=remove?[]:photos(next)
+  const lost=photos(old).filter(src=>{
+   const i=keep.indexOf(src)
+   if(i<0)return true
+   keep.splice(i,1);return false
+  })
+  if(!lost.length&&!remove)return
+  const {id,d,title,memo,score,fav,created,scope}=old
+  const note={id,d,title,memo,score,fav,created,scope}
+  for(const src of lost.length?lost:['']){
+   os.add({id:'bin-'+uuid(),deleted:true,bin:true,note,src,at:Date.now()})
+  }
+ }
+ function transact(db,fn){
+  return new Promise((ok,no)=>{
+   const tx=db.transaction('notes','readwrite'),os=tx.objectStore('notes')
+   let failure
+   const abort=e=>{failure=e;tx.abort()}
+   tx.oncomplete=ok;tx.onabort=()=>no(failure||Error())
+   fn(os,abort)
+  })
+ }
+ async function purge(){
+  let db
+  try{
+   events()
+   db=await database()
+   await transact(db,os=>{
+    const q=os.openCursor(IDBKeyRange.bound('bin-','bin-~'))
+    q.onsuccess=()=>{const c=q.result;if(!c)return;if(c.value.bin&&!fresh(c.value))c.delete();c.continue()}
+   })
+  }catch{}finally{db?.close()}
+ }
+ setTimeout(purge,3500);setInterval(purge,3600000)
+ function restoreNotes(db,rows){
+  return transact(db,(os,abort)=>{
+   const grouped=new Map()
+   for(const row of rows){
+    const q=os.get(row.id)
+    q.onsuccess=()=>{
+     if(!q.result?.bin||!fresh(q.result)){abort(Error('Корзина изменилась. Открой её заново.'));return}
+     os.delete(row.id)
+    }
+    if(!grouped.has(row.note.id))grouped.set(row.note.id,[])
+    grouped.get(row.note.id).push(row)
+   }
+   for(const [id,group] of grouped){
+    const q=os.get(id)
+    q.onsuccess=()=>{
+     try{
+      const old=q.result,meta=group[0].note,scope=meta.scope||''
+      if(scope&&scope!==net.scope||old&&(old.scope||'')!==scope||group.some(x=>(x.note.scope||'')!==scope))throw Error('Доступ к записи изменился. Проверь календарь.')
+      const live=old&&!old.deleted
+      const x=live?{...old}:{...meta,base:old?.base||''}
+      if(live&&x.refs?.length&&!x.photo)throw Error('Дождись загрузки остальных фото в дневнике.')
+      const pics=live?photos(old):[]
+      for(const y of group)if(y.src&&!pics.includes(y.src))pics.push(y.src)
+      if(pics.length>12)throw Error('В записи уже есть фото. Выбери меньше снимков, чтобы их было не больше 12.')
+      x.photo=pics[0]||'';x.more=pics.slice(1)
+      if(scope){
+       const extra=refsFor(x)
+       x.refs=extra.map((ref,i)=>live&&old.refs?.[i]||ref)
+       x.send=false
+      }
+      os.put(modified(x,false))
+     }catch(e){abort(e)}
+    }
+   }
+  })
+ }
+ const stamp=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})
+ const groupKey=x=>JSON.stringify([x.d,x.title.trim().toLowerCase().replaceAll('ё','е')])
+ const button=(k,s,c='',attrs='')=>'<button type="button" class="'+c+'" data-bin="'+k+'" '+attrs+'>'+s+'</button>'
+ async function openBin(){
+  if(demo||host.querySelector('.trBin'))return
+  const dlg=document.createElement('dialog')
+  dlg.className='navDialog journal trBin';dlg.setAttribute('aria-label','Корзина')
+  host.append(dlg);dlg.showModal()
+  const scope=net.scope
+  let db,all=[],mode=0,selected=new Set(),busy=false,success='',problem='',trip=''
+  const chosen=()=>all.filter(x=>selected.has(x.id))
+  const groups=()=>[...new Set(all.map(groupKey))]
+  const subset=()=>all.filter(x=>mode===0||(mode===1?!!x.src:groupKey(x)===trip))
+  const conflict=t=>items.find(y=>y[10]===t[10]||hit(y,t))
+  const target=x=>x.t?label(x.d)+' · '+tm(x.t[1])+'–'+tm(x.t[2])+(x.t[3]?' · выезд '+when(start(x.t),x.d):''):label(x.d)+' · '+(x.note.scope?'Семейный дневник':'Личный дневник')
+  const thumb=x=>x.src?'<img alt="" src="'+esc(x.src)+'">':scene(x.t?.[4]===2?0:x.t?.[4]===1?2:x.t?.[4]===4?3:1,true)
+  const pick=x=>{
+   const on=selected.has(x.id),other=x.t&&conflict(x.t)
+   return button('pick'+all.indexOf(x),thumb(x)+'<span><b>'+esc(x.title)+'</b><small>'+target(x)+'</small>'+(other?'<small class="trWarn">Время занято · '+esc(other[5])+'</small>':'')+'</span><i>'+(on?'✓':'')+'</i>','trPick','aria-pressed="'+on+'"')
+  }
+  function paint(){
+   const view=subset(),sel=chosen(),list=groups()
+   const y=dlg.scrollTop
+   let s='<div class="jTabs">'+['История','Фото','Поездки'].map((name,i)=>button('tab'+i,name,'','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'
+   if(success)s+='<div class="trSuccess" role="status">✓ '+esc(success)+'</div>'
+   if(!all.length)s+='<h3>Корзина пуста</h3>'
+   else if(mode===0){
+    const today=stamp(Date.now()),yesterday=new Date()
+    yesterday.setDate(yesterday.getDate()-1)
+    for(const date of new Set(view.map(x=>stamp(x.at))))s+='<h3>'+(date===today?'Сегодня':date===stamp(yesterday)?'Вчера':date)+'</h3><article>'+view.filter(x=>stamp(x.at)===date).map(pick).join('')+'</article>'
+   }else{
+    if(mode===2)s+='<select aria-label="Выбрать поездку">'+list.map((k,i)=>{
+     const x=all.find(y=>groupKey(y)===k)
+     return '<option value="'+i+'" '+(trip===k?'selected':'')+'>'+label(x.d)+' · '+esc(x.title)+'</option>'
+    }).join('')+'</select>'
+    if(view.length)s+=button('all',view.every(x=>selected.has(x.id))?'Снять выбор':mode===2?'Выбрать всю поездку':'Выбрать все фото','trAll')+'<article class="'+(mode===1?'trGrid':'')+'">'+view.map(pick).join('')+'</article>'
+    else s+='<p>Удалённых фотографий нет.</p>'
+   }
+   const blockedEvent=sel.find(x=>x.t&&conflict(x.t))
+   if(sel.length||problem)s+='<div class="trFoot"><div role="alert">'+esc(problem||(blockedEvent?'Время занято с учётом дороги. Сними выбор с события или освободи время.':''))+'</div>'+(sel.length?button('restore','Восстановить · '+sel.length,'jMain',blockedEvent||busy?'disabled':''):'')+'</div>'
+   dlg.innerHTML='<div class="jHead">'+sky+'<small>✦ СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Корзина</h2>'+button('close','×','jClose','aria-label="Закрыть"')+'</div><div class="jBody"><small>На этом устройстве · 30 дней с удаления</small>'+s+'</div>'
+   dlg.scrollTop=y
+  }
+  async function load(){
+   const a=events().filter(x=>x.scope===scope&&!items.some(t=>t[10]===x.t[10])).map(x=>({...x,d:x.t[0],title:x.t[5]}))
+   if(db)for(const x of await run(db,'getAll'))if(x.bin&&fresh(x)&&(!x.note.scope||x.note.scope===scope))a.push({...x,d:x.note.d,title:x.note.title})
+   all=a.sort((a,b)=>b.at-a.at)
+   if(!groups().includes(trip))trip=groups()[0]
+   selected.clear();paint()
+  }
+  async function restore(){
+   const sel=chosen(),plansBack=sel.filter(x=>x.t),notes=sel.filter(x=>!x.t)
+   if(!sel.length)return
+   const next=items.slice(),saved=events()
+   if(demo||scope!==net.scope||sel.some(x=>!fresh(x)))throw Error('Проверь календарь и открой корзину заново.')
+   for(const x of plansBack){
+    if(!saved.some(y=>y.id===x.id)||next.some(y=>hit(y,x.t)||y[10]===x.t[10]))throw Error('Время занято или событие уже возвращено. Проверь расписание.')
+    next.push(x.t)
+   }
+   if(plansBack.length){
+    cloud.verify(next)
+    if(!commit(next))throw Error(msg)
+    for(const x of plansBack){forget(x.t);if(undo?.[10]===x.t[10])undo=null}
+    draw()
+   }
+   if(notes.length){
+    try{await restoreNotes(db,notes);schedule()}
+    catch(e){throw Error((plansBack.length?'Событие возвращено. ':'')+(e.message||'Записи остались в корзине. Проверь свободное место.'))}
+   }
+   success=[plansBack.length?'В расписании · '+plansBack.length:'',notes.length?'В дневнике · '+notes.length:''].filter(Boolean).join('   /   ')
+  }
+  dlg.onclose=()=>{db?.close();dlg.remove();if(view===8)draw()}
+  dlg.oncancel=e=>{if(busy)e.preventDefault()}
+  dlg.onchange=e=>{if(!busy){trip=groups()[Number(e.target.value)];selected=new Set(subset().map(x=>x.id));problem=success='';paint()}}
+  dlg.onclick=async e=>{
+   const k=e.target.closest('[data-bin]')?.dataset.bin
+   if(!k||busy)return
+   if(k==='close')return dlg.close()
+   problem=success=''
+   if(k.startsWith('tab')){
+    mode=Number(k.slice(3));selected.clear()
+    if(mode===2)selected=new Set(subset().map(x=>x.id))
+    dlg.scrollTop=0
+   }
+   if(k.startsWith('pick')){
+    const x=all[Number(k.slice(4))]
+    if(selected.has(x.id))selected.delete(x.id);else selected.add(x.id)
+   }
+   if(k==='all')selected=selected.size===subset().length?new Set():new Set(subset().map(x=>x.id))
+   if(k==='restore'){
+    busy=true
+    try{await restore()}catch(err){problem=err.message||'Не удалось восстановить. Проверь доступ к хранилищу.'}
+    finally{busy=false}
+    dlg.scrollTop=0
+    try{await load()}catch{problem='Открой корзину заново.'}
+   }
+   paint()
+  }
+  try{db=await database()}catch{problem='Фотографии недоступны в этом браузере.'}
+  try{await load()}catch{problem='Не удалось прочитать корзину.';paint()}
+ }
+ main.addEventListener('click',e=>{if(e.target.closest('.trashOpen'))openBin()})
+ return {removeEvent,forget,capture}
+})()
+
+
  const gallery=x=>photos(x).length?photos(x).map(photo=>art({...x,photo})).join(''):art(x)
  const art=x=>x.photo?'<img alt="Фото · '+esc(x.title)+'" src="'+esc(x.photo)+'">':scene(/каток|коньк|льд/i.test(x.title)?0:/санк|тюбинг|горк/i.test(x.title)?2:/какао|кофе|чай/i.test(x.title)?3:1)
  const stars=x=>x.score?'★'.repeat(x.score)+'☆'.repeat(5-x.score):''
@@ -17882,6 +18113,7 @@ const diary=(()=>{
       const tx=db.transaction('notes','readwrite'),os=tx.objectStore('notes'),q=os.get(x.id)
       q.onsuccess=()=>{
        if(q.result?.rev!==old?.rev||!!q.result!==!!old){tx.abort();return}
+       try{trash.capture(os,q.result,x,remove)}catch{tx.abort();return}
        if(remove&&!x.scope)os.delete(x.id);else os.put(x)
       }
       tx.oncomplete=ok;tx.onabort=()=>no(tx.error)
@@ -17964,7 +18196,7 @@ const diary=(()=>{
     finally{book.remove();busy=false}
     return
    }
-   if(k==='delete'){if(confirm(draft.scope?'Удалить запись и фото у всей семьи?':'Удалить запись вместе с фотографиями?'))await change(draft,true);return}
+   if(k==='delete'){if(draft.scope&&draft.refs?.length&&!rows.find(y=>y.id===draft.id)?.photo)return error('Сначала дождись загрузки фото, чтобы их можно было вернуть.');if(confirm(draft.scope?'Удалить запись и фото у всей семьи?':'Удалить запись вместе с фотографиями?'))await change(draft,true);return}
    if(k==='clear'||k.startsWith('drop')){const a=k==='clear'?[]:photos(draft).filter((_,j)=>j!==i);draft.photo=a[0]||'';draft.more=a.slice(1);draft.dirtyPics=true;picture();return}
    if(k.startsWith('rate')){draft.score=draft.score===i?0:i;rating();return}
    if(k.startsWith('heart'))return change({...rows[i],fav:!rows[i].fav})
@@ -18001,7 +18233,7 @@ const diary=(()=>{
    idx=Math.max(0,rows.findIndex(x=>x.d===day));if(summary){mode=book?4:3;idx=0;dlg.setAttribute('aria-label','Итоги каникул')}paint()
   }catch{dlg.innerHTML=close+'Дневник недоступен. Проверь разрешение на хранение данных в браузере.'}
  }
- return {overview,sendQueue,check:()=>{checkedScope='';return sync()},entry,book:()=>open(true,true),async notes(){const db=await database();try{return visible(await run(db,'getAll')).map(({id,d,title,memo,score,fav,created,photo,more})=>({id,d,title,memo,score,fav,created,photo,more}))}finally{db.close()}}}
+ return {trash,overview,sendQueue,check:()=>{checkedScope='';return sync()},entry,book:()=>open(true,true),async notes(){const db=await database();try{return visible(await run(db,'getAll')).map(({id,d,title,memo,score,fav,created,photo,more})=>({id,d,title,memo,score,fav,created,photo,more}))}finally{db.close()}}}
 })()
 
 const archive=(()=>{
@@ -19556,7 +19788,7 @@ function handleDay(a,n){
  if(a.startsWith('remove')||a==='delete'){
   const idx=edit?edit.i:n,removed=items[idx];
   if(!removed)return true;
-  if(commit(items.filter((_,j)=>j!==idx))){
+  if(myDay.diary.trash.removeEvent(idx)){
    undo=removed;edit=null;filter=0;draw();reveal('.noticeDay')
   }else if(edit){main.querySelector('.calc').textContent=msg}
   else{draw();reveal('.alert')}
@@ -19565,7 +19797,7 @@ function handleDay(a,n){
  if(a==='restore'&&undo){
   if(items.some(t=>hit(t,undo)))msg='Время уже занято. Освободи его, чтобы вернуть событие.';
   else if(commit([...items,undo])){
-   const restored=undo;undo=null;day=restored[0];view=1;draw();reveal(null,restored);return true
+   const restored=undo;myDay.diary.trash.forget(restored);undo=null;day=restored[0];view=1;draw();reveal(null,restored);return true
   }
   draw();reveal('.alert');return true
  }
