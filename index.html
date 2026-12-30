@@ -1187,6 +1187,35 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .snowSync details button{margin:6px 0}
 @media print{.snowSync,#frost .cloudMeter{display:none!important}}
 
+.snowSync .scTop,.snowSync .scAlbum{background:linear-gradient(125deg,#0d333c,#205668);color:#fff8de;position:relative;isolation:isolate;overflow:hidden;height:130px;padding:14px;--ivory:#fffcf4}
+.snowSync .scTop>div{font-size:10px;letter-spacing:1.5px;color:#ffdb92;font-weight:bold}
+.snowSync .scTop h2{margin-top:6px;font-size:clamp(19px,6vw,26px)}
+.snowSync .scTop button{position:absolute;right:8px;top:6px;width:44px;color:#fff;background:#ffffff14;border:none;font-size:23px;padding:0}
+.snowSync .md-sky{position:absolute;bottom:0;right:0;width:100%;height:67px;z-index:-1}
+.snowSync .scBody{padding:4px 12px 14px;gap:9px}
+.snowSync .scTabs{display:flex;background:#f0eee3;border-radius:15px;padding:3px}
+.snowSync .scTabs button{font-size:13px;flex:1;border:none;background:none;padding:4px}
+.snowSync .scTabs button[aria-pressed=true]{color:#fff;background:#10594d}
+.snowSync .scContent{display:grid;gap:10px;min-width:0}
+.snowSync .scHero,.snowSync .scList{background:#fffef9;box-shadow:0 2px #e3dfd0;border:1px solid #e9e5d8;border-radius:18px;padding:0 12px}
+.snowSync .scHero,.snowSync .scItem{display:flex;align-items:center;gap:11px;padding:11px}
+.snowSync .scHero h3,.snowSync .scAlbum h3{font:normal 21px Georgia;margin:0 0 4px}
+.snowSync .scHero svg,.snowSync .scItem svg{flex:none}
+.snowSync .scCircle,.snowSync .scCircle b,.snowSync .scBadge{display:grid;place-items:center;border-radius:50%;flex:none}
+.snowSync .scCircle{width:60px;height:60px;background:conic-gradient(#22805d var(--p),#ebe6db 0)}
+.snowSync .scCircle b{width:50px;height:50px;background:#fffef9;font-size:18px;color:#10594d}
+.snowSync .scItem{border:none;border-radius:0;text-align:left;background:none;min-height:49px;padding:7px 0}
+.snowSync .scItem+.scItem{border-top:1px solid #eeebdf}
+.snowSync .scItem>:nth-child(2){flex:1}
+.snowSync .scBody small,.snowSync .scHint{display:block;font-weight:400;font-size:13px;color:#536865}
+.snowSync .scHint{padding:10px 0}
+.snowSync .scBadge{width:32px;height:32px;background:#ffebcc;color:#954118;font-weight:750}
+.snowSync .scOK{background:#dff1e7;color:#116345}
+.snowSync .scAlbum{background:linear-gradient(115deg,#404b73,#a35346);border-radius:15px;height:118px}
+.snowSync .scContent .signal{font-size:12px;background:none;padding:0;text-align:center}
+.snowSync .scLink{border:none;background:none}
+.snowSync .scContent summary{padding:11px 0}
+.snowSync .scBody .cloudError:empty{display:none}
 
 #frost button.snowWelcome{display:block;margin:10px auto;min-height:44px;border:1px solid #bfdbcf;background:#e5f1e9;color:#164b42;font:600 15px/1.3 system-ui;padding:10px 18px;border-radius:30px}
 .snowSync .firstSnow,.snowSync .snowPair{text-align:center}
@@ -15307,7 +15336,7 @@ const kitSync=(()=>{
   const s=currentKit()
   return !s?'На этом устройстве':s.unsaved?'Не удалось сохранить на устройстве':!navigator.onLine?'Без сети · изменения сохраняются на устройстве':s.status
  }
- function notice(){document.querySelectorAll('#frost [data-kit-status]').forEach(el=>el.textContent=status())}
+ function notice(){window.dispatchEvent(new Event("snow-kit-state"));document.querySelectorAll('#frost [data-kit-status]').forEach(el=>el.textContent=status())}
  function refresh(){
   if(demo||edit||!main.querySelector('.kp,.myDay'))return
   const el=document.activeElement
@@ -15936,6 +15965,107 @@ checkCopy();
  document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendReader()});
  window.addEventListener('pagehide',suspendReader);
 
+// The panel reports this browser only. No device registry is sent or stored.
+const center=(()=>{
+ let tab=0,expanded=-1,report=null,serial=0,waiting=new Set(),sending=false
+ const active=()=>!!room&&!!dialog.querySelector('.scBody')&&!blocked&&!demo&&!conflict&&!pairing
+ const names=['Планы и идеи','Покупки','Билеты и брони','Сборы','Семейный дневник','Фотографии']
+ const paths=['M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 15l3 3 5-5','M6 9h12l2 12H4zM8 10V7a4 4 0 018 0v3','M3 6h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4zM15 7v2m0 3v1m0 3v1','M5 21V10a7 7 0 0114 0v11zM9 4V2h6v2M8 20v-7h8v7M10 9h4','M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6v15','M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1']
+ const glyph=i=>'<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[i]+'"/></svg>'
+ function reset(){tab=0;expanded=-1;report=null;serial++;waiting=new Set();sending=false}
+ function open(){
+  const first=!dialog.querySelector('.scBody')
+  if(first){
+   dialog.innerHTML='<div class="scTop"><div>✦　СНЕЖНЫЕ КАНИКУЛЫ</div><h2>Центр синхронизации</h2>'+myDay.sky+action('close','×')+'</div><section class="scBody"><div class="scTabs">'+['Обзор','Устройства','Очередь'].map((n,i)=>action('scTab'+i,n)).join('')+'</div><div class="scContent"></div><div class="cloudError" role="alert"></div></section>'
+   dialog.querySelector('[data-sync=close]').setAttribute('aria-label','Закрыть')
+  }
+  paint()
+  if(first&&dialog.open&&!report)check()
+ }
+ function paint(){
+  if(!active())return
+  const r=report?.scope===room.baseKey?report:null
+  const online=navigator.onLine
+  const shop=shopSync.status(),kit=kitSync.status(),docs=tickets.status
+  const missing=tickets.list().filter(x=>x.parts&&!x.ready).length
+  const left=r?r.total-r.ready:0
+  const can=r?.queue.filter(x=>x.send).reduce((n,x)=>n+x.left,0)||0
+  const verified=[status==='Синхронно'&&!busy,shop.startsWith('✓'),docs==='Документы синхронизированы'&&!missing,kit.startsWith('✓'),r?.ok,r?.ok&&!left]
+  const flags=verified.map((ok,i)=>!!ok&&online&&!waiting.has(i===5?4:i))
+  const count=flags.filter(Boolean).length
+  const detail=[note,shop,missing?'Осталось загрузить файлов · '+missing:docs,kit,r?.info||(r?.ok?'Семейные записи сверены':'Проверяем записи…'),r?'Доступно здесь и в календаре · '+r.ready+' из '+r.total:'Проверяем фото…']
+  const badge=(ok,num)=>'<span class="scBadge '+(ok?'scOK':'')+'">'+(ok?'✓':num||'…')+'</span>'
+  const title=!online?'Без интернета':count===6?'Всё синхронизировано':count===5&&left?'Остались фото':busy||waiting.size?'Сверяем данные':'Сверено частично'
+  const hero='<div class="scHero" role="status"><div class="scCircle" style="--p:'+count*100/6+'%"><b>'+(count===6?'✓':count+'/6')+'</b></div><div><h3>'+title+'</h3><small>'+(online?'Это устройство и общий календарь':'Повторим при подключении')+'</small></div></div>'
+  const queue=r?.queue.map(x=>'<div class="scItem">'+glyph(5)+'<div><b>'+esc(x.title)+'</b><small>'+esc(x.state)+'</small></div>'+badge(false,x.left)+'</div>').join('')||''
+  const buttons=(can&&online?action('scSend',sending?'Отправляем…':'Отправить фото по текущей сети · '+can,'connect'):'')+action('now','Сверить сейчас',can?'':'connect')
+  const tabs=dialog.querySelectorAll('.scTabs button')
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab))
+  tabs[2].textContent=left?'Очередь · '+left:'Очередь'
+  let body=''
+  if(!tab){
+   body=hero+'<div class="scList">'+names.map((n,i)=>action('scRow'+i,glyph(i)+'<span>'+n+(!flags[i]?'<small>'+esc(!online?'Нет сети':i===5&&left?'Открыть очередь':i===0?note:waiting.has(i)?'Проверяем…':detail[i])+'</small>':'')+'</span>'+badge(flags[i],i===5&&left),'scItem')+(expanded===i?'<div class="scHint">'+esc(detail[i])+'</div>':'')).join('')+'</div>'+buttons
+  }else if(tab===1){
+   body='<div class="scHero">'+icon+'<div><h3>Это устройство</h3><small>'+esc(note)+'</small><small>Получение на других устройствах здесь не отслеживается.</small></div></div>'
+  }else{
+   body='<div class="scAlbum">'+myDay.sky+'<h3>Семейные фото</h3><b>'+(r?r.ready+' из '+r.total:'…')+'</b></div><div class="scList">'+(queue||'<div class="scHint">'+esc(r?.info||(!online?'Без сети':r?.ok?'Нет фото в очереди':'Проверяем доступность…'))+'</div>')+'</div>'+buttons+(r?'<small>Личных записей на этом устройстве · '+r.personal+'. Они не отправляются.</small>':'')
+  }
+  body+='<div class="signal"><strong>Планы · '+esc(status)+'</strong><div class="cacheNote">'+esc(available)+'</div></div>'+action('show','QR и код для другого устройства',tab===1?'connect':'scLink')
+  if(tab===1)body+='<details><summary>Перенос и резервная копия</summary><p>Файл содержит личные планы и идеи без шифрования.</p>'+action('save','Скачать планы')+(localStorage.getItem(ns+'-before')?action('before','Скачать предыдущую копию'):'')+'</details><details><summary>Отключить это устройство</summary><p>Сохрани код для повторного подключения.</p>'+action('stop','Отключить и забыть код')+'</details>'
+  const box=dialog.querySelector('.scContent')
+  if(box.dataset.view===String(tab)&&box.innerHTML===body)return
+  const keep=box.dataset.view===String(tab)?[...box.querySelectorAll('details')].map(d=>d.open):[]
+  const focus=document.activeElement?.dataset.sync
+  box.dataset.view=tab;box.innerHTML=body
+  box.querySelectorAll('details').forEach((d,i)=>d.open=!!keep[i])
+  if(focus)Array.from(box.querySelectorAll('button')).find(b=>b.dataset.sync===focus)?.focus({preventScroll:true})
+ }
+ async function read(){
+  if(!active())return
+  const stamp=++serial
+  try{const r=await myDay.diary.overview();if(stamp===serial)report=r}
+  catch{if(stamp===serial){report=null;warn('Дневник недоступен в этом браузере.')}}
+  paint()
+ }
+ function check(){
+  if(!active())return
+  warn('');report=null
+  const batch=waiting=new Set([1,2,3,4])
+  kitSync.status()
+  const jobs=[()=>shopSync.sync(),()=>tickets.sync(true),()=>kitSync.sync(),()=>myDay.diary.check()]
+  jobs.forEach(async(fn,i)=>{
+   try{await fn()}catch{if(batch===waiting)warn('Не все разделы доступны. Повтори сверку.')}
+   finally{batch.delete(i+1);if(batch===waiting){if(i===3)read();else paint()}}
+  })
+  sync();paint()
+ }
+ async function send(){
+  if(sending||!report)return
+  sending=true
+  try{
+   await myDay.diary.sendQueue(report.scope,new Map(report.queue.filter(x=>x.send).map(x=>[x.id,x.rev])))
+  }catch{warn('Очередь изменилась или нет связи. Проверь фото.')}
+  finally{sending=false;read()}
+ }
+ function handle(id){
+  if(id==='now')check()
+  else if(id==='scSend')send()
+  else if(id.startsWith('scTab')){tab=Number(id.slice(-1));paint();dialog.scrollTop=0}
+  else if(id.startsWith('scRow')){
+   const i=Number(id.slice(-1))
+   if(i===5)tab=2
+   else expanded=expanded===i?-1:i
+   paint()
+  }else return false
+  return true
+ }
+ for(const ev of ['snow-wallet','snow-shopping','snow-kit-state','offline'])window.addEventListener(ev,paint)
+ window.addEventListener('snow-diary-state',read)
+ window.addEventListener('online',check)
+ return {open,active,check,reset,handle}
+})()
+
+
  const welcome=document.createElement('button');
  welcome.type='button';welcome.className='snowWelcome';welcome.textContent='Подключить устройства  →';
  const quickPair=document.createElement('div');
@@ -15970,6 +16100,7 @@ checkCopy();
    dialog.innerHTML='<div class="syncTitle"><h2>Подключение</h2>'+action('close','Закрыть')+'</div><section class="snowConfirm"><div class="scanCheck" aria-hidden="true">✓</div><h3>QR распознан</h3><p>Планы на этом устройстве и ПК объединятся. Подключайся только по своему QR.</p><div class="cloudError" role="alert">'+esc(errorText)+'</div>'+action('confirmQR','Подключиться','connect')+action('camera','Сканировать ещё раз')+'</section>';
    return
   }
+  if(room&&!pairing&&!blocked&&!conflict&&!errorText)return center.open()
   const join='<form><label>Код с другого устройства<input type="text" name="pair" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="60" placeholder="Введи или вставь код" value="'+esc(invitation)+'" required></label><button class="connect">Подключиться</button></form>';
   const intro=invitation?'<strong>Подключить этот календарь?</strong><p>Планы с устройства и из календаря объединятся. Используй только свой QR.</p>'+join:
    scanButtons()+'<details class="manualPair"><summary>У меня уже есть код</summary>'+join+'</details>'+
@@ -15987,11 +16118,11 @@ checkCopy();
  }
  function showPanel(){
   if(demo||edit||dialog.open)return;
-  render();dialog.showModal()
+  render();dialog.showModal();if(center.active())center.check()
  }
  function warn(t){const el=dialog.querySelector('.cloudError');if(el)el.textContent=t}
  meter.onclick=welcome.onclick=showPanel;
- dialog.onclose=()=>{if(dialog.open)return;stopScanner();scanned=false;pairing=false;invitation='';errorText='';dialog.replaceChildren()};
+ dialog.onclose=()=>{if(dialog.open)return;stopScanner();center.reset();scanned=false;pairing=false;invitation='';errorText='';dialog.replaceChildren()};
  dialog.onsubmit=e=>{e.preventDefault();const v=e.target.elements.pair.value;invitation=normalize(v);connect(false,v)};
  dialog.onchange=async e=>{
   const field=e.target;
@@ -16009,6 +16140,7 @@ checkCopy();
   const button=e.target.closest('[data-sync]'),id=button?.dataset.sync;
   if(!id)return;
   if(id==='close'){stopScanner();dialog.close();return}
+  if(center.active()&&center.handle(id))return
   if(busy)return;
   if(id==='camera'||id==='photo')return openScanner(id);
   if(id==='choose'){
@@ -17479,6 +17611,42 @@ const diary=(()=>{
  const wifi=()=>navigator.connection?.type==='wifi'&&!navigator.connection.saveData
  const uuid=()=>crypto.randomUUID()
  let syncing=false,retry=false,alarm,info='',update=()=>{}
+ let checkedScope=''
+ async function overview(){
+  const scope=net.scope,db=await database()
+  try{
+   const rows=await run(db,'getAll'),shared=rows.filter(x=>x.scope===scope)
+   const queue=[],personal=rows.filter(x=>!x.scope&&!x.deleted).length
+   let total=0,ready=0
+   for(const x of shared){
+    if(x.deleted)continue
+    const refs=x.refs||[],left=x.photo?refs.filter(v=>!v.ready).length:refs.length
+    total+=refs.length;ready+=refs.length-left
+    if(left)queue.push({id:x.id,rev:x.rev,title:x.title,left,send:!!x.photo&&!x.send&&!wifi()&&!x.pending,
+     state:!x.photo?(refs.every(v=>v.ready)?'Получаем':'Ждём с другого устройства'):x.pending?'Сверяем запись':x.send||wifi()?'В очереди на отправку':'Ждут Wi-Fi'})
+   }
+   return {scope,queue,personal,total,ready,info,ok:checkedScope===scope&&!retry&&!info&&!shared.some(x=>x.pending)}
+  }finally{db.close()}
+ }
+ async function sendQueue(scope,ids){
+  if(!navigator.onLine||!scope||net.scope!==scope||demo)throw Error()
+  const db=await database()
+  try{
+   await new Promise((ok,no)=>{
+    const tx=db.transaction('notes','readwrite'),os=tx.objectStore('notes')
+    for(const id of ids.keys()){
+     const q=os.get(id)
+     q.onsuccess=()=>{
+      const x=q.result
+      if(scope!==net.scope||!x||x.scope!==scope||x.pending||!x.photo||x.deleted||x.rev!==ids.get(id)){tx.abort();return}
+      os.put({...x,send:true})
+     }
+    }
+    tx.oncomplete=ok;tx.onabort=()=>no(tx.error)
+   })
+   schedule()
+  }finally{db.close()}
+ }
  function schedule(){clearTimeout(alarm);alarm=setTimeout(sync,450)}
  function modified(x,remove){
   if(!x.scope)return x
@@ -17579,10 +17747,11 @@ const diary=(()=>{
      }
     }
    }
-   info=''
+   checkedScope=retry?'':scope;info=''
   }catch(e){info='Не удалось завершить обмен. Повторю автоматически.';if(e.retry)retry=true}
   finally{
    db?.close();syncing=false
+   window.dispatchEvent(new Event('snow-diary-state'))
    await update(changed)
    if(changed&&view===8&&!host.querySelector('dialog[open]'))draw()
    if(retry){retry=false;schedule()}
@@ -17832,7 +18001,7 @@ const diary=(()=>{
    idx=Math.max(0,rows.findIndex(x=>x.d===day));if(summary){mode=book?4:3;idx=0;dlg.setAttribute('aria-label','Итоги каникул')}paint()
   }catch{dlg.innerHTML=close+'Дневник недоступен. Проверь разрешение на хранение данных в браузере.'}
  }
- return {entry,book:()=>open(true,true),async notes(){const db=await database();try{return visible(await run(db,'getAll')).map(({id,d,title,memo,score,fav,created,photo,more})=>({id,d,title,memo,score,fav,created,photo,more}))}finally{db.close()}}}
+ return {overview,sendQueue,check:()=>{checkedScope='';return sync()},entry,book:()=>open(true,true),async notes(){const db=await database();try{return visible(await run(db,'getAll')).map(({id,d,title,memo,score,fav,created,photo,more})=>({id,d,title,memo,score,fav,created,photo,more}))}finally{db.close()}}}
 })()
 
 const archive=(()=>{
@@ -19189,7 +19358,7 @@ function tick(){
 }
 setInterval(tick,5000)
 document.addEventListener('visibilitychange',tick)
-return {initial,albumHome,polishOverview,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)+shopping.entry()+diary.entry()+archive.entry()}
+return {sky,diary,initial,albumHome,polishOverview,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)+shopping.entry()+diary.entry()+archive.entry()}
 })()
 
 
