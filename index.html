@@ -1757,6 +1757,39 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 #frost .shopBody .pairStatus{display:block;padding:9px;background:#e1f1e8;color:#105044;font-weight:600;border-radius:12px}
 #frost .shopBody .shopImport{background:#fff0cf;color:#744216;margin:6px 0}
+
+#frost button.feastOpen,#frost .myDay .md-phone button.feastOpen,#frost .shopDlg button.fmLink{display:flex;align-items:center;justify-content:center;border:0;background:#f7dfd4;color:#863528;font-weight:600;border-radius:15px;min-height:44px;padding:10px 12px;margin:6px 0}
+#frost .land button.feastOpen{width:100%;grid-column:1/-1}
+#frost .shopDlg.fmDialog{background:#faf5e9;overflow-y:auto;max-height:94dvh;padding:0}
+#frost .fmDialog .shopHead{height:108px;padding:18px 14px}
+#frost .fmDialog .shopHead svg{height:78%}
+#frost .fmDialog .shopHead h2{font-size:clamp(20px,6vw,26px);width:max-content;background:#103841;padding:2px 4px 4px 0;border-radius:8px}
+#frost .fmBody{padding:10px 12px}
+#frost .fmBody small,#frost .fmFoot small{display:block;font-size:12px;color:#506962;margin:5px 0}
+#frost .fmBody .pairStatus{color:#136451}
+#frost .fmBody :is(.fmCount,.fmCount div,.fmSets,.fmItem){display:flex;align-items:center;justify-content:space-between;gap:5px}
+#frost .fmCount{margin-bottom:10px;font-size:14px}
+#frost .fmCount div{background:white;border-radius:24px;font-size:18px}
+#frost .fmCount div button,#frost .fmItem .fmTick{width:44px;flex:none;font-size:20px}
+#frost .fmSets button,#frost .fmItem button{background:white;font-size:13px;font-weight:600}
+#frost .fmDialog button[aria-pressed=true]:not(.fmGrid button){background:#14594f;color:white}
+#frost .fmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+#frost .fmGrid button{display:block;overflow:hidden;background:#fffef9;position:relative;padding:0;box-shadow:0 2px 0 #ded9cd;text-align:left}
+#frost .fmGrid svg{display:block;width:100%;height:clamp(66px,19vw,90px)}
+#frost .fmGrid b{display:block;padding:8px;font-size:13px}
+#frost .fmGrid i{position:absolute;top:6px;right:6px;border-radius:50%;display:grid;place-items:center;background:white;color:#155c50;width:26px;height:26px;font:bold 17px system-ui}
+#frost .fmGrid button[aria-pressed=true] i{background:#14594f;color:white}
+#frost .fmNote,#frost .fmBody .fmStock{background:#deeee4;border-radius:14px;padding:10px;margin:8px 0;font-size:14px}
+#frost .fmNote small{margin-bottom:0}
+#frost .fmBody .fmStock{background:#ffe8bc;font-weight:bold}
+#frost .fmBody h4{margin:13px 0 5px;font:19px Georgia}
+#frost .fmItem{border-bottom:1px solid #e1ded4;font-size:14px;padding:5px 0}
+#frost .fmItem div{flex:1;overflow-wrap:anywhere}
+#frost .fmItem input{width:76px;min-height:44px;background:white;color:#133e42;font-size:16px;padding:6px}
+#frost .fmFoot{position:sticky;bottom:0;padding:6px 12px max(10px,env(safe-area-inset-bottom));background:#fffef9;border-top:1px solid #e4dece}
+#frost .fmFoot small{color:#973224}
+#frost .fmFoot button{background:#14594f;color:white;justify-content:space-between;padding:10px 14px;min-height:48px;font-weight:600}
+
 #frost .journal{width:min(480px,96vw);font:15px/1.4 system-ui;color:#143d42;--ivory:#faf5e9}
 #frost .journal button{background:none;border:none;min-height:44px;font:inherit;color:inherit;width:100%;padding:4px;border-radius:12px}
 #frost .journal [hidden]{display:none}
@@ -17646,10 +17679,10 @@ const shopping=(()=>{
  const store=key+'-local-shopping-v1'
  const departments=['Продукты','Напитки','Для дома','Аптека','Одежда','Другое']
  const sample=[['Мандарины','2 кг',0,3],['Попкорн','2 пачки',0,3],['Какао','1 пачка',1,2],['Вода','3 бутылки',1,0],['Салфетки','1 уп.',2,0]]
- let example,mode=0,fold=false
- function entry(){return '<button type="button" class="shopOpen">🛒 Покупки</button>'}
- main.addEventListener('click',ev=>{if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen):not(.trashOpen):not(.familyOpen)'))open()})
- function open(){
+ let demoMenu,example,mode=0,fold=false
+ function entry(){return '<button type="button" class="shopOpen">🛒 Покупки</button><button type="button" class="feastOpen">🍽 Новогоднее меню</button>'}
+ main.addEventListener('click',ev=>{if(ev.target.closest('.feastOpen'))return open(true);if(ev.target.closest('.shopOpen:not(.diaryOpen):not(.archiveOpen):not(.recapOpen):not(.trashOpen):not(.familyOpen)'))open()})
+ function open(inMenu=false){
   if(host.querySelector('.shopDlg'))return
   const mock=demo,events=[...items].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
   const shared=!mock&&cloud.connected,api=cloud.shopSync,channelKey=shared?api.slot():store
@@ -17751,7 +17784,7 @@ const shopping=(()=>{
    const i=data.indexOf(x),ev=events.find(t=>id(t)===x.event)
    const icon=[/мандарин/i,/попкорн/i,/какао/i,/вод[ау]/i].findIndex(r=>r.test(x.name))
    const pic=['🍊','🍿','☕','💧'][icon]||['🥐','🧃','🧻','🩹','🧣','🛍️'][x.d]
-   return '<div class="shopRow">'+btn('edit'+i,'<span>'+pic+'</span><strong>'+esc(x.name)+(x.done&&names[x.buyer]&&x.buyer?'<small>'+(x.buyer===2?'Купила супруга':'Купил я')+'</small>':!x.done&&x.owner&&names[x.owner]?'<small>Берёт · '+esc(names[x.owner])+'</small>':'')+(mode===2&&ev?'<small>'+esc(ev[5])+'</small>':'')+'</strong><small>'+esc(x.qty)+'</small>','shopEdit')+
+   return '<div class="shopRow">'+btn('edit'+i,'<span>'+pic+'</span><strong>'+esc(x.name)+(x.event==='snow-menu-2027'?'<small>Новогоднее меню</small>':'')+(x.done&&names[x.buyer]&&x.buyer?'<small>'+(x.buyer===2?'Купила супруга':'Купил я')+'</small>':!x.done&&x.owner&&names[x.owner]?'<small>Берёт · '+esc(names[x.owner])+'</small>':'')+(mode===2&&ev?'<small>'+esc(ev[5])+'</small>':'')+'</strong><small>'+esc(x.qty)+'</small>','shopEdit')+
     (team&&!x.done?btn('assign'+i,['Кто?','Я','Супруга'][x.owner||0]||'Кто?','shopAssign','aria-label="Сменить назначение · '+esc(x.name)+'"'):'')+btn('check'+i,'<i>'+(x.done?'✓':'')+'</i>','shopCheck','aria-label="Куплено · '+esc(x.name)+'" aria-pressed="'+x.done+'"')+'</div>'
   }
   function group(name,list,cart=false){
@@ -17759,7 +17792,142 @@ const shopping=(()=>{
    const header='<span>'+esc(name)+'</span>'+badge(list)
    return '<section>'+(cart?btn('fold','В корзине · '+list.length+(fold?' ↑':' ↓'),'shopGroup','aria-expanded="'+fold+'"'):'<div class="shopGroup">'+header+'</div>')+(!cart||fold?list.map(row).join(''):'')+'</section>'
   }
+  function holidayMenu(){
+const food=[
+ ['Оливье','Салат',{Картофель:80,Морковь:30,Яйца:0.5,Горошек:40,Колбаса:60,Майонез:20}],
+ ['Курица с картофелем','Горячее',{Картофель:150,Курица:200,Морковь:50}],
+ ['Тосты с сёмгой','Закуска',{Сёмга:40,Багет:50,'Творожный сыр':25}],
+ ['Мандарины','Фрукты',{Мандарины:150}],
+ ['Сельдь под шубой','Салат',{Картофель:60,Морковь:40,Свёкла:70,Сельдь:60,Яйца:0.5,Майонез:20}],
+ ['Печёные яблоки','Десерт',{Яблоки:1,Мёд:15}]
+]
+const dep=[['Овощи и фрукты','Картофель','Морковь','Свёкла','Яблоки','Мандарины'],['Мясо и рыба','Колбаса','Курица','Сёмга','Сельдь'],['Молочное и яйца','Яйца','Творожный сыр'],['Хлеб и бакалея','Багет','Горошек','Майонез','Мёд']]
+const presets=[[0,1,3],[0,1,2,3,4,5],[2,3,5]]
+const names=['Семейный','Большой стол','Лёгкий']
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const rep=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('')
+function plate(i){
+ const colors=['#d4e7dd','#f6dfb9','#c5ddeb','#f3d1be','#ead7e4','#e0e6ca']
+ let foodArt=''
+ if(i===0||i===4)foodArt=circle(85,44,30,i?'#ae3957':'#f8e5a4')+rep(85,j=>{const d=Math.sqrt(j)*3,a=j*2.4;return circle(85+Math.sin(a)*d,44+Math.cos(a)*d,3.2,(i?['#c76879','#8d2a4a','#e897a6','#f4d0bb']:['#5b873e','#ffc968','#dd7442','#fff6ce','#dc9f84'])[j%5])})+circle(82,43,6,'#f8fff0')+circle(82,43,3,'#ffbf41')
+ if(i===1)foodArt=rep(12,j=>circle(85+Math.cos(j*.524)*27,44+Math.sin(j*.524)*26,6,j%3?'#f3bb53':'#dc7631'))+'<g transform="rotate(-30 85 44)"><rect x="60" y="28" rx="14" width="51" height="32" fill="#ae4f26"/><ellipse cx="85" cy="40" rx="21" ry="12" fill="#dc8036"/><path d="M75 30l-4 13m15-15-4 14m16-12-5 13" stroke="#963b23" stroke-width="3"/></g>'
+ if(i===2)foodArt=rep(3,j=>'<g transform="translate('+(62+j*23)+' 44) rotate(-20)"><rect x="-11" y="-19" width="24" height="38" rx="7" fill="#bf733e"/><rect x="-10" y="-17" width="22" height="33" rx="6" fill="#fff1cf"/><path d="M-8 -10Q10 -21 10 -8T-7 11Z" fill="#ee7652"/><path d="M-7 -7L5 4M-3 -13L9 -2" stroke="#ffd6ac"/>'+circle(-4,9,4,'#418258')+'</g>')
+ if(i===3||i===5)foodArt=rep(i===3?7:3,j=>{let x=85+(j?Math.sin(j*1.047)*22:0),y=44+(j?Math.cos(j*1.047)*22:0);if(i===5){x=85+Math.sin(j*2.094)*16;y=44+Math.cos(j*2.094)*16}return circle(x,y,i===3?12:16,i===3?'#ed731b':'#a63829')+circle(x-2,y-2,i===3?10:13,i===3?'#ffa923':'#d65432')+circle(x-4,y-5,3,'#ffd577')+'<ellipse cx="'+(x+5)+'" cy="'+(y-9)+'" rx="7" ry="3" fill="#34654c" transform="rotate(-28 '+x+' '+y+')"/>'})
+ return '<svg class="plate" viewBox="0 0 170 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="170" height="88" fill="'+colors[i]+'"/><path d="M0 12L48 0M0 19L60 4M122 88L170 75M135 88L170 80" stroke="#fff9ed" stroke-width="3"/>'+circle(86,46,41,'#163e4322')+circle(85,43,40,'#fffdf5')+circle(85,43,35,'#d7ae64')+circle(85,43,34,'#fff9e8')+foodArt+'<path d="M15 65L40 36M21 58L19 42M24 54L38 51M30 47L29 34M17 63L31 60" stroke="#286a50" stroke-width="3" stroke-linecap="round"/>'+circle(19,63,4,'#b62e30')+circle(26,68,4,'#d13d32')+'</svg>'
+}
+
+const tag='snow-menu-2027',slot=channelKey+'-holiday-menu',initial=()=>({n:4,chosen:[],stock:{},managed:[]})
+const unit=n=>['Яйца','Яблоки'].includes(n)?'шт.':'г'
+const qty=(n,q)=>unit(n)==='шт.'?q+' шт.':q>=1000?String(q/1000).replace('.',',')+' кг':q+' г'
+const parse=(n,s)=>{
+ const m=/^([0-9]+(?:[.,][0-9]+)?)\s*(кг|г|шт\.?)$/i.exec(s.trim())
+ if(!m||m[2].toLowerCase().startsWith('шт')!==(unit(n)==='шт.'))return 0
+ return Math.round(Number(m[1].replace(',','.'))*(m[2].toLowerCase()==='кг'?1000:1))
+}
+const load=()=>mock?structuredClone(demoMenu||initial()):JSON.parse(localStorage.getItem(slot)||'null')||initial()
+function sum(s){
+ const out={}
+ for(const i of s.chosen)for(const [name,v] of Object.entries(food[i][2]))out[name]=(out[name]||0)+v*s.n
+ for(const name in out)out[name]=Math.ceil(out[name])
+ return out
+}
+const bought=(rows,n)=>rows.filter(r=>r.event===tag&&r.done&&r.name===n).reduce((v,r)=>v+parse(n,r.qty),0)
+function reconcile(rows,s){
+ const amounts=sum(s)
+ for(const n in amounts)amounts[n]=Math.max(0,amounts[n]-(s.stock[n]||0)-bought(rows,n))
+ const next=[]
+ for(const row of rows){
+  if(row.event!==tag||row.done||!s.managed.includes(row.id)){next.push(row);continue}
+  if(amounts[row.name]>0){
+   next.push({...row,qty:qty(row.name,amounts[row.name])})
+   delete amounts[row.name]
+  }
+ }
+ for(const [name,value] of Object.entries(amounts)){
+  if(!value)continue
+  next.push({id:crypto.randomUUID(),name,qty:qty(name,value),d:0,event:tag,owner:0,done:false,buyer:0})
+ }
+ s.managed=next.filter(r=>r.event===tag).map(r=>r.id)
+ return next
+}
+let stockOpen=false,err='',state
+function paintMenu(){
+ try{state=load()}catch{err='Не удалось открыть меню.';state=initial()}
+ const totals=sum(state),keys=Object.keys(totals)
+ const left=data.filter(r=>r.event===tag&&!r.done)
+ const overlap=keys.find(n=>state.chosen.filter(i=>n in food[i][2]).length>1)
+ const other=left.some(r=>!state.managed.includes(r.id))
+ const pick=(k,t,c='',on=null,attrs='')=>'<button type="button" data-feast="'+k+'" class="'+c+'" '+(on===null?'':'aria-pressed="'+on+'" ')+attrs+'>'+t+'</button>'
+ const head='<div class="shopHead">'+sky+'<small>31 ДЕКАБРЯ　✦　СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Новогоднее меню</h2>'+btn('close','×','shopClose','aria-label="Закрыть"')+'</div>'
+ const counter='<div class="fmCount"><b>Человек за столом</b><div>'+pick('minus','−','',null,'aria-label="На одного меньше" '+(state.n<=1?'disabled':''))+'<b>'+state.n+'</b>'+pick('plus','＋','',null,'aria-label="На одного больше" '+(state.n>=20?'disabled':''))+'</div></div>'
+ const sets='<div class="fmSets">'+presets.map((p,i)=>pick('p'+i,names[i],'',state.chosen.length===p.length&&p.every(x=>state.chosen.includes(x)))).join('')+'</div>'
+ const cards='<div class="fmGrid">'+food.map(([name],i)=>{
+  const yes=state.chosen.includes(i)
+  return pick('d'+i,plate(i)+'<b>'+name+'</b><i>'+(yes?'✓':'＋')+'</i>','',yes)
+ }).join('')+'</div>'
+ const info=overlap?'<div class="fmNote"><b>'+overlap+' · '+qty(overlap,totals[overlap])+'</b><small>'+state.chosen.filter(i=>overlap in food[i][2]).map(i=>food[i][0]).join(' + ')+'</small></div>':''
+ const inventory=keys.length?pick('stock','Есть дома · '+keys.filter(n=>state.stock[n]).length+' из '+keys.length+'　'+(stockOpen?'▴':'▾'),'fmStock',null,'aria-expanded="'+stockOpen+'"'):''
+ const detail=stockOpen?dep.map(([group,...goods])=>{
+  const list=goods.filter(n=>keys.includes(n))
+  return list.length?'<h4>'+group+'</h4>'+list.map(n=>{
+   const i=keys.indexOf(n),has=state.stock[n]||0,need=totals[n],paid=bought(data,n)
+   return '<div class="fmItem">'+pick('h'+i,(has>=need?'✓':'＋'),'fmTick',has>=need,'aria-label="Есть дома · '+n+'"')+'<div><b>'+n+'</b><small>Нужно '+qty(n,need)+(paid?' · куплено '+qty(n,paid):'')+'</small></div><input type="number" min="0" step="1" max="99999" inputmode="numeric" data-stock="'+i+'" aria-label="Дома · '+n+'" value="'+has+'"><small>'+unit(n)+'</small></div>'
+  }).join(''):''
+ }).join(''):''
+ const status=shared?api.status():mock?'Пример · только до перезагрузки':'На этом устройстве · подключи общий календарь для обмена'
+ dlg.innerHTML=head+'<div class="fmBody">'+counter+sets+(other?'<p>Продукты уже добавлены с другого устройства. Меняй блюда там, а здесь отмечай покупки.</p>':'')+cards+info+inventory+detail+'<small>Порции примерные. Меню и запасы остаются здесь. В покупки автоматически попадают недостающие продукты.</small><small class="pairStatus">'+esc(status)+'</small></div><div class="fmFoot"><small role="alert">'+esc(err||warning)+'</small>'+pick('list','🛒　'+(shared?'Общие покупки':'Список покупок')+'<span>'+(left.length?'Меню · '+left.length:keys.length?'✓':'')+' →</span>')+'</div>'
+}
+async function act(k,value){
+ if(saving)return
+ if(k==='list'){inMenu=false;mode=0;team=false;paint();dlg.scrollTop=0;return}
+ if(k==='stock'){stockOpen=!stockOpen;paintMenu();return}
+ if(warning)return
+ const original=state,keys=Object.keys(sum(original))
+ err='';saving=true
+ function apply(){
+  const s=load(),before=mock?data:read()
+  if(JSON.stringify(original)!==JSON.stringify(s)){err='Меню изменилось. Проверь список и повтори.';return}
+  if(before.some(r=>r.event===tag&&!r.done&&!s.managed.includes(r.id))){err='Меняй меню на устройстве, где его составили.';return}
+  const i=Number(k.slice(1)),n=keys[i]
+  if(k==='minus'||k==='plus')s.n=Math.max(1,Math.min(20,s.n+(k==='plus'?1:-1)))
+  if(k[0]==='p'&&k!=='plus')s.chosen=presets[i].slice()
+  if(k[0]==='d')s.chosen=s.chosen.includes(i)?s.chosen.filter(x=>x!==i):[...s.chosen,i]
+  if(k[0]==='h')s.stock[n]=(s.stock[n]||0)>=sum(s)[n]?0:sum(s)[n]
+  if(k[0]==='q'){
+   if(!Number.isInteger(value)||value<0||value>99999){err='Введи целое количество от 0 до 99 999.';return}
+   s.stock[n]=value
+  }
+  if(!s.chosen.length)stockOpen=false
+  const next=reconcile(before,s)
+  if(mock){example=next;demoMenu=s}
+  else{
+   const prev=localStorage.getItem(slot)
+   localStorage.setItem(slot,JSON.stringify(s))
+   try{
+    if(shared)api.save(before,next,channelKey)
+    else localStorage.setItem(store,JSON.stringify(next))
+   }catch(e){if(prev===null)localStorage.removeItem(slot);else localStorage.setItem(slot,prev);throw e}
+  }
+  data=next
+  channel?.postMessage('refresh')
+ }
+ try{if(!mock&&navigator.locks)await navigator.locks.request(channelKey,apply);else apply()}
+ catch{err='Не удалось сохранить меню. Проверь подключение календаря и память устройства.'}
+ finally{saving=false;paintMenu();refresh()}
+}
+function departmentsFor(rows){
+ const meal=rows.filter(r=>r.event===tag&&r.d===0&&dep.some(g=>g.slice(1).includes(r.name)))
+ return group('Продукты',rows.filter(r=>r.d===0&&!meal.includes(r)))+
+  dep.map(([name,...goods])=>group(name,meal.filter(r=>goods.includes(r.name)))).join('')+
+  departments.slice(1).map((name,i)=>group(name,rows.filter(r=>r.d===i+1&&!meal.includes(r)))).join('')
+}
+return {paint:paintMenu,act,departmentsFor}
+}
+
+  const feast=holidayMenu()
   function paint(){
+   dlg.classList.toggle('fmDialog',inMenu)
+   if(inMenu)return feast.paint()
    const left=data.filter(x=>!x.done)
    const title='<div class="shopHead">'+sky+'<small>СНЕЖНЫЕ КАНИКУЛЫ</small><h2>Список покупок</h2><span role="status">'+(data.length?left.length?'Куплено <b class="shopNum shopRatio">'+(data.length-left.length)+' / '+data.length+'</b>':'Всё куплено '+badge(data):'На все 12 дней')+'</span>'+btn('close','×','shopClose','aria-label="Закрыть"')+'</div>'
    let body=''
@@ -17773,21 +17941,28 @@ const shopping=(()=>{
      body+='<small class="pairStatus" role="status">'+api.status()+'</small>'
      try{if(legacy().length&&!localStorage.getItem(channelKey+'-imported'))body+=btn('import','＋ Добавить местные покупки в общий список','shopImport')}catch{}
     }
+    body+=btn('feast','🍽 Новогоднее меню','fmLink')
     body+='<div class="shopPair"><span>Отмечает</span>'+[1,2].map(n=>btn('actor'+n,names[n],'','aria-pressed="'+(actor===n)+'"')).join('')+btn('team','Разделить','', 'aria-pressed="'+team+'"')+'</div>'
     if(team)body+='<small>Нажми на имя справа, чтобы сменить ответственного.</small>'
     if(!data.length)body+='<p>Добавь первую покупку. Её можно связать с мероприятием.</p>'
     else if(team)body+=[1,2,0].map(n=>group(['Без назначения','Беру я','Берёт супруга'][n],left.filter(x=>(x.owner||0)===n))).join('')+group('В корзине',data.filter(x=>x.done),true)
-    else if(mode===0)body+=departments.map((s,i)=>group(s,data.filter(x=>x.d===i))).join('')
-    else if(mode===1)body+=events.map(t=>group(desc(t),data.filter(x=>x.event===id(t)))).join('')+group('Без привязки',data.filter(x=>!events.some(t=>id(t)===x.event)))
+    else if(mode===0)body+=feast.departmentsFor(data)
+    else if(mode===1)body+=events.map(t=>group(desc(t),data.filter(x=>x.event===id(t)))).join('')+group('Новогоднее меню',data.filter(x=>x.event==='snow-menu-2027'))+group('Без привязки',data.filter(x=>x.event!=='snow-menu-2027'&&!events.some(t=>id(t)===x.event)))
     else body+=group('Осталось купить',left)+group('В корзине',data.filter(x=>x.done),true)
     body+=btn('add','＋ Добавить покупку','shopAdd')
    }
    dlg.innerHTML=title+'<div class="shopBody">'+body+'<small>'+ (warning||changeNote||(shared?'Общий список · для всех с кодом календаря':mock?'Пример · изменения только до перезагрузки':(navigator.onLine?'Общий список · вкладки этого браузера':'Без сети · покупки сохраняются на ПК')))+'</small></div>'
   }
+  dlg.onchange=ev=>{
+   if(inMenu&&ev.target.hasAttribute('data-stock'))feast.act('q'+ev.target.dataset.stock,Number(ev.target.value))
+  }
   dlg.onclick=ev=>{
+   const k=ev.target.closest('[data-feast]')?.dataset.feast
+   if(k)return feast.act(k)
    const a=ev.target.closest('[data-buy]')?.dataset.buy
    if(!a||saving)return
    if(a==='close')return dlg.close()
+   if(a==='feast'){inMenu=true;paint();dlg.scrollTop=0;return}
    if(a==='import'){if(confirm('Добавить местные покупки в семейный список? Похожие по названию и мероприятию пропускаются.'))save(-2,null);return}
    if(a==='delete'){if(confirm('Удалить покупку?')){save(editing,null)}return}
    const i=Number(a.replace(/^\D+/,''))
@@ -17806,6 +17981,7 @@ const shopping=(()=>{
    const f=new FormData(ev.target),name=f.get('product').trim()
    if(!name)return
    const x={name,qty:f.get('qty').trim()||'1 шт.',d:+f.get('dept'),event:id(events[+f.get('event')-1]),owner:+f.get("owner")}
+   if(editing>=0&&data[editing].event==='snow-menu-2027'&&x.name===data[editing].name&&!x.event)x.event='snow-menu-2027'
    if(editing<0)x.done=false
    save(editing,x)
   }
