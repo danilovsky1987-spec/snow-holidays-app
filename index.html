@@ -1657,6 +1657,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .shopHead .finished{font-size:24px}
 #frost .shopRow strong small{display:block;text-decoration:none}
 #frost .shopBody .shopDelete{color:#a7362c}
+
+#frost .shopBody .pairStatus{display:block;padding:9px;background:#e1f1e8;color:#105044;font-weight:600;border-radius:12px}
+#frost .shopBody .shopImport{background:#fff0cf;color:#744216;margin:6px 0}
 #frost .journal{width:min(480px,96vw);font:15px/1.4 system-ui;color:#143d42;--ivory:#faf5e9}
 #frost .journal button{background:none;border:none;min-height:44px;font:inherit;color:inherit;width:100%;padding:4px;border-radius:12px}
 #frost .journal [hidden]{display:none}
@@ -15353,6 +15356,115 @@ const kitSync=(()=>{
  return {field,change,extras,status,sync,schedule}
 })()
 
+// Separate per-calendar register. The check and buyer travel as one value.
+const shopSync=(()=>{
+ const actor=crypto.randomUUID(),slot=()=>room?.baseKey+'-shop-v1'
+ let timer,running=false,again=false,statusRoom,message=''
+ const valid=(f,v)=>({
+  name:typeof v==='string'&&v.length<=80&&!!v.trim(),
+  qty:typeof v==='string'&&v.length<=30,
+  event:typeof v==='string'&&v.length<=500,
+  d:Number.isInteger(v)&&v>=0&&v<6,
+  owner:[0,1,2].includes(v),check:[0,1,2,3].includes(v),removed:v===true
+ })[f]===true
+ function merge(a,b){
+  if(!b||typeof b!=='object'||Array.isArray(b))throw Error()
+  const out={...a}
+  for(const [k,v] of Object.entries(b)){
+   if(!/^[0-9a-f-]{36}:(name|qty|event|d|owner|check|removed)$/.test(k)||!Array.isArray(v)||v.length!==3||!Number.isSafeInteger(v[0])||typeof v[1]!=='string'||!valid(k.split(':')[1],v[2]))throw Error()
+   const old=out[k]
+   if(!old||v[0]>old[0]||v[0]===old[0]&&v[1]>old[1])out[k]=v
+  }
+  return out
+ }
+ const load=()=>merge({},JSON.parse(localStorage.getItem(slot())||'{}'))
+ function rows(data=load()){
+  const result=[]
+  for(const k of Object.keys(data).filter(k=>k.endsWith(':name'))){
+   const id=k.split(':')[0],get=f=>data[id+':'+f]?.[2]
+   if(get('removed'))continue
+   const check=get('check')||0
+   result.push({id,name:get('name'),qty:get('qty')||'1 шт.',d:get('d')||0,event:get('event')||'',owner:get('owner')||0,done:!!check,buyer:check===3?0:check})
+  }
+  return result
+ }
+ function guard(r){
+  if(!r||room!==r||blocked||demo||localStorage.getItem(ns)!==r.code)throw Error()
+ }
+ function status(){
+  if(!navigator.onLine)return 'Без сети · обмен при подключении'
+  return statusRoom===room?message:'Проверяю покупки…'
+ }
+ function notify(){window.dispatchEvent(new Event('snow-shopping'))}
+ function set(r,m){if(r===room){statusRoom=r;message=m;notify()}}
+ function schedule(){clearTimeout(timer);timer=setTimeout(sync,300)}
+ function store(data){
+  const raw=json(data)
+  if(utf.encode(raw).length>890000)throw Error()
+  if(localStorage.getItem(slot())!==raw)localStorage.setItem(slot(),raw)
+ }
+ function save(before,after,expected){
+  guard(room)
+  if(expected!==slot())throw Error()
+  const data=load()
+  function put(id,f,v){
+   const k=id+':'+f
+   if(!valid(f,v))throw Error()
+   data[k]=[Math.max(Date.now(),(data[k]?.[0]||0)+1),actor,v]
+  }
+  const prev=new Map(before.map(x=>[x.id,x]))
+  for(const x of after){
+   const old=prev.get(x.id)
+   prev.delete(x.id)
+   for(const f of ['name','qty','event','d','owner'])if(!old||x[f]!==old[f])put(x.id,f,x[f]??(f==='owner'||f==='d'?0:''))
+   if(!old||old.done!==x.done)put(x.id,'check',x.done?x.buyer||3:0)
+  }
+  for(const id of prev.keys())put(id,'removed',true)
+  localStorage.setItem(slot()+'-pending','1')
+  store(data);set(room,'Сохранено · ждёт обмена');schedule()
+ }
+ async function sync(){
+  if(!room||demo||blocked||document.hidden||!navigator.onLine)return
+  const r=room
+  if(running){again=true;return}
+  running=true
+  try{
+   guard(r)
+   const dest=await keys(r.code,'shopping-v1/')
+   guard(r)
+   const {box,tag}=await request(dest)
+   guard(r)
+   let remote={}
+   if(box!==null){
+    if(box.v!==2||box.data.length>1200100)throw Error()
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.iv),additionalData:dest.aad},dest.aes,decode(box.data))
+    remote=merge({},JSON.parse(text.decode(bytes)))
+   }
+   guard(r)
+   const data=merge(load(),remote)
+   store(data);notify()
+   if(Object.keys(data).some(k=>json(data[k])!==json(remote[k]))){
+    const iv=random(12)
+    const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:dest.aad},dest.aes,utf.encode(json(data)))
+    guard(r)
+    await request(dest,tag,{v:2,iv:encode(iv),data:encode(new Uint8Array(bytes))})
+   }
+   guard(r)
+   if(json(load())!==json(data))again=true
+   if(!again)localStorage.removeItem(slot()+'-pending')
+   set(r,again?'Сверяю изменения…':'✓ Покупки синхронизированы')
+  }catch(e){if(e.retry)again=true;set(r,'Ждёт обмена · повторю автоматически')}
+  finally{running=false;if(again){again=false;schedule()}}
+ }
+ function resume(){if(room&&(document.querySelector('.shopDlg')||localStorage.getItem(slot()+'-pending')))schedule()}
+ window.addEventListener('online',resume)
+ document.addEventListener('visibilitychange',resume)
+ window.addEventListener('storage',e=>{if(room&&e.key===slot())notify()})
+ setInterval(resume,5500)
+ setTimeout(resume,1500)
+ return {rows,save,slot,status,schedule,sync}
+})()
+
 // Immutable attachments, one encrypted index and independent ciphertext chunks.
 // No attachment bytes or identifiers are added to the calendar snapshot.
 const tickets=(()=>{
@@ -15961,7 +16073,7 @@ checkCopy();
   if(e.key===key||e.key===ideaKey||e.key===ns||e.key===room?.baseKey)mark('Нет связи','Изменения в другой вкладке. Обнови страницу.')
  });
  setInterval(resume,20000);init();
- return {archivePlan:()=>snapshot(plans),unpack,snapshot,verify,kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
+ return {archivePlan:()=>snapshot(plans),unpack,snapshot,verify,shopSync,kitSync,tickets,mount,saveCap,get cap(){return cap},dirty,identify,saveIdeas,unplan,get connected(){return !!room},get kitKey(){return (room?.baseKey||key)+'-day-extras'},get ideas(){return ideas}}
 })();
 
 // END PRIVATE SYNC
@@ -17150,38 +17262,52 @@ const shopping=(()=>{
  function open(){
   if(host.querySelector('.shopDlg'))return
   const mock=demo,events=[...items].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+  const shared=!mock&&cloud.connected,api=cloud.shopSync,channelKey=shared?api.slot():store
+  const roleStore=shared?localStorage:sessionStorage
+  const roleKey=channelKey+'-actor'
+  const legacy=()=>JSON.parse(localStorage.getItem(store)||'[]')
   const id=t=>t?(t[10]||JSON.stringify(t.slice(0,6))):''
   const desc=t=>label(t[0])+' · '+tm(t[1])+' · '+t[5]
   let data=[],warning='',editing=null
   let actor=1,team=false,changeNote='',saving=false
   const names=['Без назначения','Я','Супруга']
   const read=()=>{
+   if(shared){if(!cloud.connected||api.slot()!==channelKey)throw Error();return api.rows()}
    const rows=JSON.parse(localStorage.getItem(store)||'[]')
    if(!Array.isArray(rows))throw Error()
    return rows.map((x,i)=>({...x,id:x.id||'old-'+i+'-'+x.name}))
   }
-  try{actor=sessionStorage.getItem(store+'-actor')==='2'?2:1}catch{}
+  try{actor=roleStore.getItem(roleKey)==='2'?2:1}catch{}
   if(mock)data=example??=sample.map(([name,qty,d,j],i)=>({id:'demo'+i,name,qty,d,event:id(events.filter(t=>t[0]===2)[j]),done:i===1||i===4,buyer:i===1?2:i===4?1:0}))
   else try{data=read()}catch{warning='Не удалось прочитать покупки. Сохранение отключено.'}
   const dlg=document.createElement('dialog')
   dlg.className='navDialog shopDlg';dlg.setAttribute('aria-label','Список покупок')
   host.append(dlg)
-  const channel=!mock&&typeof BroadcastChannel==='function'?new BroadcastChannel(store):null
+  const channel=!mock&&typeof BroadcastChannel==='function'?new BroadcastChannel(channelKey):null
   const refresh=()=>{
    if(!dlg.open||saving||mock||editing!==null)return
    try{
     const fresh=read()
-    if(JSON.stringify(fresh)!==JSON.stringify(data)){data=fresh;changeNote='Список обновлён в другой вкладке';paint()}
+    if(JSON.stringify(fresh)!==JSON.stringify(data)){data=fresh;changeNote=shared?'':'Список обновлён в другой вкладке';paint()}
    }catch{warning='Не удалось прочитать список.';paint()}
   }
   const storageEvent=e=>{if(e.key===store)refresh()}
   const connection=()=>{if(editing===null&&!mock)paint()}
+  const synced=()=>{
+   if(!shared)return
+   if(api.slot()!==channelKey){dlg.close();return}
+   refresh()
+   const output=dlg.querySelector('.pairStatus')
+   if(output)output.textContent=api.status()
+  }
+  window.addEventListener('snow-shopping',synced)
   if(channel)channel.onmessage=refresh
   window.addEventListener('storage',storageEvent)
   window.addEventListener('focus',refresh)
   window.addEventListener('online',connection)
   window.addEventListener('offline',connection)
   dlg.onclose=()=>{
+   window.removeEventListener('snow-shopping',synced)
    channel?.close()
    window.removeEventListener('storage',storageEvent)
    window.removeEventListener('focus',refresh)
@@ -17194,7 +17320,12 @@ const shopping=(()=>{
    saving=true;dlg.inert=true
    const old=data[index]
    const apply=()=>{
-    const rows=mock?data:read()
+    const rows=mock?data:read(),before=shared?structuredClone(rows):[]
+    if(index===-2){
+     for(const x of legacy()){
+      if(!rows.some(y=>y.name.trim().toLowerCase()===x.name.trim().toLowerCase()&&y.event===(x.event||'')))rows.push({...x,id:crypto.randomUUID(),event:x.event||'',owner:x.owner||0})
+     }
+    }else{
     const j=old?rows.findIndex(x=>x.id===old.id):-1
     if(old&&j<0)changeNote='Покупку уже удалили в другой вкладке'
     else if(!old)rows.push({...patch,id:crypto.randomUUID()})
@@ -17205,14 +17336,18 @@ const shopping=(()=>{
      if(fields.some(k=>rows[j][k]!==old[k]&&rows[j][k]!==patch[k]))changeNote='Запись изменилась. Проверь её и повтори правку.'
      else for(const k of fields)rows[j][k]=patch[k]
     }
-    if(!mock)localStorage.setItem(store,JSON.stringify(rows))
+    }
+    if(shared){
+     api.save(before,rows,channelKey)
+     if(index===-2)localStorage.setItem(channelKey+'-imported','1')
+    }else if(!mock)localStorage.setItem(store,JSON.stringify(rows))
     data=rows
     channel?.postMessage('refresh')
     editing=null
    }
    changeNote=''
    try{
-    if(!mock&&navigator.locks)await navigator.locks.request(store,apply)
+    if(!mock&&navigator.locks)await navigator.locks.request(channelKey,apply)
     else apply()
    }catch{changeNote='Не удалось сохранить. Проверь свободное место.'}
    finally{saving=false;dlg.inert=false;paint();refresh()}
@@ -17244,6 +17379,10 @@ const shopping=(()=>{
     body='<form><label>Что купить<input name="product" required maxlength="80" value="'+esc(x.name)+'" placeholder="Например, мандарины"></label><label>Количество<input name="qty" maxlength="30" value="'+esc(x.qty)+'" placeholder="1 кг"></label><label>Отдел<select name="dept">'+options(departments,x.d)+'</select></label><label>Мероприятие<select name="event">'+options(['Без привязки',...events.map(desc)],events.findIndex(t=>id(t)===x.event)+1)+'</select></label><label>Кто берёт · необязательно<select name="owner">'+options(names,x.owner||0)+'</select></label><button class="shopAdd">Сохранить</button>'+btn('cancel','Отмена')+(editing>=0?btn('delete','Удалить покупку','shopDelete'):'')+'</form>'
    }else{
     body='<div class="shopTabs">'+['По отделам','К планам','В магазине'].map((s,i)=>btn('mode'+i,s,'','aria-pressed="'+(mode===i)+'"')).join('')+'</div>'
+    if(shared){
+     body+='<small class="pairStatus" role="status">'+api.status()+'</small>'
+     try{if(legacy().length&&!localStorage.getItem(channelKey+'-imported'))body+=btn('import','＋ Добавить местные покупки в общий список','shopImport')}catch{}
+    }
     body+='<div class="shopPair"><span>Отмечает</span>'+[1,2].map(n=>btn('actor'+n,names[n],'','aria-pressed="'+(actor===n)+'"')).join('')+btn('team','Разделить','', 'aria-pressed="'+team+'"')+'</div>'
     if(team)body+='<small>Нажми на имя справа, чтобы сменить ответственного.</small>'
     if(!data.length)body+='<p>Добавь первую покупку. Её можно связать с мероприятием.</p>'
@@ -17253,18 +17392,19 @@ const shopping=(()=>{
     else body+=group('Осталось купить',left)+group('В корзине',data.filter(x=>x.done),true)
     body+=btn('add','＋ Добавить покупку','shopAdd')
    }
-   dlg.innerHTML=title+'<div class="shopBody">'+body+'<small>'+ (warning||changeNote||(mock?'Пример · изменения только до перезагрузки':(navigator.onLine?'Общий список · вкладки этого браузера':'Без сети · покупки сохраняются на ПК')))+'</small></div>'
+   dlg.innerHTML=title+'<div class="shopBody">'+body+'<small>'+ (warning||changeNote||(shared?'Общий список · для всех с кодом календаря':mock?'Пример · изменения только до перезагрузки':(navigator.onLine?'Общий список · вкладки этого браузера':'Без сети · покупки сохраняются на ПК')))+'</small></div>'
   }
   dlg.onclick=ev=>{
    const a=ev.target.closest('[data-buy]')?.dataset.buy
    if(!a||saving)return
    if(a==='close')return dlg.close()
+   if(a==='import'){if(confirm('Добавить местные покупки в семейный список? Похожие по названию и мероприятию пропускаются.'))save(-2,null);return}
    if(a==='delete'){if(confirm('Удалить покупку?')){save(editing,null)}return}
    const i=Number(a.replace(/^\D+/,''))
    if(a.startsWith('check')){return save(i,{done:!data[i].done,buyer:data[i].done?0:actor})}
    if(a.startsWith('mode')){mode=i;team=false}
    if(a==='team')team=!team
-   if(a.startsWith('actor')){actor=i;if(!mock)try{sessionStorage.setItem(store+'-actor',String(i))}catch{}}
+   if(a.startsWith('actor')){actor=i;if(!mock)try{roleStore.setItem(roleKey,String(i))}catch{}}
    if(a.startsWith('assign'))return save(i,{owner:((data[i].owner||0)+1)%3})
    if(a==='fold')fold=!fold
    if(a==='cancel'){editing=null;refresh()}
@@ -17279,7 +17419,7 @@ const shopping=(()=>{
    if(editing<0)x.done=false
    save(editing,x)
   }
-  paint();dlg.showModal()
+  paint();dlg.showModal();if(shared)api.schedule()
  }
  return {entry}
 })()
@@ -17603,7 +17743,7 @@ const archive=(()=>{
  async function capture(){
   const plan=structuredClone(cloud.archivePlan()),kit=[],old=day
   try{for(day=0;day<12;day++)kit.push(packDay.exportDay(list(day).map(event)))}finally{day=old}
-  const shopping=JSON.parse(localStorage.getItem(key+'-local-shopping-v1')||'[]')
+  const shopping=cloud.connected?cloud.shopSync.rows():JSON.parse(localStorage.getItem(key+'-local-shopping-v1')||'[]')
   const notes=await diary.notes(),docs=[]
   for(const x of await cloud.tickets.cached()){
    const y={...x}
