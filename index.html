@@ -1646,6 +1646,34 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .myDay .md-phone .shPlan{font:normal 22px Georgia,serif;margin:14px 0 4px}
 #frost .myDay .md-phone .md-head:not(.md-hero)+.md-inside .sh{margin-top:0}
 #frost .myDay .md-phone .md-hero .md-counter{font-size:clamp(26px,8.6cqw,40px);max-width:56%}
+@media screen and (max-width:650px){
+ #frost .myDay .md-phone .md-inside[data-panel]:not([data-panel="more"])>.winterTools,
+ #frost .myDay .md-phone .md-inside[data-panel]:not([data-panel="plan"])>:is(.md-line,.wxBox,.shPlan),
+ #frost .myDay .md-phone .md-inside:is([data-panel="more"],[data-panel="plan"])>.sh,
+ #frost .myDay .md-phone .shTools:empty{display:none}
+ #frost .myDay .md-phone:has([data-panel="more"]) .md-head{display:none}
+ #frost .myDay .md-phone .md-inside[data-panel="plan"]{padding-top:10px}
+ #frost .myDay .md-phone:has(.seasonNav) .md-hero{height:clamp(172px,47cqw,210px)}
+ #frost .myDay .md-phone:has(.seasonNav) .md-hero .md-lead{margin-top:9px}
+ #frost .myDay .md-phone:has(.seasonNav) .md-hero .md-counter{font-size:clamp(34px,12cqw,54px);white-space:nowrap}
+ #frost .myDay .md-phone .sh .shCard h3{font-size:clamp(20px,6cqw,26px)}
+ #frost .myDay .md-phone .sh .shCard{padding:13px}
+ #frost .myDay .md-phone:has(.seasonNav) .md-hero .md-counter.longClock{font-size:8.6cqw}
+ #frost .myDay .md-phone .winterSync{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:10px}
+ #frost .myDay .md-phone .winterSync>b{font:29px Georgia}
+ #frost .myDay .md-phone .winterSync .cloudMeter{width:auto;padding:8px 12px;gap:9px;background:var(--paper);border:1px solid var(--ed)}
+ #frost .myDay .md-phone .winterTools .shWx{background:var(--mint);padding:9px 12px;gap:8px;margin:6px 0}
+ #frost .myDay .md-phone .winterTools .shWx svg{width:27px;height:27px}
+ #frost .myDay .md-phone .sh .winterFeed{display:grid;gap:11px;padding:12px 0 0}
+ #frost .myDay .md-phone .sh .winterFeed .shJump{position:relative;isolation:isolate;overflow:hidden;min-height:105px;color:#fffbec;border-radius:18px;background:#143946;padding:13px 38% 13px 15px;box-shadow:0 3px #e4dfd0}
+ #frost .myDay .md-phone .sh .winterFeed .shJump .winterArt{position:absolute;inset:0;z-index:-1;padding:0;border-radius:0}
+ #frost .myDay .md-phone .winterArt svg{height:100%;width:45%;position:absolute;bottom:0;right:0;mask-image:linear-gradient(90deg,transparent,#000 29%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 29%)}
+ #frost .myDay .md-phone .sh .winterFeed .shJump .winterCopy{padding:0;background:none}
+ #frost .myDay .md-phone .winterCopy b{display:block;font:normal clamp(19px,5.5cqw,24px)/1.08 Georgia,serif;margin:4px 0}
+ #frost .myDay .md-phone .winterCopy strong{font-size:13px;color:#ffe399}
+ #frost .myDay .md-phone .sh .winterFeed .winterCopy small{color:#fff6e1}
+ #frost .myDay .md-phone .sh .winterPlan{justify-content:center;color:#155e54;background:#e1eee5;margin-top:12px;font-weight:600}
+}
 
 #frost .sh .winterSuggest{display:flex;width:100%;justify-content:center;background:#ffefc8;color:#644019;border:1px solid #ecd5a3;border-radius:16px;margin:10px 0;font-weight:bold;min-height:46px}
 #frost dialog.pickWinter{box-sizing:border-box;width:min(460px,96vw);max-width:96vw;max-height:94vh;max-height:94dvh;padding:0;border:0;border-radius:24px;margin:auto;background:#faf6eb;color:#133e42;overflow:auto;overscroll-behavior:contain;font:15px/1.35 system-ui}
@@ -16427,7 +16455,7 @@ const center=(()=>{
    return
   }
   const anchor=main.querySelector('.crest,.sample,.cover,.bankHead,.findHead,.md-nav,.budgetNav');
-  anchor?.append(meter);
+  (main.querySelector('.winterSync')||anchor)?.append(meter);
   if(!room&&!blocked&&!busy&&anchor&&view!==3&&view!==4&&view!==5&&view!==7){
    if(main.querySelector('.days'))anchor.after(quickPair,welcome);
    else anchor.after(welcome)
@@ -17411,7 +17439,7 @@ function clock(){
  return demo?{d:2,time:555}:{d,time:date.getHours()*60+date.getMinutes()}
 }
 const inside=d=>d>=0&&d<12
-function reset(){departID=null;expanded=packing=null;lastCurrent=undefined}
+function reset(){departID=null;expanded=packing=null;lastCurrent=undefined;homePanel=''}
 function open(selected){
  reset()
  const {d}=clock()
@@ -17446,6 +17474,22 @@ function albumHome(){
   show()
  }).catch(()=>{box.textContent='Не удалось открыть дневник в этом браузере.'})
 }
+let homePanel=''
+const phoneHome=matchMedia('(max-width:650px)')
+function fitHome(){
+ if(view!==5||edit||!main.querySelector('.seasonNav')||phoneHome.matches===!!main.querySelector('.winterMore'))return
+ const dialog=host.querySelector('dialog[open]')
+ if(dialog){dialog.addEventListener('close',fitHome,{once:true});return}
+ homePanel='';draw()
+}
+phoneHome.addEventListener('change',fitHome)
+function showHomePanel(){
+ const body=main.querySelector('.md-inside')
+ body.dataset.panel=homePanel
+ const more=body.querySelector('.winterMore')
+ more.textContent=homePanel?'← Назад':'•••  Ещё'
+ more.setAttribute('aria-expanded',String(!!homePanel))
+}
 function polishDay(){
  countdown.update()
  const body=main.querySelector('.md-inside'),line=body.querySelector('.md-line'),nav=body.querySelector('.md-nav')
@@ -17457,6 +17501,37 @@ function polishDay(){
  }
  body.append(nav)
  nav.classList.add('seasonNav')
+ if(!phoneHome.matches)return
+ const counter=main.querySelector('.md-counter')
+ if(counter&&counter.textContent.length>7)counter.classList.add('longClock')
+ const home=body.querySelector('.sh')
+ const tools=document.createElement('div')
+ tools.className='winterTools'
+ tools.innerHTML='<div class="winterSync"><b>Ещё</b></div>'
+ const weatherButton=home.querySelector('.shWx')
+ const switchPanel=value=>{
+  homePanel=value
+  showHomePanel()
+  host.scrollIntoView({block:'start'})
+ }
+ nav.insertAdjacentHTML('beforeend','<button type="button" class="winterMore"></button>')
+ nav.lastElementChild.onclick=()=>switchPanel(homePanel?'':'more')
+ if(line){
+  home.insertAdjacentHTML('beforeend','<button type="button" class="winterPlan">Весь план дня　›</button>')
+  home.lastElementChild.onclick=()=>switchPanel('plan')
+ }
+ const wx=body.querySelector(':scope > .wxBox')
+ for(const node of [...body.children]){
+  if(node===home||node===nav||node===line||node===wx||node.matches('.md-end,.md-status'))continue
+  tools.append(node)
+ }
+ body.insertBefore(tools,nav)
+ const idea=home.querySelector('.winterSuggest')
+ if(idea&&line)tools.querySelector('.winterSync').after(idea)
+ if(weatherButton)tools.insertBefore(weatherButton,tools.querySelector('.shPlan'))
+ if(line)line.before(tools.querySelector('.shPlan').cloneNode(true))
+ else if(homePanel==='plan')homePanel=''
+ showHomePanel()
 }
 function polishOverview(){
  if(view===1&&!edit)main.querySelector('[data-a=myDate]')?.insertAdjacentHTML('afterend',sharePlan.entry(day))
@@ -17789,6 +17864,14 @@ function updatePacking(rows){
  const all=packDay.collect(rows),left=all.filter(x=>!x.done)
  slot.innerHTML=ico('bag',21)+'<span><b>'+(left.length?'Осталось взять':all.length?'Всё собрано ✓':'Сборы в дорогу')+'</b><small>'+(left.length?esc(left.slice(0,2).map(x=>x.name).join(', '))+(left.length>2?' и ещё '+(left.length-2):''):all.length?'В рюкзаке · '+all.length:'Добавить вещи')+'</small></span>'+ico('right')
 }
+function winterFeed(later,action){
+ if(!later.length)return ''
+ return '<div class="winterFeed shList">'+later.map(x=>{
+  const art=x.pic==null?printArt(iconFor(x.t[4])).replace('0 0 260 118','110 0 120 118'):scene(x.pic,true)
+  const tint=['#435c81','#60496e','#155b64','#994234'][x.pic]||'#245752'
+  return action(x,'<span class="winterArt" style="background:'+tint+'">'+art+'</span><span class="winterCopy"><strong>'+when(x.at,day)+(x.leave<x.at?' · Выезд '+when(x.leave,day):'')+'</strong><b>'+esc(x.t[5])+'</b>'+(x.t[6]?'<small>'+esc(x.t[6])+'</small>':'')+'</span>')
+ }).join('')+'</div>'
+}
 function smartHome(rows,active,d,time){
  const inside=main.querySelector('.md-inside'),nav=inside.querySelector('.md-nav')
  const home=document.createElement('div')
@@ -17810,6 +17893,7 @@ function smartHome(rows,active,d,time){
  (demo?'<button type="button" data-a="day'+day+'">Открыть план дня →</button>':'<button type="button" data-a="ideas">Открыть копилку идей →</button>')+'</div>'
  const feed=later.length?'<div class="shList"><b>Дальше по плану</b>'+later.slice(0,2).map(x=>action(x,'<time>'+tm(x.leave)+'</time><span><b>'+esc(x.t[5])+'</b><small>'+(x.leave<x.at?'Выезд · начало в '+when(x.at,day):esc(x.t[6]||'Без выезда'))+'</small></span>'+ico('right'))).join('')+(later.length>2?'<button type="button" data-a="day'+day+'">Ещё '+(later.length-2)+' →</button>':'')+'</div>':''
  home.innerHTML=focus+todayIdeas.entry(day)+'<div class="shTools md-box">'+(e?'<button type="button" class="shBag" data-a="packDay"></button>':'')+'<button type="button" class="shWx"></button></div>'+feed
+ if(phoneHome.matches&&later.length)home.querySelector('.shList').outerHTML=winterFeed(later,action)
  inside.prepend(home)
  const notice=inside.querySelector(':scope > .md-status')
  if(notice&&!e)notice.remove()
@@ -17828,9 +17912,12 @@ function smartHome(rows,active,d,time){
 
  function jump(j,forecast=false){
   const x=rows[j]
+  if(matchMedia('(max-width:650px)').matches)homePanel='plan'
   if(x&&expanded!==x.id){expanded=x.id;packing=null;draw()}
+  else if(homePanel==='plan')showHomePanel()
   const target=forecast?(main.querySelector('.wxTrip:not(:empty)')||main.querySelector('.wxBox')):main.querySelectorAll('.md-stop')[j]
   target?.scrollIntoView({block:'center'})
+  if(!forecast&&homePanel==='plan')target?.nextElementSibling?.scrollIntoView({block:'center'})
  }
  wx.onclick=()=>jump(rows.indexOf(e),true)
  weather.brief(e,wxMinute,wx)

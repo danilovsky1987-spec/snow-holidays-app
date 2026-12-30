@@ -1,7 +1,7 @@
 // Only public files of this app. No pair links, user records or Firebase responses.
 const prefix='snow-holidays-app-shell-';
-const files={"index.html":"a24f39067ab8eab573127c8590f625a37045cd0718fcafd4581afe3cf1ba3502","manifest.webmanifest":"5907b8816c748b91fb5748d513eed479e02f2bd2b36350e67c1ec6b45dbf9a97","icon-32.png":"b7a007d2391a0064438053a0e54b2ba38e861df49b1d3bf1116ee07655ff2f90","icon-180.png":"1e4b604c21d2830964ba42e23e4e8e7463a6b93cddfd49a1c8af4e780c607249","icon-192.png":"c5e72e4fd4dbdeb1c6c87dd037d490b1602b2be7b40f088f3cc7ed5447ec6bf1","icon-512.png":"22b389e60a0b13eb65f0d6df4b15962c9d8e8c1e880feebba10902cbc79d0a5d"};
-const cacheName=prefix+'dc19052aa628e0c53080';
+const files={"index.html":"5c015c0188eb632350565ef21523b0b7058b4456a7370af8d24959a7fcd356d6","manifest.webmanifest":"5907b8816c748b91fb5748d513eed479e02f2bd2b36350e67c1ec6b45dbf9a97","icon-32.png":"b7a007d2391a0064438053a0e54b2ba38e861df49b1d3bf1116ee07655ff2f90","icon-180.png":"1e4b604c21d2830964ba42e23e4e8e7463a6b93cddfd49a1c8af4e780c607249","icon-192.png":"c5e72e4fd4dbdeb1c6c87dd037d490b1602b2be7b40f088f3cc7ed5447ec6bf1","icon-512.png":"22b389e60a0b13eb65f0d6df4b15962c9d8e8c1e880feebba10902cbc79d0a5d"};
+const cacheName=prefix+'c53635a91ece8302c546';
 const root=self.registration.scope;
 const urlFor=name=>new URL(name,root).href;
 async function verified(name){
