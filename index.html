@@ -1648,6 +1648,37 @@ svg.leaflet-image-layer.leaflet-interactive path {
 }
 @media print{#frost .todayRibbon{display:none}}
 #frost .land.land .days .tile{align-self:start}
+#frost .ny27{isolation:isolate;text-align:center;position:relative;overflow:hidden;font:15px/1.25 system-ui;font-variant-numeric:tabular-nums;--page:#f8f3e7}
+#frost .ny27 svg{display:block}
+#frost .land .nyMini{display:flex;justify-content:center;align-items:center;background:#10554e;color:#fffbe9;margin:5px var(--pad,12px) 10px;min-height:74px;border-radius:17px;padding:9px 12px}
+#frost .nyWire{position:absolute;top:-7px;left:0;width:100%;height:100%;z-index:-1;opacity:.82}
+#frost .nyBand{display:flex;gap:7px;align-items:center;text-align:left;border-radius:14px;background:#10554ee8;padding:2px 10px;font-size:13px}
+#frost .nyBand svg{width:45px;height:48px}
+#frost .nyBand .nyTime{font:bold clamp(17px,5vw,22px) Georgia;color:#ffdf97}
+#frost .myDay .md-phone .nyHero{color:#fff9df;background:linear-gradient(165deg,#0b2939,#10515b 77%,#568496);padding:16px 0 0}
+#frost .nyHero .nyDate{font:650 11px system-ui;color:#ffde90;letter-spacing:1.6px}
+#frost .nyHero .nyTitle{font:normal clamp(26px,8.7cqw,36px)/1.15 Georgia;margin:7px 0 10px}
+#frost .nyHero .sky{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#frost .nyHero .village{width:100%;height:auto;margin-top:7px}
+#frost .nyHero .nyDigits{display:flex;align-items:center;justify-content:center;gap:1.5cqw;font-size:13px}
+#frost .nyHero .nyDigits i{font:normal 26px Georgia;color:#ffdc8b;margin-bottom:21px}
+#frost .myDay .md-phone .nyDigits b{display:block;background:#fff9e8;color:#133d43;font:normal clamp(32px,10.6cqw,46px)/1 Georgia;font-variant-numeric:tabular-nums;width:20cqw;padding:9px 0;border-radius:14px;box-shadow:0 3px #d3d1bc;margin-bottom:7px}
+#frost .myDay .md-phone .ny-dial{background:radial-gradient(ellipse at center,#406576,#162e45)}
+#frost .nyHero .clock{width:min(58cqw,212px);height:auto;margin:8px auto 0}
+#frost .ny-dial .nyTitle{font-size:25px;margin:4px 0}
+#frost .nyHero .nyTime{color:#ffdc87;font:600 22px system-ui;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#frost .ny-dial .village{margin-top:8px}
+#frost .ny-greeting.nyHero .nyTime{font:normal 56px Georgia;letter-spacing:4px}
+#frost .ny-greeting .burst{transform-box:fill-box;transform-origin:center;animation:snowBloom 1.6s ease-out 3}
+#frost .ny-greeting .burst:nth-child(even){animation-delay:.4s}
+@keyframes snowBloom{0%{transform:scale(.08);opacity:.15}60%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:.65}}
+@media(prefers-reduced-motion:reduce){#frost .ny-greeting .burst{animation:none}}
+#frost .myDay .md-phone .md-head.nyReplaced{display:flex;align-items:center;justify-content:center;gap:8px;height:auto;background:none;padding:0 8px 6px;flex-wrap:wrap}
+#frost .myDay .md-phone .md-head.nyReplaced>:is(svg,.md-date,h2){display:none}
+#frost .myDay .md-phone .md-head.nyReplaced .md-lead{margin:0;color:#254f4b;font:600 15px system-ui}
+#frost .myDay .md-phone .md-head.nyReplaced .md-counter{font:600 17px system-ui;color:#a6382c;letter-spacing:0;max-width:none}
+#frost .myDay .md-phone .md-head.nyReplaced+.md-inside .sh{margin-top:5px}
+@media print{#frost .ny27{display:none}}
 #frost button.shopOpen,#frost .myDay .md-phone button.shopOpen{background:#ffedc8;color:#774322;padding:11px 14px;justify-content:center;font-weight:600;border-radius:15px;min-height:44px;margin:6px 0}
 #frost .land .shopOpen{width:100%;grid-column:1/-1}
 #frost .shopDlg{--ivory:#faf5e9;width:min(440px,96vw);font:15px/1.3 system-ui;color:#143e40}
@@ -17182,6 +17213,7 @@ function albumHome(){
  }).catch(()=>{box.textContent='Не удалось открыть дневник в этом браузере.'})
 }
 function polishDay(){
+ countdown.update()
  const body=main.querySelector('.md-inside'),line=body.querySelector('.md-line'),nav=body.querySelector('.md-nav')
  const plan=body.querySelector('.shPlan')
  if(line&&plan){
@@ -17194,6 +17226,7 @@ function polishDay(){
 }
 function polishOverview(){
  if(view!==0||edit||demo)return
+ countdown.update()
  const today=clock().d
  main.querySelectorAll('.tile[data-a^="day"]').forEach(tile=>{
   const d=Number(tile.dataset.a.slice(3))
@@ -17218,6 +17251,84 @@ function polishOverview(){
  }
 }
 
+
+const countdown=(()=>{
+const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+const path=(d,c,s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round"/>'
+const g=(x,y,z,a)=>'<g transform="translate('+x+' '+y+') scale('+z+')">'+a+'</g>'
+const turn=(i,a)=>'<g transform="rotate('+i+')">'+a+'</g>'
+const star=(x,y,z)=>g(x,y,z,path('M0 -10L3 -3 10 0 3 3 0 10 -3 3 -10 0 -3 -3Z','#ffce65'))
+const tree=(x,y,s,lit)=>g(x,y,s,path('M-4 0V-42H4V0','#834632')+repeat(3,i=>g(0,-8-i*21,1-i*.2,path('M0 -53L-35 0Q0 10 35 0Z',i%2?'#207363':'#105442')+path('M0 -53L-23 -18Q-10 -13 0 -18Q12 -12 23 -18Z','#f2fbff')+(lit?repeat(5,j=>dot(j*10-20,-8+(j%2)*4,3,j%2?'#ff805d':'#ffdc71')):'')))+(lit?star(0,-86,1.2):''))
+const house=(x,y,z)=>g(x,y,z,path('M-30 0V-34L0 -60 30 -34V0Z','#b84d32')+path('M-34 -32L0 -61 34 -32','none','#fffbed',7)+dot(0,-38,4,'#ffdb7e')+repeat(2,j=>g(j*28-14,-16,1,path('M-7 -8H7V7H-7Z','#ffde80','#713732')+path('M0 -8V7M-7 0H7','none','#a35b39'))))
+const gift=(x,y,z,c)=>g(x,y,z,path('M-15 0V-22H15V0Z',c)+path('M-17 -20H17M0 -22V0','none','#ffd673',4)+path('M0 -22Q-22 -39 -13 -28L0 -22Q22 -39 13 -28Z','none','#ffc04f',2))
+const fire=(x,y,z,c)=>g(x,y,z,'<g class="burst">'+repeat(16,i=>turn(22.5*i,path('M0 -5V-'+(i%2?34:25),'none',c,1.8)+dot(0,-40,1.8,c)))+'</g>')
+const lights=path('M-5 10Q90 84 185 24T375 14','none','#0c342d',2)+repeat(13,i=>{const x=i*30,y=i<7?13+1.35*x*.55-.0037*x*x:27-.49*(x-180)+.0024*(x-180)**2;return g(x,y,1,path('M0 0V12','none','#274f43',2)+dot(0,15,8,'#ffde7025')+dot(0,15,4,i%3===1?'#f58565':'#ffe09c'))})
+const svg=(view,a,c='')=>'<svg class="'+c+'" viewBox="'+view+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+a+'</svg>'
+const village=won=>svg('0 0 360 150',path('M0 98L82 49 141 85 221 38 360 98V150H0','#4e8091')+path('M185 59L221 38 266 58 225 48 218 54 210 49Z','#c0dbe1')+dot(287,31,18,'#ffe5a1')+dot(294,24,17,'#185464')+fire(72,39,.82,'#ffcf68')+fire(122,23,.46,'#ff9870')+(won?fire(232,28,.67,'#ffe0a2')+fire(331,41,.6,'#ff947c'):'')+path('M0 98Q160 73 360 92V150H0','#a7ccd7')+repeat(11,i=>tree(i*37,99+i%3*4,.48+i%3*.12))+house(109,113,.86)+house(260,107,1)+house(312,110,.68)+path('M0 112Q75 97 162 111T360 104V150H0','#e3f0f0')+tree(26,123,1.09)+tree(54,123,.74)+tree(345,124,1.27)+tree(187,123,1.34,true)+gift(156,126,.78,'#ca4032')+gift(211,119,.64,'#bf372c')+gift(227,126,.75,'#d28937')+path('M0 136Q60 117 172 132T360 123V150H0','var(--page)'),'village')
+const snow=svg('0 0 360 340',repeat(95,i=>dot(i*113%358,i*i*17%339,.55+i%4*.29,'#f4f7eed1'))+star(31,81,.6)+star(320,69,.55),'sky')
+const icon=i=>svg('0 0 60 60',[tree(30,56,.54,true),house(30,51,.66),gift(30,48,1.32,'#c5422d'),g(29,32,1,path('M-22 6H16Q30 5 24 -7M-12 5L-16 -6M12 5L8 -6','none','#80402b',3)+path('M-21 -8H13','none','#cb422c',8))][i])
+const pad=n=>String(n).padStart(2,'0')
+function dial(s){
+const hand=(angle,len,w,c)=>turn(angle,path('M0 6V-'+len,'none',c,w))
+return svg('0 0 220 220',g(110,110,1,dot(0,0,108,'#112e3b')+dot(0,0,105,'#f6d193')+dot(0,0,101,'#214553')+dot(0,0,95,'#fff4da')+repeat(60,i=>turn(i*6,path('M0 -91V-'+(i%5?88:83),'none',i%5?'#c0a77e':'#9b6334',i%5?1:2)))+repeat(12,i=>'<text x="'+Math.sin(i*Math.PI/6)*71+'" y="'+(6-Math.cos(i*Math.PI/6)*71)+'" font-size="17" text-anchor="middle" fill="#19434a" font-family="Georgia">'+(i||12)+'</text>')+star(0,29,.56)+hand(-s/120,44,6,'#164448')+hand(-s/10,62,4,'#164448')+hand(-s*6,80,1.8,'#bd352e')+dot(0,0,6,'#c68b3f')+dot(0,0,3,'#ac3429')),'clock')
+}
+let timer
+function update(){
+ clearTimeout(timer)
+ if(demo||edit||document.hidden||![0,5].includes(view))return
+ const now=new Date(),target=new Date(2027,0,1),delta=target-now
+ const today=clock().d
+ const anchor=view===0?main.querySelector('.land .crest'):main.querySelector('.md-phone>.md-head')
+ if(!anchor)return
+ let box=main.querySelector('.ny27')
+ const stop=()=>{box?.remove();anchor.classList.remove('nyReplaced')}
+ if((view===5&&(day!==today||today<0))||delta<=-900000||now.getFullYear()<2026){stop();return}
+ const seconds=Math.max(0,Math.ceil(delta/1000)),won=delta<=0
+ const phase=won?'greeting':today<0?'strip':seconds<=900?'dial':'card'
+ const mini=view===0
+ if(!box){
+  box=document.createElement('div')
+  if(mini)anchor.after(box)
+  else anchor.before(box)
+ }
+ if(box.dataset.phase!==phase){
+  box.dataset.phase=phase
+  box.className='ny27 '+(mini?'nyMini':'nyHero')+' ny-'+phase
+  if(mini){
+   box.innerHTML=svg('0 0 360 85',lights,'nyWire')+'<div class="nyBand">'+icon(won?2:0)+'<div><div>'+(won?'С Новым годом!':'До Нового года')+'</div><div class="nyTime" role="timer"></div></div></div>'
+  }else{
+   anchor.classList.add('nyReplaced')
+   box.innerHTML=snow+'<div class="nyDate">✦　'+(won?'1 ЯНВАРЯ 2027':'31 ДЕКАБРЯ 2026')+'　✦</div>'+
+    (phase==='dial'?dial(seconds):'')+
+    '<div class="nyTitle">'+(won?'С Новым годом!':phase==='dial'?'До боя курантов':'До Нового года')+'</div>'+
+    (phase==='card'?'<div class="nyDigits" role="timer">'+['часы','минуты','секунды'].map(t=>'<div><b></b>'+t+'</div>').join('<i>:</i>')+'</div>':'<div class="nyTime" role="timer"></div>')+
+    village(won)
+  }
+ }
+ const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60
+ const parts=[h,m,s].map(pad)
+ const out=box.querySelector('.nyTime')
+ if(out){
+  const daysLeft=Math.floor(h/24)
+  out.textContent=won?'2027':daysLeft?daysLeft+' дн. '+pad(h%24)+' ч '+pad(m)+' мин':parts.join(' : ')
+ }else box.querySelectorAll('.nyDigits b').forEach((b,i)=>b.textContent=parts[i])
+ if(!mini&&phase==='dial'){
+  const hands=box.querySelectorAll('.clock g[transform^="rotate"]')
+  ;[-seconds/120,-seconds/10,-seconds*6].forEach((angle,i)=>hands[hands.length-3+i].setAttribute('transform','rotate('+angle+')'))
+ }
+ const delay=won?900000+delta:seconds>86400?(delta-1)%60000+1:(delta-1)%1000+1
+ timer=setTimeout(()=>{
+  if(document.hidden||edit||demo)return
+  if(clock().d!==calendarDay)tick()
+  update()
+ },Math.max(1,delay))
+}
+function resume(){if(!document.hidden){tick();update()}}
+window.addEventListener('pageshow',resume)
+document.addEventListener('visibilitychange',resume)
+return {update}
+})()
 
 function initial(){
  const {d}=clock()
@@ -19801,7 +19912,7 @@ function tick(){
  if(lastTick!==[d,time,demo].join('/'))draw()
 }
 setInterval(tick,5000)
-document.addEventListener('visibilitychange',tick)
+// countdown.resume also refreshes the date on wake
 return {sky,diary,initial,albumHome,polishOverview,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+places.entry(false)+shopping.entry()+diary.entry()+archive.entry()}
 })()
 
