@@ -1592,6 +1592,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
  #frost .myDay{margin:-8px}
  #frost .myDay .md-phone{border-radius:16px}
 }
+#frost .myDay .rideNow .md-hero .md-counter{font-size:clamp(30px,10cqw,48px);max-width:65%}
+#frost .myDay .rideNow .md-hero h2{font-size:clamp(22px,7cqw,31px)}
+#frost .myDay .rideNow .rideMeta,#frost .myDay .rideNow .rideAdjust{display:flex;align-items:center;gap:5px;justify-content:space-between;margin:11px 0}
+#frost .myDay .rideNow .rideMeta{font-size:13px;flex-wrap:wrap}
+#frost .myDay .rideNow .rideMeta strong{padding:6px 10px;color:#165446;background:#dcecdf;border-radius:18px}
+#frost .myDay .rideNow .rideMeta .behind{background:#fce2cf;color:#962e1d}
+#frost .myDay .rideNow :is(.rideAdjust,.rideTimeline){background:#fffdf7;border:1px solid #e5decb;border-radius:16px;box-shadow:0 3px #e7e0d2;padding:10px;text-align:center}
+#frost .myDay .rideNow button[data-ride]{justify-content:center;background:#dfece3;color:#145649;font-weight:600;margin:9px 0}
+#frost .myDay .rideNow .rideAdjust button{width:21%;background:#f0ecdf;margin:0}
+#frost .myDay .rideNow .rideAdjust button:disabled{opacity:.48}
+#frost .myDay .rideNow .rideAdjust b{display:block;font:26px Georgia}
+#frost .myDay .rideNow .rideAdjust small,#frost .myDay .rideNow .rideMap small{font-size:12px;color:#4d6968;display:block}
+#frost .myDay .rideNow .rideTimeline{margin:13px 0;text-align:left}
+#frost .myDay .rideNow .rideTimeline div{display:grid;grid-template-columns:70px 10px 1fr;gap:10px;align-items:center;min-height:41px;overflow-wrap:anywhere}
+#frost .myDay .rideNow .rideTimeline i{width:9px;height:9px;background:#186256;border-radius:50%;box-shadow:0 0 0 4px #dfede5;position:relative}
+#frost .myDay .rideNow .rideTimeline div:not(:last-child) i:after{content:"";position:absolute;top:14px;height:21px;left:4px;border-left:2px dotted #98bcab}
+#frost .myDay .rideNow .rideMap .atlasMap{height:178px}
+#frost .myDay .rideNow .rideMap .ridePin{background:#0f534c;color:white;border:2px solid white;border-radius:13px;font:bold 13px/24px system-ui;text-align:center}
+#frost .myDay .rideNow .rideMap small{margin:5px 0}
+#frost .myDay .rideNow .rideMap a{color:inherit}
 #frost .myDay .md-phone button.goOpen{background:var(--pine);color:#fffdf6;gap:12px;padding:10px 15px;margin:4px 0 12px;border-radius:17px;font-size:16px;font-weight:600}
 #frost .myDay .md-phone button.goOpen span{flex:1;overflow-wrap:anywhere}
 #frost .myDay .md-phone button.goOpen small{display:block;color:#e1f0df;font-weight:400;margin-top:3px}
@@ -17439,7 +17459,7 @@ function clock(){
  return demo?{d:2,time:555}:{d,time:date.getHours()*60+date.getMinutes()}
 }
 const inside=d=>d>=0&&d<12
-function reset(){departID=null;expanded=packing=null;lastCurrent=undefined;homePanel=''}
+function reset(){departID=null;expanded=packing=null;lastCurrent=undefined;homePanel='';rideSkip=null}
 function open(selected){
  reset()
  const {d}=clock()
@@ -17823,7 +17843,15 @@ return {entry,paint,collect,toggle,suggest,exportDay(rows){return collect(rows).
 })()
 
 let departID=null,showPacked=false
-function paintDeparture(rows,trips,e,date,minute){
+let rideSkip=null
+const journey=new Map()
+const rideKey=e=>JSON.stringify([demo,e.t[10]||e.t[5],e.at,e.leave])
+function rideState(e){
+ const id=rideKey(e)
+ if(!journey.has(id))journey.set(id,{shift:0,arrived:null})
+ return journey.get(id)
+}
+function paintDeparture(rows,trips,e,date,minute,auto=false){
  const idx=trips.indexOf(e),t=e.t,all=packDay.collect(rows),left=all.filter(x=>!x.done)
  const remaining=e.leave-minute
  const count=all.length-left.length
@@ -17847,7 +17875,7 @@ function paintDeparture(rows,trips,e,date,minute){
  '</div></div></div>'
  const el=main.querySelector('.goReady')
  function redraw(){showPacked=false;draw();host.scrollIntoView({block:'start'})}
- el.querySelector('.goBack').onclick=()=>{departID=null;redraw()}
+ el.querySelector('.goBack').onclick=()=>{rideSkip=rideKey(e);departID=null;redraw()}
  if(select)el.querySelector('select').onchange=ev=>{departID=trips[+ev.target.value].id;redraw()}
  if(fold)el.querySelector('.goFold').onclick=()=>{showPacked=!showPacked;draw()}
  el.querySelector('.goBag').onchange=ev=>{
@@ -17856,6 +17884,60 @@ function paintDeparture(rows,trips,e,date,minute){
  }
  wallet.mount(rows,e)
  weather.departure(e,el.querySelector('.goWeather'))
+ if(e.leave<e.at&&(minute>e.leave||auto)&&minute<Math.max(e.end,e.at+rideState(e).shift))paintRide(el,e,minute,rows)
+}
+function paintRide(el,e,minute,rows){
+ const state=rideState(e),confirmed=state.arrived!==null
+ const eta=state.arrived??(e.at+state.shift),left=eta-minute,late=eta-e.at
+ const near=!confirmed&&left<=5,atVenue=confirmed||left<=0
+ const until=atVenue?(minute<e.at?e.at:e.end):eta
+ const stage=atVenue?(minute<e.at?'До начала':'До конца'):'До прибытия'
+ const q=s=>el.querySelector(s)
+ el.classList.add('rideNow')
+ if(!atVenue){
+  const car=path('M0 0L27 -9L49 -39H91L114 -9L133 0V28H0Z','#c3392c')+path('M35 -9L53 -34H67V-9ZM73 -34H88L106 -9H73Z','#dceff3')+dot(122,6,6,'#ffdf86')+path('M34 -45H99','none','#87482e',5)+path('M23 -48L92 -71L84 -59L104 -48Z','#19735e')+[28,105].map(x=>dot(x,27,14,'#103943')+dot(x,27,7,'#b7d5d7')).join('')
+  q('.md-sky').innerHTML=snow(390,155)+moon(322,38,1.2)+star(230,66,1)+path('M0 190L110 127L169 146L264 77L390 122V210H0Z','#457b86')+fir(375,160,1.3)+fir(194,167,.87)+path('M0 188Q160 154 390 158V210H0Z','#c7e6e7')+path('M0 193Q170 179 390 169V210H0Z','#fff9ed')+g(227,145,.94,car)+path('M0 201Q111 199 390 191V210H0Z','var(--ivory)')
+ }
+ q('h2').textContent=confirmed?'Мы на месте':atVenue?'По расписанию':near?'Почти на месте':'Мы уже в пути'
+ q('.md-lead').textContent=stage
+ q('.md-counter').textContent=until>minute?span(until-minute):'Завершено'
+ q('.md-date b').textContent=(demo?'Пример · ':'')+tm(minute)
+ const action=(id,text,disabled=false)=>'<button type="button" data-ride="'+id+'" '+(disabled?'disabled':'')+'>'+text+'</button>'
+ const summary=document.createElement('div')
+ summary.className='rideInfo shCard'
+ const feedback=late>0?'Опоздание · '+span(late):late<0?'Запас · '+span(-late):'По плану'
+ summary.innerHTML='<div class="rideMeta"><span>'+(confirmed||atVenue?'Событие':'В пути')+' · '+when(e.at,day)+'–'+when(e.end,day)+'</span><strong class="'+(late>0?'behind':'')+'">'+feedback+'</strong></div>'+
+ (confirmed?action('undo','Прибыли в '+when(eta,day)+' · Отменить'):'<div class="rideAdjust">'+action('minus','−5 мин',left<=5)+'<div><b>'+when(eta,day)+'</b><small>Прибытие по расчёту</small></div>'+action('plus','+5 мин',state.shift>=120)+'</div>')
+ const rail=q('.goRail'),inside=q('.md-inside')
+ rail.before(summary)
+ const arrive=action('arrive','Мы на месте ✓')
+ const nav=q('.navTrip')||q('.goMissing')
+ if(!atVenue)summary.after(nav)
+ if(!confirmed){
+  const box=document.createElement('div');box.className='rideMap'
+  nav.before(box)
+  if(near&&left>=-5)places.rideMap(box,e.t)
+  nav.insertAdjacentHTML('afterend',arrive)
+ }
+ const next=rows[rows.indexOf(e)+1]
+ const nodes=[['Выезд по плану',e.leave],['Начало',e.at],['Конец',e.end]]
+ if(e.home>e.end)nodes.push(['Дома по плану',e.home])
+ if(confirmed||eta!==e.at)nodes.push([confirmed?'Прибыли':'Ожидаемое прибытие',eta])
+ if(next)nodes.push([(next.leave<next.at?'Выезд · ':'')+next.t[5],next.leave])
+ rail.className='rideTimeline'
+ rail.innerHTML=nodes.sort((a,b)=>a[1]-b[1]).map(([label,n])=>'<div><b>'+when(n,day)+'</b><i></i><span>'+esc(label)+'</span></div>').join('')
+ if(atVenue)summary.after(q('.goDocs'),rail)
+ else q('.goDocs').after(rail)
+ inside.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-ride]')
+  if(!b)return
+  const k=b.dataset.ride
+  if(k==='arrive')state.arrived=minute
+  else if(k==='undo')state.arrived=null
+  else state.shift+=k==='plus'?5:-5
+  draw()
+  if(k==='arrive'||k==='undo')host.scrollIntoView({block:'start'})
+ })
 }
 
 function updatePacking(rows){
@@ -20663,6 +20745,35 @@ const places=(()=>{
  const btn=(k,s,on)=>'<button type="button" data-map="'+k+'" '+(on==null?'':'aria-pressed="'+on+'"')+'>'+s+'</button>'
  const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=85.051&&Math.abs(p[1])<=180
  const demoPins=[[55.755,37.62],null,null,[55.766,37.639],[55.7576,37.615],[55.7454,37.604],null,[55.806,37.51],[55.76,37.619],[55.766,37.595],[55.73,37.594]]
+ function ridePoints(t){
+  return nav.points(t).map((label,j)=>{
+   if(!label||demo)return null
+   const p=nav.coords(label)
+   if(valid(p))return p
+   if(t[10])try{
+    const saved=JSON.parse(localStorage.getItem(key+'-map-point-'+t[10]+'-'+j))
+    if(saved?.label===label&&valid(saved.p))return saved.p
+   }catch{}
+   return null
+  })
+ }
+ function rideMap(box,t){
+  const pts=ridePoints(t),known=pts.filter(Boolean)
+  if(!known.length)return
+  box.innerHTML='<div class="atlasMap" aria-label="Точки поездки"></div><small>OpenFreeMap · © OpenMapTiles · <a href="https://openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a></small><small role="status"></small>'
+  const map=L.map(box.firstElementChild,{attributionControl:false,zoomControl:false,scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,keyboard:false,fadeAnimation:false,zoomAnimation:false,maxZoom:18})
+  holidayTiles().on('tileerror',()=>{box.lastElementChild.textContent='Карта загружена не полностью'}).addTo(map)
+  pts.forEach((p,j)=>{
+   if(!p)return
+   const icon=L.divIcon({className:'ridePin',html:['●','P','Вход'][j],iconSize:[40,28],iconAnchor:[20,14]})
+   L.marker(p,{icon,interactive:false,keyboard:false}).addTo(map)
+  })
+  const fit=()=>{map.invalidateSize();map.fitBounds(known,{padding:[32,24],maxZoom:17})}
+  fit()
+  const resize=new ResizeObserver(fit);resize.observe(box.firstElementChild)
+  const clean=new MutationObserver(()=>{if(!box.isConnected){clean.disconnect();resize.disconnect();map.remove()}})
+  clean.observe(main,{childList:true})
+ }
  function show(one){
   const dialog=document.createElement('dialog')
   dialog.className='navDialog atlas';dialog.setAttribute('aria-label','Карта каникул')
@@ -20926,7 +21037,7 @@ const places=(()=>{
   const b=ev.target.closest('[data-atlas]')
   if(b&&!edit)show(b.dataset.atlas==='day')
  })
- return {entry}
+ return {entry,rideMap}
 })()
 
 function pack(e,j){
@@ -20952,6 +21063,11 @@ function paint(){
  const big=today&&active
  const date=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+' · '+label(day)
  const trips=rows.filter(e=>e.leave<e.at||e.home>e.end)
+ const riding=trips.find(x=>x.leave<x.at&&x.leave<=now&&now<Math.max(x.at+rideState(x).shift,x.end))
+ if(today&&departID!=null&&main.querySelector('.rideNow')&&trips.some(x=>x.id===departID&&now>=Math.max(x.end,x.at+rideState(x).shift)))departID=null
+ if(today&&phoneHome.matches&&!homePanel&&departID===null&&riding&&rideSkip!==rideKey(riding)){
+  return paintDeparture(rows,trips,riding,date,now,true)
+ }
  const chosen=trips.find(e=>e.id===departID)
  if(chosen)return paintDeparture(rows,trips,chosen,date,d*1440+time)
  departID=null
