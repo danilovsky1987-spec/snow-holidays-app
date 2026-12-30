@@ -1683,6 +1683,44 @@ svg.leaflet-image-layer.leaflet-interactive path {
  & .pwRow b{color:#a4432c;margin-right:6px}
 }
 
+
+#frost button.shareDayOpen,#frost .myDay .md-phone button.shareDayOpen{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#f9e5bf;border:1px solid #e9d9bc;color:#663827;border-radius:15px;margin:6px 0;padding:9px 13px;font-weight:600;min-height:44px}
+#frost .land .shareDayOpen{width:100%;grid-column:1/-1}
+#frost .dayShare{width:min(96vw,440px);max-height:94dvh;padding:0;background:#faf5e9;color:#153d42;font:15px/1.4 system-ui;overscroll-behavior:contain;overflow:auto;border:none;border-radius:23px}
+#frost .dayShare{
+ & *{box-sizing:border-box}
+ & .spHead,& .spButtons,& .spDate,& .spCheck{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ & .spHead{background:#103a42;color:#fff7de;padding:8px 13px}
+ & h2{font:normal clamp(20px,6vw,26px) Georgia;color:inherit;margin:0}
+ & button,& a{font:600 14px system-ui;color:#174740;border:1px solid #e3ddcf;border-radius:14px;min-height:44px;background:#fffef9;text-align:center;padding:9px;flex:1}
+ & [data-sp=close]{font-size:24px;flex:none;background:transparent;color:white;min-width:44px;border:none;padding:3px}
+ & .spButtons,& .spDate{padding:8px 12px}
+ & .spDate{font-size:12px}
+ & .spTools{padding-top:0}
+ & .spStatus{padding-bottom:9px}
+ & .spPages img{display:block;width:calc(100% - 24px);margin:0 auto 10px;border-radius:15px;box-shadow:0 2px 0 #ddd8c8}
+ & .spStatus{color:#425d5e;font:13px/1.35 system-ui;padding:2px 14px;text-align:center}
+ & .spExport:not(:empty){padding:8px 0 max(4px,env(safe-area-inset-bottom));background:#fffdf7;border-top:1px solid #e3ddcf}
+ & button[type=submit],& [data-sp=share]{display:block;width:calc(100% - 24px);background:#125a50;color:white;border:0;margin:auto;font-size:16px;min-height:46px}
+ & .spDownloads a{display:block;margin:5px 12px}
+ & form{display:block;padding:0 14px 14px}
+ & label{display:block;margin:7px 0;font-weight:600;font-size:14px}
+ & .spCheck{min-height:44px;justify-content:start;overflow-wrap:anywhere;border-bottom:1px solid #dedbcd}
+ & .spCheck b{color:#a63729}
+ & input:not([type=checkbox]),& select{display:block;min-height:44px;padding:8px;border-radius:11px;color:#143940;background:white;border:1px solid #dad6c8;font-size:16px;width:100%;min-width:0}
+ & input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#146357}
+ & button:disabled{opacity:.45}
+}
+#snowSharePrint{display:none}
+@page snowInvite{size:A4 portrait;margin:10mm}
+@media print{
+ html:has(#snowSharePrint),body:has(#snowSharePrint){padding:0!important;margin:0!important;height:auto!important;overflow:visible!important;background:white!important}
+ body:has(#snowSharePrint)>*:not(#snowSharePrint),body:has(#snowSharePrint) dialog,body:has(#snowSharePrint) dialog::backdrop{display:none!important}
+ #snowSharePrint{display:block!important;page:snowInvite;print-color-adjust:exact}
+ #snowSharePrint>div{display:grid;place-items:center;break-inside:avoid;width:100%;height:275mm}
+ #snowSharePrint>div+div{break-before:page}
+ #snowSharePrint img{width:100%;height:274mm;object-fit:contain}
+}
 #frost .myDay .md-phone .seasonNav{position:sticky;bottom:0;z-index:4;background:#faf6eb;padding:9px 0 calc(9px + env(safe-area-inset-bottom));margin-bottom:0;box-shadow:0 -6px 12px #1835300a}
 #frost .myDay .md-phone .seasonNav button[data-a=new]{background:#a63430;color:white}
 #frost .seasonAlbum header{background:#10383e;color:#fff9de;position:relative;padding:20px 16px 92px;isolation:isolate}
@@ -17421,6 +17459,7 @@ function polishDay(){
  nav.classList.add('seasonNav')
 }
 function polishOverview(){
+ if(view===1&&!edit)main.querySelector('[data-a=myDate]')?.insertAdjacentHTML('afterend',sharePlan.entry(day))
  if(view!==0||edit||demo)return
  countdown.update()
  const today=clock().d
@@ -19923,6 +19962,237 @@ main.addEventListener('click',e=>{
 return {entry}
 })()
 
+const sharePlan=(()=>{
+let seq=0
+function scene(n,header=false){
+ const uid='cardArt'+seq++,theme=header?0:[0,1,2,0,1,0,2,3,2,0,3,1,0,4,4,3,2,1,3,2,1,3,0,4,4][n]
+ const [sky,glow,mtn,snow]=[['#112f4a','#4d97a0','#356378','#dfedf1'],['#3d4066','#ed977a','#8a6780','#ffece7'],['#224d66','#8dd0cd','#528799','#e5f4f6'],['#5b9fc4','#fff0c7','#80a5b3','#f9faf8'],['#643439','#f9b05e','#8b5046','#ffd8b1']][theme]
+ const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+ const path=(d,c,l='',w=2)=>'<path d="'+d+'" fill="'+c+'" stroke="'+(l||'none')+'" stroke-linecap="round" stroke-width="'+w+'"/>'
+ const group=(x,y,s,a)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+a+'</g>'
+ const rep=(k,fn)=>Array.from({length:k},(_,i)=>fn(i)).join('')
+ const tree=(x,y,s,lights=false)=>group(x,y,s,path('M-4 0V-30H4V0Z','#553834')+rep(4,j=>group(0,-12-j*20,1-j*.16,path('M0 -52L-38 0Q0 10 38 0Z',j%2?'#17574e':'#0b433f')+path('M0 -52L-27 -15Q-21 -10 -14 -15Q0 -8 9 -15Q22 -10 27 -15Z',snow)+(lights?rep(5,i=>circle(12*i-24,-9+(i%2)*4,3,i%2?'#ff7c52':'#ffdb6a')):'')))+(lights?path('M0 -116L3 -105 15 -103 5 -97 8 -86 0 -93 -9 -86 -6 -97 -15 -103 -3 -105Z','#ffdf7a'):''))
+ const house=(x,y,s)=>group(x,y,s,path('M-38 0V-45L0 -73 38 -45V0Z','#ad4934')+path('M-46 -43L0 -79 46 -43','none','#fff9ed',9)+circle(0,-49,5,'#ffd577')+rep(3,i=>group(i*25-25,-25,1,path('M-7 -10H7V9H-7Z','#ffdb84','#774736')+path('M0 -10V9M-7 0H7','none','#a75d37',1))))
+ const person=(x,y,s,c,hat,pose=0)=>group(x,y,s,path('M-8 -29L-12 0M7 -29L'+(pose?27:11)+' '+(pose?-13:0),'none','#1c3845',10)+path('M-20 3H-3M'+(pose?'22 -10H38':'6 3H21'),'none','#513632',6)+path('M-18 -30Q-22 -66 0 -67T18 -30Z',c)+path('M-12 -56L-29 -'+(pose?68:38)+'M12 -56L29 -'+(pose?67:39),'none',c,10)+circle(0,-77,14,'#f6bb8a')+path('M-16 -78Q-16 -98 0 -98T16 -78Z',hat)+circle(0,-99,5,'#fff2cf')+path('M-15 -80H15','none',hat,6)+path('M-13 -64Q0 -59 13 -64M8 -62L15 -43','none',hat,6)+circle(-5,-75,1.4,'#462d2f')+circle(5,-75,1.4,'#462d2f')+path('M-3 -70Q0 -67 3 -70','none','#944830',1.3))
+ const mug=(x,y,s,c)=>group(x,y,s,path('M20 -34Q57 -41 44 -17Q37 -6 22 -10','none',c,8)+path('M-33 -45H33L27 -4Q0 5 -27 -4Z',c)+'<ellipse cy="-45" rx="33" ry="8" fill="#fff4db"/><ellipse cy="-45" rx="28" ry="5" fill="#71372b"/>'+path('M0 -37L4 -26 14 -23 4 -19 0 -9 -4 -19 -14 -23 -4 -26Z','#ffda88')+path('M-10 -58Q-19 -69 -10 -80M8 -57Q18 -68 8 -85','none','#fff9eb',4))
+ const fireworks=(x,y,s)=>group(x,y,s,rep(15,i=>'<g transform="rotate('+i*24+')">'+path('M0 -9V-'+(i%2?29:37),'none','#ffcf70',1.7)+circle(0,-44,2,'#fff6c7')+'</g>'))
+ let a=path('M0 0H360V240H0Z','url(#'+uid+')')+circle(231+n%4*18,48,20,'#ffe7a8')+path('M0 140L65 65 142 113 215 62 360 130V200H0',mtn)+path('M32 102L65 65 105 90 69 82 58 91 53 87ZM179 87L215 62 267 86 227 76 215 83 201 78Z',snow)+path('M0 138Q130 109 360 146V240H0',snow)
+ a+=rep(14,i=>tree(i*29,138+(i*13%22),.32+(i*17%33)/100))
+ a+=house(70+n%4*17,149,.76)+tree(32,178,1.5)+tree(326,172,1.36)+path('M0 160Q106 136 214 157T360 155V240H0',snow)
+ if(n<=4||n===8||n===9||header)a+=fireworks(111,48,.83)+fireworks(177,28,.4)+tree(header?277:235,172,1.43,true)
+ if(n>=10&&n<=12)a+='<ellipse cx="175" cy="189" rx="166" ry="38" fill="#92cbdc"/>'+path('M66 194Q201 237 295 193M118 180Q168 171 233 180','none','#e6f8fc',2)+tree(263,150,1.15,true)
+ if(n>=15&&n<=22)a+=tree(95,170,1.54)+tree(265,180,1.64)+path('M174 149Q212 176 108 240M189 149Q231 176 135 240','none','#b4d5de',5)
+ if([13,14,23,24].includes(n))a+=path('M0 0H64V165H0ZM296 0H360V176H296ZM0 159H360V240H0Z','#743e30')+path('M0 169H360V240H0Z','#a85e3a')+tree(257,163,1.29,true)+mug(154,213,1.5,'#c73928')+mug(233,198,.92,'#126051')+rep(11,i=>circle(25+i*31,15+Math.sin(i*.32)*30,4,'#ffdb79'))
+ else if(!header){
+ const sk=n>=10&&n<=12
+ if([0,4,5,8,10,15,20].includes(n))a+=person(127,194,1.03,'#175361','#f7a941',sk)+person(223,197,.97,'#c63d2a','#fff3d6',sk)+person(175,207,.74,'#e39328','#b8382b',1)
+ else if(n===18||n===19)a+=person(170,181,.8,'#c63a27','#ffbb48',1)+path('M109 186H226M122 188L131 207M198 188L206 207M95 208H221Q249 208 247 191','none','#993727',8)
+ else if(n%2)a+=person(174,211,1.49,'#d4442e','#ffbd44',1)
+ else a+=tree(165,205,1.62,true)+person(214,205,.77,'#b73122','#e9b554')
+ if(n===15||n===17)a+=path('M94 203H144M142 214H207M198 204H255','none','#b9472d',4)
+ }
+ a+=rep(64,i=>circle((i*97+n*11)%360,(i*i*7+13*i+n*7)%235,.55+i%4*.43,'#fffaf0'))
+ return '<svg viewBox="'+(header?'0 0 360 187':'0 0 360 240')+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+uid+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset=".64" stop-color="'+glow+'"/></linearGradient></defs>'+a+'</svg>'
+}
+
+const entry=d=>'<button type="button" class="shareDayOpen" data-card-day="'+(d??'')+'"><svg width="18" height="20" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H3V20H17V9H14M10 14V2M6 6L10 2L14 6"/></svg>Поделиться планом</button>'
+const artFor=[0,18,10,17,13,8,23,15,4,0,23,8]
+const dateName=d=>days[d].toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+async function picture(n,wide){
+ const im=new Image()
+ const svg=scene(n,wide).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="'+(wide?561:720)+'" ')
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+ await im.decode()
+ return im
+}
+async function make(d,rows,title,wish,invite){
+ const canvas=document.createElement('canvas')
+ canvas.width=1200;canvas.height=1696
+ const ctx=canvas.getContext('2d')
+ ctx.scale(2,2)
+ const art=new Map()
+ for(const k of new Set(rows.map(r=>r.pic)))art.set(k,await picture(k,false))
+ const hero=await picture(0,true)
+ function lines(s,font,max){
+  ctx.font=font
+  const out=[]
+  let line=''
+  for(const word of s.trim().split(/\s+/)){
+   if(line&&ctx.measureText(line+' '+word).width>max){out.push(line);line=''}
+   if(line)line+=' '
+   for(const ch of word){
+    if(ctx.measureText(line+ch).width>max){out.push(line);line=''}
+    line+=ch
+   }
+  }
+  if(line)out.push(line)
+  return out
+ }
+ const heading='44px Georgia',nameFont='bold 24px Arial',addressFont='21px Arial',signFont='italic 27px Georgia'
+ const head=lines(title,heading,358),sign=lines(wish,signFont,530)
+ const h=Math.max(216,116+head.length*49),bottom=sign.length?42+sign.length*32:25
+ const pages=[[]],room=848-h-bottom-24
+ let used=0
+ rows.forEach((r,i)=>{
+  const first=invite&&i===0
+  const titles=lines(r.title,nameFont,350),places=lines(r.place,addressFont,350)
+  const size=Math.max(110,32+titles.length*29+places.length*25+(first?23:0))
+  if(used&&used+size>room){pages.push([]);used=0}
+  pages[pages.length-1].push({...r,titles,places,first,size});used+=size
+ })
+ const ink='#123b40',red='#a7392c',cream='#fffcf3'
+ function text(s,x,y,font,c,align='left'){
+  ctx.font=font;ctx.fillStyle=c;ctx.textAlign=align;ctx.fillText(s,x,y)
+ }
+ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ const files=[]
+ for(const [idx,page] of pages.entries()){
+  rect(0,0,600,848,cream)
+  ctx.save();ctx.beginPath();ctx.rect(0,0,600,h);ctx.clip()
+  rect(0,0,600,h,ink)
+  const heroH=Math.min(h,312)
+  ctx.drawImage(hero,600-heroH*360/187,h-heroH,heroH*360/187,heroH)
+  const shade=ctx.createLinearGradient(0,0,540,0)
+  shade.addColorStop(0,'#0d3540');shade.addColorStop(.5,'#0d3540ed');shade.addColorStop(1,'#0d354000')
+  rect(0,0,600,h,shade)
+  text('✦   С НОВЫМ ГОДОМ!   ✦',28,40,'bold 17px Arial','#ffdc8d')
+  head.forEach((s,i)=>text(s,26,94+i*49,heading,cream))
+  text(dateName(d),28,h-24,'bold 21px Arial',cream)
+  ctx.restore()
+  let y=h+12
+  const extra=Math.min(46,(room-page.reduce((a,r)=>a+r.size,0))/page.length)
+  for(const r of page){
+   const height=r.size+Math.max(0,extra)
+   if(r.first)rect(12,y,576,height,'#faeac7')
+   else if(y>h+12)rect(24,y,552,1,'#dedfce')
+   const mid=y+height/2
+   ctx.save();ctx.beginPath();ctx.arc(76,mid,46,0,2*Math.PI);ctx.clip()
+   ctx.drawImage(art.get(r.pic),7,mid-46,138,92);ctx.restore()
+   text(r.time,138,mid+9,'bold 28px Georgia',red)
+   let top=mid-(r.titles.length*29+r.places.length*25+(r.first?23:0))/2
+   if(r.first){text('ВСТРЕЧАЕМСЯ',232,top+16,'bold 16px Arial',red);top+=23}
+   for(const s of r.titles){text(s,232,top+23,nameFont,ink);top+=29}
+   for(const s of r.places){text(s,232,top+20,addressFont,'#506664');top+=25}
+   y+=height
+  }
+  const endY=Math.min(848,Math.ceil(y+bottom+12))
+  if(sign.length){
+   rect(0,endY-bottom,600,bottom,'#e2efe5')
+   sign.forEach((s,i)=>text(s,300,endY-bottom+39+32*i,signFont,ink,'center'))
+  }
+  if(pages.length>1)text((idx+1)+' / '+pages.length,582,endY-7,'14px Arial',ink,'right')
+  const cut=document.createElement('canvas');cut.width=1200;cut.height=endY*2
+  cut.getContext('2d').drawImage(canvas,0,0)
+  const blob=await new Promise(resolve=>cut.toBlob(resolve,'image/png'))
+  if(!blob)throw Error()
+  files.push(new File([blob],'plan-'+days[d].toISOString().slice(0,10)+(pages.length>1?'-'+(idx+1):'')+'.png',{type:'image/png'}))
+  cut.width=0
+ }
+ canvas.width=0
+ return files
+}
+function open(d){
+ const dlg=document.createElement('dialog')
+ dlg.className='navDialog dayShare';dlg.setAttribute('aria-label','Поделиться планом')
+ host.append(dlg)
+ const button=(k,s)=>'<button type="button" data-sp="'+k+'">'+s+'</button>'
+ const q=s=>dlg.querySelector(s)
+ let events=[],files=[],urls=[],version=0,selected=[],meet=-1,places=false,title='Зимний день вместе',wish='До встречи!',printing=null
+ function reset(){
+  events=items.filter(t=>t[0]===d).sort((a,b)=>a[1]-b[1]).map(t=>({time:tm(t[1]),title:t[5],place:t[6]||'',pic:artFor[t[4]]??8}))
+  selected=events.map((_,i)=>i);meet=-1
+ }
+ function clear(){version++;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];files=[]}
+ function head(){
+  return '<div class="spHead"><h2>Поделиться планом</h2>'+button('close','×')+'</div><div class="spDate"><select aria-label="День открытки" data-sp-date>'+days.map((_,i)=>'<option value="'+i+'" '+(i===d?'selected':'')+'>'+label(i)+(items.some(t=>t[0]===i)?'':' · нет планов')+'</option>').join('')+'</select>'+(demo?'Пример':'')+'</div>'
+ }
+ function editCard(){
+  clear()
+  dlg.innerHTML=head()+'<form><label>Заголовок или обращение<input name="heading" maxlength="40" value="'+esc(title)+'"></label><b>События на открытке</b>'+
+   events.map((r,i)=>'<label class="spCheck"><input type="checkbox" name="plan" value="'+i+'" '+(selected.includes(i)?'checked':'')+'><b>'+r.time+'</b><span>'+esc(r.title)+'</span></label>').join('')+
+   '<label>Когда присоединиться<select name="meet"></select></label><label class="spCheck"><input type="checkbox" name="places" '+(places?'checked':'')+'>Показывать места встречи</label><label>Подпись<input name="wish" maxlength="65" value="'+esc(wish)+'"></label><button type="submit">Посмотреть открытку</button></form>'
+  updateChoices(meet);dlg.scrollTop=0
+ }
+ function updateChoices(current){
+  const f=q('form'),a=new FormData(f).getAll('plan').map(Number)
+  f.elements.meet.innerHTML='<option value="-1">Весь выбранный план</option>'+a.map(i=>'<option value="'+i+'" '+(i===current?'selected':'')+'>С '+events[i].time+' · '+esc(events[i].title)+'</option>').join('')
+  f.querySelector('button').disabled=!a.length
+ }
+ function message(s){const p=q('.spStatus');if(p)p.textContent=s}
+ async function preview(){
+  clear()
+  const ticket=version
+  const list=selected.filter(i=>i>=meet).map(i=>({...events[i],place:places?events[i].place:''}))
+  dlg.innerHTML=head()+'<div class="spButtons spTools">'+button('edit','Изменить')+(list.length?button('places',places?'Скрыть места':'Показать места'):'')+'</div><div class="spPages"></div><div class="spStatus" role="status"></div><div class="spExport"></div>'
+  dlg.scrollTop=0
+  if(!list.length){q('.spButtons').innerHTML='';return message('На этот день пока нет событий. Выбери другую дату.')}
+  message('Готовлю открытку…')
+  try{
+   const result=await make(d,list,title,wish,meet>=0)
+   if(ticket!==version||!dlg.open)return
+   files=result;urls=files.map(f=>URL.createObjectURL(f))
+   q('.spPages').innerHTML=urls.map((u,i)=>'<img src="'+u+'" alt="Открытка '+(i+1)+' · '+esc(dateName(d))+'">').join('')
+   const native=canSend()
+   q('.spExport').innerHTML=(native?button('share','Поделиться'):'')+'<div class="spButtons">'+button('save','Сохранить PNG')+button('print','Печать А4')+'</div><div class="spDownloads"></div>'
+   message((files.length>1?'Картинок · '+files.length+'. ':'')+(native?'В меню телефона выбери Telegram, WhatsApp или «Сохранить изображение».':'Сохрани картинку и прикрепи её в Telegram или WhatsApp.'))
+  }catch{if(ticket===version)message('Не удалось создать картинку. Выбери меньше событий и попробуй снова.')}
+ }
+ function canSend(){try{return !!navigator.share&&!!navigator.canShare?.({files})}catch{return false}}
+ function downloads(){
+  q('.spDownloads').innerHTML=files.map((f,i)=>'<a download="'+f.name+'" href="'+urls[i]+'">Скачать '+(files.length>1?'часть '+(i+1):'открытку')+'</a>').join('')
+  if(files.length===1)q('.spDownloads a').click()
+  message('На iPhone также можно удерживать картинку и выбрать сохранение в «Фото».')
+ }
+ function cleanupPrint(){printing?.remove();printing=null;window.removeEventListener('afterprint',cleanupPrint)}
+ async function paper(){
+  cleanupPrint()
+  const holder=document.createElement('div')
+  holder.id='snowSharePrint';printing=holder
+  holder.innerHTML=urls.map(u=>'<div><img src="'+u+'" alt=""></div>').join('')
+  document.body.append(holder)
+  try{
+   await Promise.all([...holder.querySelectorAll('img')].map(im=>im.decode()))
+   if(printing!==holder||!dlg.open)return
+   window.addEventListener('afterprint',cleanupPrint,{once:true});window.print()
+  }catch{cleanupPrint();message('Не удалось открыть печать. Сохрани PNG.')}
+ }
+ dlg.onclick=async e=>{
+  const k=e.target.closest('[data-sp]')?.dataset.sp
+  if(!k)return
+  if(k==='close')return dlg.close()
+  if(k==='edit')return editCard()
+  if(k==='places'){places=!places;return preview()}
+  if(k==='save')return downloads()
+  if(k==='print')return paper()
+  if(k==='share'){
+   const current=version
+   try{await navigator.share({files})}
+   catch(err){if(current===version&&err.name!=='AbortError')message('Меню отправки недоступно. Сохрани PNG и прикрепи к сообщению.')}
+  }
+ }
+ dlg.onchange=e=>{
+  if(e.target.hasAttribute('data-sp-date')){d=+e.target.value;places=false;title='Зимний день вместе';wish='До встречи!';reset();preview()}
+  if(e.target.name==='plan')updateChoices(+q('[name=meet]').value)
+ }
+ dlg.onsubmit=e=>{
+  e.preventDefault()
+  const f=new FormData(e.target)
+  selected=f.getAll('plan').map(Number);meet=+f.get('meet');places=f.has('places')
+  title=f.get('heading').trim()||'Зимний день вместе';wish=f.get('wish').trim();preview()
+ }
+ dlg.onclose=()=>{cleanupPrint();clear();dlg.remove()}
+ reset();dlg.showModal();preview()
+}
+main.addEventListener('click',e=>{
+ const b=e.target.closest('[data-card-day]')
+ if(!b)return
+ const today=clock().d
+ const first=days.findIndex((_,i)=>items.some(t=>t[0]===i))
+ open(b.dataset.cardDay!==''?+b.dataset.cardDay:inside(today)?today:Math.max(0,first))
+})
+return {entry}
+})()
+
 const wallet=(()=>{
 function illustration(e){
  const c=e.pic===3
@@ -20615,7 +20885,7 @@ function paint(){
  reminders.mount(rows)
  weather.mount(rows)
  wallet.mount(rows)
- main.querySelector('.md-nav').insertAdjacentHTML('afterend',places.entry(true)+shopping.entry()+diary.entry()+archive.entry())
+ main.querySelector('.md-nav').insertAdjacentHTML('afterend',sharePlan.entry(day)+places.entry(true)+shopping.entry()+diary.entry()+archive.entry())
  if(trips.length){
   const target=trips.find(e=>e.leave>=d*1440+time)||trips.find(e=>e.home>d*1440+time)||trips[0]
   main.querySelector('.md-nav').insertAdjacentHTML('afterend','<button type="button" class="goOpen">'+ico('bag',23)+'<span>Готовность к выезду<small>'+when(target.leave,day)+' · '+esc(target.t[5])+'</small></span>'+ico('right')+'</button>')
@@ -20655,7 +20925,7 @@ function tick(){
 }
 setInterval(tick,5000)
 // countdown.resume also refreshes the date on wake
-return {sky,diary,initial,albumHome,polishOverview,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+todayIdeas.entry()+places.entry(false)+shopping.entry()+diary.entry()+archive.entry()}
+return {sky,diary,initial,albumHome,polishOverview,open,paint,paintKit:()=>{packDay.paint();if(departID!=null)main.querySelector('[data-a=packBack]').textContent='← К выезду'},entry:()=>'<button type="button" data-a="myDay" class="md-entry">'+ico('clock',18)+'Мой день</button>'+todayIdeas.entry()+sharePlan.entry()+places.entry(false)+shopping.entry()+diary.entry()+archive.entry()}
 })()
 
 
