@@ -326,7 +326,42 @@ body.sheets27>*:not(#paper27){display:none!important}
 #frost .winterPlan .quitPlan{background:none;border:none;isolation:isolate;top:0;right:0;display:grid;place-items:center;line-height:1;padding:0 0 3px}
 #frost .winterPlan .quitPlan:before{content:"";position:absolute;inset:6px;background:#10323fe6;border:1px solid #fff8;border-radius:50%;z-index:-1}
 #frost .winterPlan .oddLength{color:#a73932}
-</style><style id="snow-sync-css">#frost .myDay .md-phone button.snowBell{background:#e1f0e8;color:#145544;font-weight:600;padding:6px 12px;gap:9px;margin:10px 0}
+</style><style id="snow-sync-css">#frost button.voiceStart,#frost .voice27 button{display:flex;justify-content:center;align-items:center;gap:8px;background:#e1efe6;color:#13594f;border:0;border-radius:14px;min-height:46px;font:600 15px system-ui;padding:8px 12px;width:100%;cursor:pointer}
+#frost button.voiceStart{margin:9px 0}
+#frost .voice27{max-height:88dvh;overflow:auto;overflow-wrap:anywhere}
+#frost .voice27 .navHead button{width:44px;min-width:44px;font-size:25px;background:#fffef2}
+#frost .voiceBody{padding:16px;display:grid;gap:13px;font:15px/1.4 system-ui}
+#frost .voiceBody :is(label,h3,p,form){margin:0;color:#153e40}
+#frost .voiceBody h3{font:25px Georgia,serif}
+#frost .voiceBody label{display:block;font-weight:600;min-width:0}
+#frost .voiceBody :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;min-width:0;display:block;width:100%;font:16px/1.4 system-ui;margin:5px 0 0;padding:11px 8px;border:1px solid #c3d6cb;border-radius:12px;background:#fffef9;color:#153e40}
+#frost .voiceBody textarea{resize:vertical}
+#frost .voiceBody button.voiceGo{background:#11594e;color:#fffef6;min-height:53px;font-size:16px}
+#frost .voiceBody button:disabled{opacity:.55}
+#frost .voiceBody small{font:14px system-ui;color:#52686c}
+#frost .voiceBody .voiceQuote{padding:14px;background:#dfeee5;border-radius:17px 17px 3px 17px;color:#134f45}
+#frost .voiceBody :is(form,.voicePair,.voicePicks){display:grid;gap:10px;min-width:0}
+#frost .voiceBody :is(.voicePair,.voicePicks){grid-template-columns:repeat(2,minmax(0,1fr))}
+#frost .voiceBody article{padding:13px;border:1px solid #e6ddcc;background:#fffdf6;box-shadow:0 3px #e8e0d1;border-radius:18px}
+#frost .voiceBody :is(.voiceTop,.voiceTop label,.voiceTimes){display:flex;gap:8px;align-items:center;justify-content:space-between}
+#frost .voiceBody .voiceTop label{font:21px Georgia;min-height:44px}
+#frost .voiceBody .voiceTop button{width:auto;font-size:13px;flex:none;white-space:nowrap;padding:6px 9px}
+#frost .voiceBody.batch article{padding:8px 11px}
+#frost .voiceBody.batch .voiceTimes{margin-top:6px;padding-top:6px}
+#frost .voiceBody.batch .voiceTop label{font:600 16px system-ui;line-height:1.2}
+#frost .voiceBody.batch .voiceTimes b{font-size:18px}
+#frost .voiceBody.batch .voiceQuote{font-size:14px;padding:10px}
+#frost .voiceBody.batch{gap:9px;padding:12px}
+#frost .voiceBody input[type=checkbox]{width:21px;height:21px;accent-color:#12594e;flex:none;appearance:auto;margin:0}
+#frost .voiceBody .voiceTimes{margin-top:13px;padding-top:13px;border-top:1px solid #e6ddcf}
+#frost .voiceBody .voiceTimes span{text-align:center;flex:1;font-size:13px}
+#frost .voiceBody .voiceTimes b{display:block;font:22px Georgia;color:#a4362e}
+#frost .voiceBody [role=alert]{color:#9e3322}
+#frost .voiceBody [role=alert]:empty{display:none}
+#frost .voiceBody p svg{vertical-align:middle;color:#a4362e}
+#frost .voice27 .navHead h3{flex:1}
+#frost .voiceBody>*{min-width:0}
+#frost .myDay .md-phone button.snowBell{background:#e1f0e8;color:#145544;font-weight:600;padding:6px 12px;gap:9px;margin:10px 0}
 #frost .snowBell span{flex:1}
 #frost dialog.tripAlarms{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8f3e7;--ivory:#f8f3e7;font-variant-numeric:tabular-nums}
 #frost .tripAlarms .bellSky{height:115px;padding:24px 14px;background:#113943;position:relative;isolation:isolate;color:#fffae2}
@@ -16821,6 +16856,175 @@ const options=(a,n)=>a.map((v,i)=>'<option value="'+i+'" '+(i===n?'selected':'')
 
 const planFir=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><path fill="#105649" d="M0 -65L-25 -5Q0 4 25 -5Z"/><path fill="#28826b" d="M0 -72L-21 -24Q0 -18 21 -24Z"/><path fill="#e6fcf6" d="M0 -72L-13 -43Q-5 -41 -2 -46Q3 -40 13 -43Z M-17 -33Q-4 -30 15 -37L18 -30Q-5 -22 -20 -27Z"/><path fill="#ffc759" d="M0 -80L2 -75L7 -74L2 -71L0 -66L-2 -71L-7 -74L-2 -75Z"/><g fill="#ffc658"><circle cy="-36" r="2.4"/><circle cx="10" cy="-18" r="2.5"/><circle cx="-13" cy="-11" r="2.4"/></g><circle cx="-7" cy="-20" r="3" fill="#fa7650"/></g>';
 const planArt=(k,small=false)=>'<svg aria-hidden="true" viewBox="'+(small?'242 12 138 100':'0 0 390 112')+'" preserveAspectRatio="none"><rect width="390" height="115" fill="'+['#103e48','#384f73','#944238'][k]+'"/>'+Array.from({length:59},(_,i)=>'<circle cx="'+(i*89%392)+'" cy="'+(i*i*23%104)+'" r="'+(.6+i%4*.28)+'" fill="#fff8de" opacity=".68"/>').join('')+'<path fill="#ffe7a0" d="M311 10a17 17 0 1 0 20 22 18 18 0 0 1 -20 -22"/><path fill="#55838d" d="M190 102L282 43L314 68L349 40L390 79V112H190Z"/><path fill="#c4e5e5" d="M253 62L282 43L308 63L286 52L278 55L275 52Z"/>'+planFir(380,94,1.05)+planFir(353,85,.73)+planFir(244,95,.67)+'<path fill="#a4cbd3" d="M0 111Q265 103 295 83T390 80V115H0Z"/><path d="M266 64H303V91H266Z" fill="#c45637"/><path d="M261 64L285 43L308 64Z" fill="#913324"/><path d="M261 64L285 43L308 64" fill="none" stroke="#fff8eb" stroke-width="6"/><path fill="#ffe89b" d="M271 70H280V80H271Z M288 70H298V80H288Z"/>'+planFir(320,98,1.03)+'<path fill="#fbfcf4" d="M0 111Q137 108 250 95T390 91V116H0Z"/><g transform="translate(351 96)"><circle cy="-10" r="12" fill="#fff"/><circle cy="-27" r="9" fill="#fff"/><path fill="#182e39" d="M-12 -32V-35H-7V-42H7V-35H11V-32Z"/><path stroke="#bd3729" stroke-width="4" fill="none" d="M-9 -20Q0 -16 9 -20L14 -8"/><path d="M-2 -27L-13 -25L-2 -24Z" fill="#ef8f2e"/><circle cy="-29" r="1.3" fill="#12363e"/><circle cy="-12" r="1.7" fill="#12363e"/></g></svg>';
+// BEGIN VOICE
+const voicePlans=(()=>{
+ const mic='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>'
+ function attach(anchor){
+  const b=document.createElement('button')
+  b.type='button';b.className='voiceStart full';b.innerHTML=mic+'Продиктовать планы'
+  anchor.after(b)
+  b.onclick=ev=>{
+   ev.stopPropagation()
+   const tray=b.closest('dialog'),d=+(tray?.querySelector('select')||b.closest('form').elements.day).value
+   open(d)
+  }
+ }
+ const nums='ноль один два три четыре пять шесть семь восемь девять десять одиннадцать двенадцать тринадцать четырнадцать пятнадцать шестнадцать семнадцать восемнадцать девятнадцать двадцать'.split(' ')
+ const words=Object.fromEntries(nums.map((v,k)=>[v,k]))
+ Object.assign(words,{одна:1,одну:1,два:2,две:2,тридцать:30,сорок:40,пятьдесят:50,шестьдесят:60,девяносто:90})
+ function normal(s){
+  return s.toLowerCase().replace(/ё/g,'е').replace(/полтора часа|полчаса|час с половиной/g,x=>x==='полчаса'?'30 минут':'90 минут')
+   .replace(/[а-я]+/g,x=>words[x]??x).replace(/(^|\s)([2-5]0) ([1-9])(?=\s|$)/g,(_,p,a,b)=>p+(+a+ +b))
+   .replace(/(\d+)[,.]5\s*(?:часа|часов|ч)(?![а-я])/g,(_,h)=>(+h*60+30)+' минут')
+   .replace(/(\d+)\s+час(?:а|ов)?\s+(утра|вечера|дня|ночи)/g,'$1 $2')
+   .replace(/(^|[^\d\s]\s+)час(?=\s|$|[.,])/g,(_,p)=>p+'1 час').replace(/\s+/g,' ').trim()
+ }
+ const duration=/^(\d{1,4})\s*(?:(?:час(?:а|ов)?|ч)(?:\s*(\d{1,2})\s*(?:минут[уы]?|мин|м))?|(?:минут[уы]?|мин|м))(?![а-я])/i
+ function minutes(s){
+  const m=s.match(duration)
+  return m?[/ч/.test(m[0])?+m[1]*60+ +(m[2]||0):+m[1],m[0].length]:null
+ }
+ const dateRE=/(?:послезавтра|завтра|сегодня|\d{1,2}\s*(?:января|декабря))(?![а-я])/g
+ function parse(text,base,today){
+  const input=normal(text).replace(/(\d{1,2})[.](\d\d)(?!\d)/g,'$1:$2')
+  const times=[...input.matchAll(/(?:^|[\s,;])(?:(?:в|к)\s+(\d{1,2})(?:[: ](\d\d))?|(\d{1,2}):(\d\d))(?:\s*(утра|вечера|дня|ночи|часов|часа))?(?![\dа-я])/g)]
+  const dates=[...input.matchAll(dateRE)]
+  const toDay=s=>s==='сегодня'?today:s==='завтра'?today+1:s==='послезавтра'?today+2:s.includes('декабря')?(parseInt(s)===31?0:-1):(parseInt(s)||-1)
+  let d=base
+  if(!times.length)times.push(Object.assign([''],{index:0}))
+  return times.map((m,i)=>{
+   const pos=m.index+m[0].length
+   const before=i?m.index:0
+   let end=times[i+1]?.index??input.length
+   const nextDate=dates.find(x=>x.index>=pos&&x.index<end)
+   if(nextDate&&times[i+1]&&/^[ ,;]*$/.test(input.slice(nextDate.index+nextDate[0].length,end)))end=nextDate.index
+   const date=dates.filter(x=>x.index<end).at(-1)
+   if(date)d=toDay(date[0])
+   let h=+(m[1]??m[3]),mm=+(m[2]??m[4]??0)
+   if(/вечера|дня/.test(m[5])&&h<12)h+=12
+   if(h===12&&m[5]==='ночи')h=0
+   const at=h<24&&mm<60?h*60+mm:null
+   let raw=(input.slice(before,m.index)+' '+input.slice(pos,end)).replace(dateRE,' ').trim()
+   let len=null,road=null
+   raw=raw.replace(/(?:ехать|дорога(?: туда)?|на дорогу|в пути|до места|добираться)\s*[-—:]?\s*(\d+[^.,;]*)/g,(s,x)=>{
+    const v=minutes(x);if(!v)return s
+    road=v[0];return ' '+x.slice(v[1])
+   })
+   raw=raw.replace(/(?:^|[\s,])(?:на\s+)?(\d+\s*(?:час(?:а|ов)?|ч|минут[уы]?|мин|м)(?![а-я])[^.,;]*)/g,(s,x)=>{
+    const v=minutes(x);if(!v)return s
+    len=v[0];return ' '+x.slice(v[1])
+   })
+   if(/без дороги|пешком|дома/.test(raw))road??=0
+   raw=raw.replace(/без дороги|пешком/g,' ').replace(/^[\s,;.!—-]+|[\s,;.!—-]+$/g,'').replace(/^(?:идем |едем )?(?:на |в )?/,'').replace(/\s+(?:и|затем|потом)$/,'').replace(/\s+/g,' ').trim()
+   raw=raw.replace(/[\s,;.!—-]+$/g,'')
+   const title=raw==='каток'?'Семейный каток':raw==='какао'?'Горячий шоколад':raw.charAt(0).toUpperCase()+raw.slice(1)
+   return {d,at,len,road,title,on:true}
+  })
+ }
+ function open(base){
+  const dialog=document.createElement('dialog')
+  dialog.className='navDialog voice27';dialog.setAttribute('aria-label','Продиктовать планы')
+  const q=s=>dialog.querySelector(s),button=(k,s,c='')=>'<button type="button" data-voice="'+k+'" class="'+c+'">'+s+'</button>'
+  const date=new Date(),today=demo?2:(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-days[0].getTime())/86400000
+  const original=edit,sample=demo
+  let rows=[],phrase='',manual=-1,saved=null
+  dialog.innerHTML='<div class="navHead"><h3>Планы голосом</h3>'+printArt(iconFor(2)).replace('0 0 260 118','110 0 120 118')+button('close','×')+'</div><div class="voiceBody"></div>'
+  const body=q('.voiceBody')
+  host.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()
+  function input(){
+   body.innerHTML='<label>Скажи, что запланировать<textarea maxlength="1800" rows="4" placeholder="2 января в 16:00 на каток на полтора часа. Ехать 25 минут."></textarea></label><p>'+mic+' Нажми микрофон на клавиатуре или введи текст. Можно назвать несколько событий.</p><small>Без даты выбрано '+label(base)+'</small>'+button('parse','Разобрать планы','voiceGo')
+   q('textarea').value=phrase;q('textarea').focus();q('textarea').select()
+  }
+  function question(){
+   for(const [i,x] of rows.entries())if(x.on){
+    if(!x.title||x.title.length>100||x.at==null||!days[x.d])return detail(i)
+    if(x.len==null||x.road==null){
+     const road=x.len!=null
+     manual=i
+     body.innerHTML='<div class="voiceQuote">'+esc(phrase)+'</div><h3>'+esc(x.title)+'</h3><small>'+label(x.d)+' · '+tm(x.at)+'</small><h3>'+(road?'Сколько ехать туда?':'Сколько времени займёт?')+'</h3><div class="voicePicks">'+(road?[0,15,25,30]:[45,60,90,120]).map(n=>button('pick'+n,n?span(n):'Без дороги')).join('')+'</div><label>Свой ответ в минутах<input type="text" maxlength="60" placeholder="Например, '+(road?'25 минут':'полтора часа')+'"></label><small>Можно ответить через микрофон клавиатуры</small><div role="alert"></div>'+button('answer','Дальше','voiceGo')+button('skip','Перейти к списку')
+     return
+    }
+   }
+   review()
+  }
+  function detail(i){
+   manual=i
+   const x=rows[i]
+   const f=(name,caption,value,attrs)=>'<label>'+caption+'<input name="'+name+'" '+attrs+' value="'+esc(String(value??''))+'"></label>'
+   body.innerHTML='<form><h3>Проверь событие</h3>'+f('title','Название',x.title,'required maxlength="100"')+'<div class="voicePair"><label>Дата<select name="date" required><option value="">Выбери дату</option>'+days.map((_,d)=>'<option value="'+d+'" '+(d===x.d?'selected':'')+'>'+label(d)+'</option>').join('')+'</select></label>'+f('at','Начало',x.at==null?'':tm(x.at),'type="time" required')+'</div><div class="voicePair">'+f('len','Длительность, мин',x.len,'type="number" min="1" max="1439" required')+f('road','Туда, мин',x.road,'type="number" min="0" max="720" required')+'</div><button class="voiceGo">Применить</button>'+button('skip','К списку')+'</form>'
+   q('form').onsubmit=ev=>{
+    ev.preventDefault()
+    const data=new FormData(ev.target),[h,m]=data.get('at').split(':').map(Number)
+    Object.assign(x,{title:data.get('title').trim(),d:+data.get('date'),at:h*60+m,len:+data.get('len'),road:+data.get('road')})
+    review()
+   }
+  }
+  const record=x=>[x.d,x.at,x.at+x.len,x.road,guessKind(x.title),x.title,'',0,0,'']
+  function check(){
+   const result=[]
+   for(const x of rows.filter(x=>x.on)){
+    const t=record(x)
+    if(x.at==null||x.len==null||x.road==null||!valid(t)||x.title.length>100)return {error:'Уточни дату, время, название и дорогу. План должен помещаться в каникулы.'}
+    const other=[...items,...result].find(y=>hit(t,y))
+    if(other)return {error:'«'+x.title+'» пересекается с «'+other[5]+'» с учётом дороги.'}
+    result.push(t)
+   }
+   return result.length?{result}:{error:'Отметь хотя бы одно событие.'}
+  }
+  function review(){
+   body.classList.toggle('batch',rows.length>1)
+   const {error,result}=check()
+   body.innerHTML='<div class="voiceQuote">'+esc(phrase)+'</div>'+rows.map((x,i)=>{
+    const full=x.at!=null&&x.road!=null&&x.len!=null&&valid(record(x))
+    return '<article><div class="voiceTop"><label><input type="checkbox" data-row="'+i+'" '+(x.on?'checked':'')+'>'+esc(x.title||'Без названия')+'</label>'+button('edit'+i,'Изменить')+'</div><small>'+(days[x.d]?label(x.d):'Проверь дату')+(x.road?' · Дорога туда '+span(x.road):x.road===0?' · Без дороги':'')+'</small>'+(full?'<div class="voiceTimes">'+[['Выезд',x.road?tm(x.at-x.road+1440):'—'],['Начало',tm(x.at)],['Конец',tm(x.at+x.len)+(x.at+x.len>=1440?' +1':'')]].map(([a,b])=>'<span><b>'+b+'</b>'+a+'</span>').join('')+'</div>':button('edit'+i,'Уточнить детали'))+'</article>'
+   }).join('')+'<div role="alert">'+esc(error||'')+'</div>'+button('save',(sample?'Добавить в пример':'Добавить в календарь')+' · '+(result?.length??rows.filter(x=>x.on).length),'voiceGo')+button('again',mic+'Сказать заново')
+   q('[data-voice=save]').disabled=!!error
+   dialog.scrollTop=0
+  }
+  dialog.onchange=ev=>{if(ev.target.dataset.row!==undefined){rows[+ev.target.dataset.row].on=ev.target.checked;review()}}
+  dialog.onclick=ev=>{
+   const k=ev.target.closest('[data-voice]')?.dataset.voice
+   if(!k)return
+   if(k==='close')return dialog.close()
+   if(k==='again')return input()
+   if(k==='parse'){
+    phrase=q('textarea').value.trim()
+    if(!phrase)return q('textarea').focus()
+    rows=parse(phrase,base,today);return question()
+   }
+   if(k==='skip')return review()
+   if(k==='undo'&&saved){
+    if(demo!==sample||JSON.stringify(items)!==saved.after||!commit(items.slice(0,saved.count))){
+     q('[role=alert]').textContent='Планы изменились. Проверь события в календаре.';return
+    }
+    saved=null;dialog.close();msg='Добавление отменено';draw();return
+   }
+   if(k.startsWith('edit'))return detail(+k.slice(4))
+   if(k==='answer'||k.startsWith('pick')){
+    const x=rows[manual],s=normal(q('input').value),field=x.len==null?'len':'road'
+    const n=k==='answer'?(/^\d+$/.test(s)?+s:/^(пешком|без дороги)$/.test(s)?0:minutes(s)?.[0]):+k.slice(4)
+    if(!Number.isInteger(n)||n<(field==='len'?1:0)||n>(field==='len'?1439:720)){q('[role=alert]').textContent='Укажи число минут';return}
+    x[field]=n;return question()
+   }
+   if(k==='save'){
+    const {error,result}=check()
+    if(error)return review()
+    if(edit!==original||demo!==sample){q('[role=alert]').textContent='Календарь изменился. Открой диктовку заново.';return}
+    const count=items.length
+    if(!commit([...items,...result])){q('[role=alert]').textContent=msg;return}
+    saved={count,after:JSON.stringify(items)}
+    edit=null;undo=null;day=result[0][0];view=1;filter=0;msg=''
+    draw();reveal(null,result[0])
+    body.innerHTML='<h3>✓ '+(sample?'В примере':'В календаре')+' · '+result.length+'</h3>'+result.map(t=>'<div>'+label(t[0])+' · '+tm(t[1])+'　'+esc(t[5])+'</div>').join('')+'<div role="alert"></div>'+button('close','Готово','voiceGo')+button('undo','Отменить добавление')
+    dialog.scrollTop=0
+   }
+  }
+  input()
+ }
+ return {attach}
+})()
+
+// END VOICE
 function editor(){
  const [d,a,b,m,k,title,place,back=0,cost=0,pack='']=edit.t;
  const durationButtons=[30,45,60,75,90,120].map(n=>btn('duration'+n,span(n),'','data-duration="'+n+'"')).join('');
@@ -17396,6 +17600,7 @@ function openTray(activity){
   '<div class="pickDates">'+days.map((_,i)=>btn('day'+i,(i||31)+'<small>'+dow(i)+' · '+(i?'янв':'дек')+'</small>','','aria-label="'+label(i)+'" aria-pressed="'+(day===i)+'"')).join('')+'</div>';
  tray.innerHTML='<div class="line"><h2 id="trayTitle">'+heading+'</h2>'+btn('dismiss','×','close','aria-label="Закрыть"')+'</div>'+choices;
  tray.onclick=e=>{if(e.target===tray){const r=tray.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)tray.close()}};
+ if(activity)voicePlans.attach(tray.querySelector('.activityDay').parentElement);
  tray.showModal()
 }
 // BEGIN MY DAY
@@ -21303,6 +21508,7 @@ const cards=days.map((_,i)=>{
 main.innerHTML=(blocked?'<div class="alert">Хранилище недоступно. Сохранение отключено.</div>':'')+(demo?'<div class="flex head"><strong>Пример расписания</strong>'+(edit?'':btn('demo','К моим планам','subtle'))+'</div>':'')+(msg?'<div class="alert">'+esc(msg)+'</div>':'')+(edit&&view!==1?editor():view===1?'<div class="cover">'+postcards.card(day)+postcards.card(day,true)+'<div class="dayDate"><h2>'+label(day)+'</h2><small>'+['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'][days[day].getUTCDay()]+'</small></div>'+btn('all','← <span>Все </span>12 дней')+'</div>'+postcards.control()+agenda():top+(!demo?'<div class="sample">'+btn('demo','Посмотреть пример','subtle')+'</div>':'')+'<div class="days">'+cards+'</div>'+(cards?'':'<div class="empty">Таких дней пока нет</div>'))+(undo&&!edit&&view!==1?btn('restore','Отменить удаление'):'');
  if(edit){
   const form=main.querySelector('.edit form');
+  if(edit.i<0&&!edit.fromBank&&!edit.fromSearch)voicePlans.attach(form.firstElementChild);
   const detail=form.querySelector('details');
   form.addEventListener('invalid',e=>{if(detail.contains(e.target))detail.open=true},true);
   form.querySelector('[name=kind]').onchange=()=>edit.manual=true;
