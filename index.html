@@ -1150,6 +1150,48 @@ svg.leaflet-image-layer.leaflet-interactive path {
 #frost .atlasEdit button,#frost .atlas button[data-map=locate]{margin-top:5px;background:#e4f2eb}
 #frost .atlasResults button{display:block;width:100%;text-align:left}
 @media(max-width:380px){#frost .atlas .atlasTabs button,#frost .atlas .atlasOptions :is(button,select){font-size:12px}#frost .atlas .atlasBody{padding-inline:7px}}
+#frost .atlas[data-route]:not([data-route=""]){
+ & .atlasHead{height:88px}
+ & .atlasOptions{display:block}
+ & .rtControls,& .rtSummary,& .rtPager,& .rtHero,& .rtShift,& .rtTimes{display:flex;align-items:center;justify-content:space-between;gap:6px}
+ & .rtControls>*{flex:auto;padding-inline:4px;font-size:13px}
+ & .rtControls button{flex:none;padding-inline:8px}
+ & .rtSummary{font-size:12px;margin:10px 2px}
+ & .rtSummary b{color:#9b362b}
+ & .rtHero{background:#10594d;color:#fff9eb;border-radius:15px;padding:11px 13px;margin:7px 0}
+ & .rtHero small{color:#eef8f3}
+ & .rtHero h3{font-size:21px}
+ & .rtHero b{font:27px Georgia;color:#ffe09c}
+ & .rtHero div:last-child{text-align:right;min-width:85px}
+ & .rtTimes,& .rtShift{border-radius:13px;background:#e5f2eb;padding:7px;text-align:center;margin:7px 0}
+ & .rtTimes{justify-content:space-around;font-size:12px}
+ & .rtTimes b{display:block;font-size:15px}
+ & .rtPager{text-align:center;justify-content:space-around}
+ & .rtPager button{min-width:44px;font-size:22px}
+ & .rtAddress{text-align:center;margin:6px 0}
+ & .atlasLaunch>*{min-width:0;overflow-wrap:anywhere}
+ & .atlasCard{padding:9px}
+ & .atlasCredit{margin-bottom:5px}
+ & .atlasTabs button{font-size:13px}
+ & .atlasList button{gap:7px}
+ & .atlasList button>small{text-align:right}
+ & .atlasIndex{flex:none}
+ & .atlasGo svg{flex:none}
+ & .atlasList>small{font-size:12px;text-align:center}
+}
+#frost .atlas[data-route=overview] .atlasMap{height:clamp(235px,36dvh,395px)}
+#frost .atlas[data-route=plan] .atlasMap{height:clamp(168px,23dvh,260px)}
+#frost .atlas[data-route=go] .atlasMap{height:clamp(182px,27dvh,285px)}
+#frost .atlas[data-route=go] .rtShift button{font-size:12px}
+#frost .atlas[data-route=plan] .atlasList button{padding:6px 8px}
+@media(max-width:360px){#frost .atlas[data-route] .rtControls>*{font-size:12px;padding-inline:2px}#frost .atlas .rtSummary{flex-wrap:wrap}}
+#frost .atlas[data-route]:not([data-route=""]) .atlasLaunch{margin:0 0 8px}
+#frost .atlas[data-route]:not([data-route=""]) .atlasCard .atlasTabs{margin:0 0 5px;background:#f4f0e7}
+#frost .atlas [data-map=follow]{width:100%;background:#dceee4;margin-top:5px}
+#frost .atlas[data-route=go] .atlasMap{height:clamp(176px,24dvh,270px)}
+#frost .atlas[data-route=overview] .atlasMap{height:clamp(222px,33dvh,370px)}
+
+
 
 #frost button.cloudMeter{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 10px;position:relative;border:1px solid #c7d6cf;border-radius:14px;color:#16463f;background:#fffdf7;font-size:13px;font-weight:600;text-decoration:none;line-height:1.15}
 #frost .sample{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -20260,7 +20302,7 @@ const holidayTiles=(()=>{
 const places=(()=>{
  const nav=travelNav
  const pin='<svg width="18" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10Z"/><circle cx="12" cy="10" r="3"/></svg>'
- const entry=one=>'<button type="button" class="atlasOpen" data-atlas="'+(one?'day':'all')+'">'+pin+(one?'Карта дня':'Карта')+'</button>'
+ const entry=one=>'<button type="button" class="atlasOpen" data-atlas="'+(one?'day':'all')+'">'+pin+(one?'Маршрут дня':'Карта')+'</button>'
  const btn=(k,s,on)=>'<button type="button" data-map="'+k+'" '+(on==null?'':'aria-pressed="'+on+'"')+'>'+s+'</button>'
  const valid=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=85.051&&Math.abs(p[1])<=180
  const demoPins=[[55.755,37.62],null,null,[55.766,37.639],[55.7576,37.615],[55.7454,37.604],null,[55.806,37.51],[55.76,37.619],[55.766,37.595],[55.73,37.594]]
@@ -20314,23 +20356,89 @@ const places=(()=>{
    visible.forEach((r,i)=>{
     const p=point(r)
     if(!p){last=null;return}
-    if(mode===1&&last)L.polyline([last,p],{color:'#ae392b',weight:3,dashArray:'6 7',interactive:false}).addTo(pins)
+    if(mode===1&&last)L.polyline([last,p],{color:r===selected?'#ae392b':'#156459',weight:r===selected?4:3,dashArray:'6 7',interactive:false}).addTo(pins)
     last=p
     const icon=L.divIcon({className:'atlasPin'+(r===selected?' picked':''),html:'<span><i>'+(mode===1?i+1:r.e.pic!=null?scene(r.e.pic,true):pin)+'</i></span>',iconSize:[40,44],iconAnchor:[20,40]})
     const mark=L.marker(p,{icon,title:String(i+1)+'. '+r.t[5],zIndexOffset:r===selected?2000:0}).addTo(pins)
-    mark.on('click',()=>{if(!draft){reset();selected=r;paint(false)}})
+    mark.on('click',()=>{if(!draft){reset();focusStop=true;delay=0;selected=r;paint(false)}})
    })
   }
+  let manual='',focusStop=false,delay=0,lastMinute=-1
+  const minute=()=>{const c=clock();return c.d*1440+c.time}
+  const routeStop=r=>r.t[3]||r.t[7]||point(r)||address(r)&&!/^дома?$/i.test(address(r))||r.t[4]!==6
+  function routeMode(){
+   if(mode!==1)return ''
+   const now=minute()
+   lastMinute=now
+   const upcoming=visible.find(x=>x.e.at>now&&x.t[3])
+   const near=upcoming&&now>=upcoming.e.leave-30
+   const auto=near?'go':date===clock().d&&visible.length&&now<visible[0].e.leave?'overview':'plan'
+   const view=manual||auto
+   if(!focusStop||!visible.includes(selected)){
+    selected=upcoming&&view==='go'?upcoming:visible.find(x=>x.e.end>now)||visible[0]
+   }
+   return view
+  }
+  function autoReset(){delay=0;manual='';focusStop=false;selected=null}
+  function timing(r){
+   const now=minute(),e=r.e
+   const depart=e.leave+delay,arrival=depart+r.t[3],gap=e.at-arrival
+   const hint=delay<0?'Запас '+span(gap):delay?'Опоздание на '+span(-gap):now===e.leave?'Пора выезжать':now<e.leave&&now>=e.leave-60?'До выезда '+span(e.leave-now):now>e.leave&&now<e.at?'Выезд по плану уже прошёл':now>=e.end?'По плану завершено':now>=e.at?'По плану уже началось':'По плану'
+   return {depart,arrival,hint}
+  }
+  function routeTop(view){
+   const count=visible.filter(point).length
+   const r=selected
+   const controls='<select aria-label="Вид маршрута" data-route-mode>'+[['','Авто'],['overview','Обзор'],['plan','По часам'],['go','Выезд']].map(([k,s])=>'<option value="'+k+'" '+(manual===k?'selected':'')+'>'+s+'</option>').join('')+'</select>'
+   let html='<div class="rtControls"><select aria-label="День" data-date>'+days.map((_,i)=>'<option value="'+i+'" '+(date===i?'selected':'')+'>'+label(i)+'</option>').join('')+'</select>'+controls+btn('fit','Все точки')+'</div>'
+   if(!r)return html
+   if(view==='go'){
+    const {depart,hint}=timing(r)
+    html+='<div class="rtHero"><div><small>'+(focusStop?'Выбрано':r.e.at>minute()?'Следующая остановка':'Остановка')+' · '+(visible.indexOf(r)+1)+' из '+visible.length+'</small><h3>'+esc(r.t[5])+'</h3><small>'+hint+'</small></div><div><small>'+(r.t[3]?'Выезд':'Начало')+'</small><b>'+when(depart,date)+'</b></div></div>'
+   }else html+='<div class="rtSummary"><b>'+(view==='plan'?'По часам':'Обзор дня')+'</b><span>На карте '+count+' из '+visible.length+'</span><span>В пути '+span(visible.reduce((s,x)=>s+x.t[3]+(x.t[7]||0),0))+'</span></div>'
+   return html
+  }
+  function routeDetail(r,view,tabs,launch,locate){
+   const i=visible.indexOf(r),e=r.e,t=r.t,{depart,arrival}=timing(r)
+   const pager=visible.length>1&&view==='overview'
+   const central='<div><h3>'+esc(t[5])+'</h3><small>'+when(e.at,date)+' – '+when(e.end,date)+'</small></div>'
+   const title=view==='go'?'<div class="atlasMeta">Начало '+when(e.at,date)+' · до '+when(e.end,date)+'</div>':'<div class="rtPager">'+(pager?btn('prev','‹'):'')+central+(pager?btn('next','›'):'')+'</div>'
+   const shift=view==='go'&&t[3]?'<div class="rtShift">'+btn('earlier','−5 мин')+'<div><b>Прибытие '+when(arrival,date)+'</b><small>'+(delay?'По плану · '+when(e.leave,date):'В пути '+span(t[3]))+'</small></div>'+btn('later','+5 мин')+'</div>':''
+   const road=view==='overview'&&t[3]?'<div class="rtTimes"><span>Выезд<b>'+when(depart,date)+'</b></span><span>В пути<b>'+span(t[3])+'</b></span><span>'+(t[7]?'Дома':'Конец')+'<b>'+when(e.home,date)+'</b></span></div>':''
+   return '<div class="atlasCard">'+title+road+shift+tabs+'<small class="rtAddress">'+esc(address(r)||'Адрес не указан')+'</small>'+launch+locate+'</div>'
+  }
+  function routeList(view){
+   if(!visible.length)return '<p>На этот день поездок нет.</p>'
+   return '<small>Пунктир — порядок остановок · время по плану</small>'+visible.map((x,i)=>{
+    const t=x.t,txt=t[3]?'Выезд '+when(x.e.leave,date)+' · '+span(t[3]):'Дорога не указана'
+    return btn('row'+x.n,'<span class="atlasIndex">'+(i+1)+'</span><span>'+esc(t[5])+'<small>'+txt+'</small></span><small>'+tm(t[1])+(point(x)?'':'<br>Нет метки')+'</small>',x===selected)
+   }).join('')
+  }
+  function tickRoute(){
+   if(mode!==1||!dialog.open||draft||document.hidden||lastMinute===minute()||host.querySelector('dialog[open]:not(.atlas)'))return
+   if(!manual&&!focusStop&&clock().d===date+1&&inside(date+1)&&Math.floor(lastMinute/1440)===date)date++
+   const old=selected
+   paint(false)
+   if(old!==selected)drawPins(true)
+  }
+  const timer=setInterval(tickRoute,5000)
+  document.addEventListener('visibilitychange',tickRoute)
   function paint(fit=true){
    const unresolved=rows.filter(r=>!point(r))
-   visible=mode===0?rows:mode===1?rows.filter(r=>r.t[0]===date):origin?rows.filter(r=>distance(r)<=radius*1000).sort((a,b)=>distance(a)-distance(b)):rows.filter(point)
+   visible=mode===0?rows:mode===1?rows.filter(r=>r.t[0]===date&&routeStop(r)):origin?rows.filter(r=>distance(r)<=radius*1000).sort((a,b)=>distance(a)-distance(b)):rows.filter(point)
    if(!visible.includes(selected))selected=visible.find(point)||visible[0]
-   q('.atlasTabs').innerHTML=['Все каникулы',date===today?'Сегодня':'По дням','Рядом'].map((s,i)=>btn('tab'+i,s,mode===i)).join('')
+   const view=routeMode()
+   if(dialog.dataset.route!==view)fit=true
+   dialog.dataset.route=view
+   q('.atlasHead h2').textContent=view?'Маршрут дня':'Карта каникул'
+   dialog.setAttribute('aria-label',q('.atlasHead h2').textContent)
+   q('.atlasTabs').innerHTML=['Все каникулы','Маршрут дня','Рядом'].map((s,i)=>btn('tab'+i,s,mode===i)).join('')
    let options=''
-   if(mode===1)options='<select aria-label="День" data-date>'+days.map((d,i)=>'<option value="'+i+'" '+(i===date?'selected':'')+'>'+label(i)+'</option>').join('')+'</select><small>Пунктир — порядок встреч</small>'
+   if(mode===1)options=routeTop(view)+(focusStop&&!manual?btn('follow','Вернуться к авто'):'')
    if(mode===2)options=btn('gps',demo?'Пример позиции':'Где я')+'<select aria-label="Точка отсчёта" data-origin><option value="">От места…</option>'+rows.filter(point).map(r=>'<option value="'+r.n+'">'+esc(r.t[5])+'</option>').join('')+'</select><select aria-label="Радиус" data-radius>'+[1,2,3,5,10,25,50].map(n=>'<option '+(n===radius?'selected':'')+' value="'+n+'">'+n+' км</option>').join('')+'</select>'
    if(mode===0)options='<small>На карте '+(rows.length-unresolved.length)+' из '+rows.length+'</small>'+btn('fit','Все точки')
    q('.atlasOptions').innerHTML=options
+   map.invalidateSize({pan:false})
    drawPins(fit)
    const r=selected
    let detail=''
@@ -20340,12 +20448,19 @@ const places=(()=>{
     const dest=j===1?'На парковку':j===2?'Ко входу':'Поехали'
     const go=demo?btn('preview',nav.arrow+dest):txt?'<a class="atlasGo" rel="noreferrer noopener" '+(app===1?'':'target="_blank" ')+'href="'+esc(nav.link(txt,app))+'">'+nav.arrow+(app===1&&!p?'Найти адрес':dest)+'</a>':''
     const tabs=a.filter(Boolean).length>1?'<div class="atlasTabs">'+a.map((s,i)=>s?btn('dest'+i,nav.dest[i],i===j):'').join('')+'</div>':''
-    detail='<div class="atlasCard"><div class="atlasMeta">'+label(t[0])+' · '+tm(t[1])+(t[3]?' · Выезд '+when(start(t),t[0]):'')+'</div><h3>'+esc(t[5])+'</h3>'+tabs+'<small>'+esc(a[j]||'Адрес не указан')+'</small>'+
+    detail=view?routeDetail(r,view,tabs,'<div class="atlasLaunch">'+go+(txt?btn('chooser',nav.names[app]+' ⌄'):'')+'</div>',!demo&&!nav.coords(a[j])?btn('locate',p?'Изменить точку':'＋ Указать на карте'):''):'<div class="atlasCard"><div class="atlasMeta">'+label(t[0])+' · '+tm(t[1])+(t[3]?' · Выезд '+when(start(t),t[0]):'')+'</div><h3>'+esc(t[5])+'</h3>'+tabs+'<small>'+esc(a[j]||'Адрес не указан')+'</small>'+
     (demo?'':(!nav.coords(a[j])?btn('locate',p?'Изменить точку':'＋ Указать на карте'):''))+
     '<div class="atlasLaunch">'+go+(txt?btn('chooser',nav.names[app]+' ⌄'):'')+'</div></div>'
    }
    q('.atlasInfo').innerHTML=detail
-   q('.atlasList').innerHTML='<small>'+(mode===2?origin?'По прямой от синей точки · '+visible.length:'Выбери точку отсчёта':mode===1?'План дня':'По датам')+'</small>'+
+   if(view&&r){
+    const launch=q('.atlasLaunch')
+    if(launch?.children.length)q('.atlasCard').prepend(launch)
+    const back=q('[data-map=prev]'),forward=q('[data-map=next]')
+    back?.setAttribute('aria-label','Предыдущая остановка')
+    forward?.setAttribute('aria-label','Следующая остановка')
+   }
+   q('.atlasList').innerHTML=view?routeList(view):'<small>'+(mode===2?origin?'По прямой от синей точки · '+visible.length:'Выбери точку отсчёта':mode===1?'План дня':'По датам')+'</small>'+
     (visible.length?visible.map((x,i)=>btn('row'+x.n,'<span class="atlasIndex">'+(i+1)+'</span><span>'+esc(x.t[5])+'<small>'+label(x.t[0])+' · '+tm(x.t[1])+'</small></span><small>'+(mode===2&&origin?fmt(distance(x)):point(x)?'›':'Нет метки')+'</small>',x===r)).join(''):'<p>'+(mode===2?'Поблизости нет отмеченных мест.':mode===1?'В этот день нет планов.':'Добавь мероприятие в календарь.')+'</p>')+(mode===2&&unresolved.length?btn('tab0','Без метки · '+unresolved.length+' →'):'')
   }
   function confirm(p,name){
@@ -20389,7 +20504,8 @@ const places=(()=>{
   dialog.onchange=ev=>{
    const a=ev.target
    reset();geo++
-   if(a.hasAttribute('data-date'))date=+a.value
+   if(a.hasAttribute('data-date')){autoReset();date=+a.value}
+   if(a.hasAttribute('data-route-mode')){autoReset();manual=a.value}
    if(a.hasAttribute('data-radius'))radius=+a.value
    if(a.hasAttribute('data-origin')&&a.value!=='')origin=point(rows.find(r=>r.n===+a.value))
    selected=null;paint()
@@ -20397,10 +20513,20 @@ const places=(()=>{
   dialog.onclick=ev=>{
    const k=ev.target.closest('[data-map]')?.dataset.map;if(!k)return
    if(k==='close')return dialog.close()
+   if(mode===1&&['prev','next','earlier','later'].includes(k)){
+    reset()
+    if(k==='prev'||k==='next'){
+     const i=visible.indexOf(selected)
+     selected=visible[(i+visible.length+(k==='prev'?-1:1))%visible.length]
+     focusStop=true;delay=0
+    }else{delay=Math.min(120,Math.max(-120,delay+(k==='later'?5:-5)));manual='go';focusStop=true}
+    return paint(false)
+   }
    if(k==='reload')return layer.redraw()
    if(k==='locate')return locate()
    if(k==='preview')return msg('Пример · Внешний навигатор не запускается.')
    if(k==='chooser'){
+    if(mode===1)focusStop=true
     nav.choose(selected.t)
     host.querySelector('.navDialog[open]:not(.atlas)')?.addEventListener('close',()=>{reset();paint()},{once:true})
     return
@@ -20414,6 +20540,8 @@ const places=(()=>{
     }catch{return msg('Не удалось сохранить точку на устройстве.')}
    }
    reset();const ticket=++geo
+   if(k==='follow'){autoReset();return paint()}
+   if(k==='fit'&&mode===1){return paint()}
    if(k==='gps'){
     if(demo){origin=[55.752,37.602];selected=null;return paint()}
     msg('Определяю положение…')
@@ -20424,17 +20552,17 @@ const places=(()=>{
      origin=[pos.coords.latitude,pos.coords.longitude];selected=null;msg('');paint()
     },error,{timeout:10000,maximumAge:60000});return
    }
-   if(k.startsWith('tab')){mode=+k.slice(3);selected=null}
+   if(k.startsWith('tab')){mode=+k.slice(3);autoReset()}
    if(k.startsWith('row')){
-    selected=rows.find(r=>r.n===+k.slice(3))
+    focusStop=true;delay=0;selected=rows.find(r=>r.n===+k.slice(3))
     paint(false)
-    if(point(selected))map.panTo(point(selected))
+    if(mode!==1&&point(selected))map.panTo(point(selected))
     dialog.scrollTop=0;return
    }
    if(k.startsWith('dest'))nav.select(selected.t,+k.slice(4))
    paint()
   }
-  dialog.onclose=()=>{geo++;token++;resize.disconnect();map.remove();dialog.remove()}
+  dialog.onclose=()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tickRoute);geo++;token++;resize.disconnect();map.remove();dialog.remove()}
   paint()
  }
  main.addEventListener('click',ev=>{
